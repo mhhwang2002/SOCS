@@ -176,6 +176,11 @@ class TrafficManager:
                         self.footprints[name],self.policy)
 
     def _can_start(self, index):
+        query = self._start_query(index)
+        return query is not None and not self.sweep_backend.intersects_any(
+            *query, self.policy.tolerance)
+
+    def _start_query(self, index):
         stage,name,_ = self.tasks[index]
         candidate = self.task_sweeps[index]
         # Preserve the reference plan's order for potentially interfering
@@ -187,13 +192,12 @@ class TrafficManager:
                     if other != name and other_stage < stage and other_index not in self.finished_tasks))
         if not self.event_release:
             if any(earlier):
-                return False  # original stage barrier, independent of command grouping
+                return None  # original stage barrier, independent of command grouping
             earlier = ()
         reservations = (self._remaining_sweep(other, part)
                         if other_index in self.issued_tasks else self.task_sweeps[other_index]
                         for other_index, other, part in earlier)
-        return not self.sweep_backend.intersects_any(
-            candidate, chain(reservations, self._occupied_sweeps(name)), self.policy.tolerance)
+        return candidate, chain(reservations, self._occupied_sweeps(name))
 
     def _occupied_sweeps(self, name):
         # Physical occupancy includes idle objects and final parked bodies.
@@ -282,6 +286,16 @@ class TrafficManager:
         pending.sort(key=lambda i:(self.task_wait_since[i],object_rank[self.tasks[i][1]],i))
         if self.crossing_policy == 'lp':
             pending.sort(key=lambda i: -self.crossing_passage_lengths.get(i, 0))
+        batch_results = {}
+        if getattr(self, "_batch_release", False) and self.sweep_backend.batch:
+            indices = [i for i in pending if self.tasks[i][1] not in self.active_tasks
+                       and self.tasks[i][1] not in self.orienting]
+            if len(indices) > 1:
+                # The precheck sees one reservation state. After any grant,
+                # later candidates must use the regular live occupancy check.
+                requests = [self._start_query(i) for i in indices]
+                hits = self.sweep_backend.intersects_many(requests, self.policy.tolerance)
+                batch_results = {index: not hit for index, hit in zip(indices, hits)}
         for index in pending:
             stage,name,part = self.tasks[index]
             passage = self.flexible_crossing and index in self.crossing_passage_lengths
@@ -300,6 +314,7 @@ class TrafficManager:
                 if extension is not None:
                     part,indices = extension
                     self.roadmap.extend_approval(name,part,time)
+                    batch_results.clear()
                     if requester is not None:
                         self.roadmap._record('push_extension', time, name)
                     if passage:
@@ -313,7 +328,8 @@ class TrafficManager:
                 continue
             if name in self.orienting:
                 continue
-            if not self._can_start(index):
+            allowed = batch_results[index] if index in batch_results else self._can_start(index)
+            if not allowed:
                 if self.preorient:
                     self._prepare_wait_heading(name, part, time)
                 continue
@@ -334,6 +350,7 @@ class TrafficManager:
             command_id = self.next_command_id
             self.next_command_id += 1
             self.roadmap.approve(name,part,command_id,stage,time)
+            batch_results.clear()
             if passage:
                 self.roadmap._record('crossing_granted', time, name, trigger='after_stop')
             self.command_buffer.append(dict(robot=name,path=part.coordinates(),
@@ -380,10 +397,14 @@ class TrafficManager:
                                        if self.tasks[index][2].end <= progress)
         before = self.next_command_id
         if self.event_release:
-            if blocked is None:
-                self.reconsider(time)
-            else:
-                self.reconsider(time, cleared_candidates=blocked)
+            self._batch_release = self.sweep_backend.batch is not None
+            try:
+                if blocked is None:
+                    self.reconsider(time)
+                else:
+                    self.reconsider(time, cleared_candidates=blocked)
+            finally:
+                self._batch_release = False
         if self.next_command_id > before:
             self.roadmap._record("release_dispatch",time,name,
                                  command_ids=tuple(range(before,self.next_command_id)))

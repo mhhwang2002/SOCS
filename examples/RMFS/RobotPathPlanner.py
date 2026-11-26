@@ -1,6 +1,6 @@
 """Ordinary controller component: heading-aware A* on compiled straight runs."""
 from heapq import heappop, heappush
-from itertools import count
+from itertools import count, pairwise
 from math import dist, inf
 
 from .path_geometry import sweep_2d
@@ -60,17 +60,22 @@ class RobotPathPlanner:
         self.points = {_key(n["id"]): tuple(n["position_m"]) for n in graph["nodes"]}
         self.by_position = {p: k for k, p in self.points.items()}
         self.outgoing = {k: [] for k in self.points}
+        self._edges_by_arc = None
         for edge in graph["edges"]:
             self.outgoing[_key(edge["source"])].append(edge)
 
     def plan(self, robot, assignment, *, blocked_positions=(), loaded=False,
-             traffic_routes=()):
+             traffic_routes=(), forbidden_arc=None, clearance_cache=None):
         """Return a metre-coordinate path to a rack or explicit goal_position.
 
         This first dispatch mode protects every other start and assigned rack
         endpoint. TrafficManager still controls conflicts between moving paths.
         Each overlapping metre of a moving robot's sweep adds one metre
         of nominal travel time to the route score.
+
+        A forbidden directed arc excludes every compiled run containing it.
+        Reuse a clearance cache only within searches with identical static
+        obstacles, footprint, and geometry policy.
         """
         start = tuple(self.roadmap.robots[robot]["reported_position"])
         goal = tuple(assignment.get("goal_position", assignment.get("rack_position")))
@@ -83,8 +88,16 @@ class RobotPathPlanner:
         obstacles = tuple({(x-hx-margin, x+hx+margin, y-hy-margin, y+hy+margin)
                            for x, y in blocked_positions})
         tolerance = self.roadmap.policy.tolerance
-        clear_edges = {}
+        clear_edges = {} if clearance_cache is None else clearance_cache
         traffic_costs = {}
+        excluded = ()
+        if forbidden_arc is not None:
+            if self._edges_by_arc is None:
+                self._edges_by_arc = {}
+                for edge in self.graph["edges"]:
+                    for arc in pairwise(map(_key, edge["path"])):
+                        self._edges_by_arc.setdefault(arc, set()).add(id(edge))
+            excluded = self._edges_by_arc.get(forbidden_arc, ())
         traffic_sweeps = [
             sweep_2d(part, self.roadmap.footprints[part.path.name], self.roadmap.policy).regions
             for part in traffic_routes if not part.is_point
@@ -129,6 +142,8 @@ class RobotPathPlanner:
                     path.extend(self.points[_key(k)] for k in edge["path"][1:])
                 return tuple(path)
             for edge in self.outgoing[vertex]:
+                if excluded and id(edge) in excluded:
+                    continue
                 nxt = _key(edge["target"])
                 bounds = _bounds(self.points[vertex], self.points[nxt])
                 if not safe(bounds):

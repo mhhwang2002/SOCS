@@ -1,0 +1,3215 @@
+{
+  "robots": 4,
+  "orders": 8,
+  "training_seeds": [
+    0,
+    1
+  ],
+  "test_seed": 8,
+  "offline_rows": 205,
+  "results": {
+    "lightgbm_fixed": {
+      "makespan": 433.2694029931361,
+      "completed_orders": 8,
+      "push_extensions": 1,
+      "pull_extensions": 315,
+      "intermediate_stops": 106,
+      "stops_in_crossing": 105,
+      "lookahead_calls": 0,
+      "lookahead_timeouts": 0,
+      "lookahead_seconds": 0.0,
+      "deferred_pushes": 0,
+      "last_return": 392.61221996887707,
+      "unloaded_traction_wh": 9.419489226920799,
+      "loaded_traction_wh": 35.19333930743244,
+      "auxiliary_wh": 18.511285871082453,
+      "fleet_wh": 63.12411440543569,
+      "per_robot": {
+        "R01": {
+          "unloaded_wh": 1.7569463143631434,
+          "loaded_wh": 11.276252939189188,
+          "auxiliary_wh": 4.521892995044438
+        },
+        "R02": {
+          "unloaded_wh": 2.7187830074086046,
+          "loaded_wh": 7.096138344594598,
+          "auxiliary_wh": 4.8141044777015125
+        },
+        "R03": {
+          "unloaded_wh": 2.9651239430894307,
+          "loaded_wh": 9.61956856418919,
+          "auxiliary_wh": 4.774846925266077
+        },
+        "R04": {
+          "unloaded_wh": 1.9786359620596206,
+          "loaded_wh": 7.201379459459461,
+          "auxiliary_wh": 4.4004414730704235
+        }
+      },
+      "contacts": 0,
+      "decisions": [
+        {
+          "id": 0,
+          "robot": "R01",
+          "stage": "to_rack",
+          "time_s": 0.0,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 31.805157819998477,
+          "training_revision": 0,
+          "scores": {
+            "current": 31.805157819998477,
+            "detour-1": 31.97421472766756,
+            "detour-2": 34.907482315292654
+          }
+        },
+        {
+          "id": 1,
+          "robot": "R02",
+          "stage": "to_rack",
+          "time_s": 0.0,
+          "selected": "current",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 43.72827479305349,
+          "training_revision": 0,
+          "scores": {
+            "current": 43.72827479305349,
+            "detour-1": 44.54788313257701,
+            "detour-2": 46.5975359289727
+          }
+        },
+        {
+          "id": 2,
+          "robot": "R03",
+          "stage": "to_rack",
+          "time_s": 0.0,
+          "selected": "detour-1",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 43.93320443989614,
+          "training_revision": 0,
+          "scores": {
+            "current": 45.10640122483035,
+            "detour-1": 43.93320443989614,
+            "detour-2": 45.21389341586645
+          }
+        },
+        {
+          "id": 3,
+          "robot": "R04",
+          "stage": "to_rack",
+          "time_s": 0.0,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 43.93320443989614,
+          "training_revision": 0,
+          "scores": {
+            "current": 43.93320443989614,
+            "detour-1": 46.025864480643804,
+            "detour-2": 43.93320443989614
+          }
+        },
+        {
+          "id": 4,
+          "robot": "R01",
+          "stage": "to_station",
+          "time_s": 33.143692571740786,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 93.85518949455675,
+          "training_revision": 0,
+          "scores": {
+            "current": 93.85518949455675,
+            "detour-1": 97.12165330954213,
+            "detour-2": 106.13211411320034,
+            "detour-3": 107.13211411320034
+          }
+        },
+        {
+          "id": 5,
+          "robot": "R03",
+          "stage": "to_station",
+          "time_s": 47.40870951217798,
+          "selected": "free-flow",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 100.24545661730942,
+          "training_revision": 0,
+          "scores": {
+            "current": 103.40741869654907,
+            "free-flow": 100.24545661730942,
+            "detour-1": 114.15640403424409,
+            "detour-2": 117.28619510550337
+          }
+        },
+        {
+          "id": 6,
+          "robot": "R04",
+          "stage": "to_station",
+          "time_s": 47.751063990796716,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 100.58781109592815,
+          "training_revision": 0,
+          "scores": {
+            "current": 100.58781109592815,
+            "detour-1": 100.58781109592815
+          }
+        },
+        {
+          "id": 7,
+          "robot": "R02",
+          "stage": "to_station",
+          "time_s": 57.055970134342104,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 111.77709010042288,
+          "training_revision": 0,
+          "scores": {
+            "current": 111.77709010042288,
+            "detour-1": 111.77709010042288,
+            "detour-2": 120.89929150829096,
+            "detour-3": 121.10656300671438
+          }
+        },
+        {
+          "id": 8,
+          "robot": "R01",
+          "stage": "returning",
+          "time_s": 106.50635552951113,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 179.6922935083394,
+          "training_revision": 0,
+          "scores": {
+            "current": 179.6922935083394,
+            "detour-1": 181.44038162499737,
+            "detour-2": 182.7198311996354
+          }
+        },
+        {
+          "id": 9,
+          "robot": "R04",
+          "stage": "returning",
+          "time_s": 118.85544476691804,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 183.34643477123132,
+          "training_revision": 0,
+          "scores": {
+            "current": 183.34643477123132,
+            "detour-1": 183.34643477123132
+          }
+        },
+        {
+          "id": 10,
+          "robot": "R03",
+          "stage": "returning",
+          "time_s": 120.96388764499903,
+          "selected": "free-flow",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 187.71158216706516,
+          "training_revision": 0,
+          "scores": {
+            "current": 190.8735442463048,
+            "free-flow": 187.71158216706516,
+            "detour-1": 189.22576460446777
+          }
+        },
+        {
+          "id": 11,
+          "robot": "R02",
+          "stage": "returning",
+          "time_s": 136.8502038409386,
+          "selected": "current",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 199.00141752692852,
+          "training_revision": 0,
+          "scores": {
+            "current": 199.00141752692852,
+            "free-flow": 199.82608386393377,
+            "detour-1": 201.20960901967936
+          }
+        },
+        {
+          "id": 12,
+          "robot": "R04",
+          "stage": "to_rack",
+          "time_s": 169.8445383745289,
+          "selected": "current",
+          "watched_robot": "R04",
+          "predicted_arrival_s": 190.00721176363726,
+          "training_revision": 0,
+          "scores": {
+            "current": 190.00721176363726,
+            "detour-1": 190.00721176363726
+          }
+        },
+        {
+          "id": 13,
+          "robot": "R01",
+          "stage": "to_rack",
+          "time_s": 181.89724107723157,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 221.85334397238512,
+          "training_revision": 0,
+          "scores": {
+            "current": 221.85334397238512,
+            "detour-1": 222.7121417731792,
+            "detour-2": 224.9121417731792,
+            "detour-3": 225.15488107257232
+          }
+        },
+        {
+          "id": 14,
+          "robot": "R04",
+          "stage": "to_station",
+          "time_s": 196.76093160512195,
+          "selected": "current",
+          "watched_robot": "R04",
+          "predicted_arrival_s": 245.82367735403017,
+          "training_revision": 0,
+          "scores": {
+            "current": 245.82367735403017,
+            "detour-1": 249.1930602397179,
+            "detour-2": 258.78897287836827,
+            "detour-3": 259.61990596756544
+          }
+        },
+        {
+          "id": 15,
+          "robot": "R03",
+          "stage": "to_rack",
+          "time_s": 204.35800423772307,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 246.38128372668697,
+          "training_revision": 0,
+          "scores": {
+            "current": 246.38128372668697,
+            "detour-1": 247.19655483298098,
+            "detour-2": 247.19655483298098,
+            "detour-3": 247.4746105458359
+          }
+        },
+        {
+          "id": 16,
+          "robot": "R02",
+          "stage": "to_rack",
+          "time_s": 209.66808045600766,
+          "selected": "current",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 252.70487539469934,
+          "training_revision": 0,
+          "scores": {
+            "current": 252.70487539469934,
+            "detour-1": 253.1407460761984,
+            "detour-2": 253.60324489886227,
+            "detour-3": 255.67121707653567
+          }
+        },
+        {
+          "id": 17,
+          "robot": "R01",
+          "stage": "to_station",
+          "time_s": 226.95289019407488,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 296.7045954057048,
+          "training_revision": 0,
+          "scores": {
+            "current": 296.7045954057048,
+            "detour-1": 298.4139679032352,
+            "detour-2": 297.5654033778478,
+            "detour-3": 298.4526835223628
+          }
+        },
+        {
+          "id": 18,
+          "robot": "R04",
+          "stage": "returning",
+          "time_s": 248.99168174357703,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 305.6687633043838,
+          "training_revision": 0,
+          "scores": {
+            "current": 305.6687633043838,
+            "detour-1": 311.4138142352585,
+            "detour-2": 311.20652588909826,
+            "detour-3": 309.73807861133014
+          }
+        },
+        {
+          "id": 19,
+          "robot": "R03",
+          "stage": "to_station",
+          "time_s": 251.4808299483767,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 302.43436531405985,
+          "training_revision": 0,
+          "scores": {
+            "current": 302.43436531405985,
+            "detour-1": 303.2001618720701,
+            "detour-2": 315.11392400784143,
+            "detour-3": 316.7044916308496
+          }
+        },
+        {
+          "id": 20,
+          "robot": "R02",
+          "stage": "to_station",
+          "time_s": 258.82364648252843,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 309.7985107801519,
+          "training_revision": 0,
+          "scores": {
+            "current": 309.7985107801519,
+            "detour-1": 312.49634856523386,
+            "detour-2": 324.05231994018095
+          }
+        },
+        {
+          "id": 21,
+          "robot": "R01",
+          "stage": "returning",
+          "time_s": 299.6545511793383,
+          "selected": "detour-2",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 366.34457996997355,
+          "training_revision": 0,
+          "scores": {
+            "current": 367.7008899808576,
+            "detour-1": 368.2856646230442,
+            "detour-2": 366.34457996997355,
+            "detour-3": 369.4489780975156
+          }
+        },
+        {
+          "id": 22,
+          "robot": "R03",
+          "stage": "returning",
+          "time_s": 312.2770520186115,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 375.7953472909737,
+          "training_revision": 0,
+          "scores": {
+            "current": 375.7953472909737,
+            "detour-1": 376.6561552631167,
+            "detour-2": 377.01502381615876
+          }
+        },
+        {
+          "id": 23,
+          "robot": "R02",
+          "stage": "returning",
+          "time_s": 327.7242272099378,
+          "selected": "current",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 388.48119207194526,
+          "training_revision": 0,
+          "scores": {
+            "current": 388.48119207194526,
+            "detour-1": 391.03636475157873,
+            "detour-2": 389.60153644573774,
+            "detour-3": 392.0114766316284
+          }
+        },
+        {
+          "id": 24,
+          "robot": "R04",
+          "stage": "to_home",
+          "time_s": 329.0646735481266,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 370.09249124263204,
+          "training_revision": 0,
+          "scores": {
+            "current": 370.09249124263204,
+            "detour-1": 370.24042029276274,
+            "detour-2": 373.87580126886064
+          }
+        },
+        {
+          "id": 25,
+          "robot": "R01",
+          "stage": "to_home",
+          "time_s": 371.6170201367447,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 406.8494155895161,
+          "training_revision": 0,
+          "scores": {
+            "current": 406.8494155895161,
+            "detour-1": 409.66824112702193,
+            "detour-2": 417.91405611282426
+          }
+        },
+        {
+          "id": 26,
+          "robot": "R03",
+          "stage": "to_home",
+          "time_s": 378.85066947471785,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 432.0196822040342,
+          "training_revision": 0,
+          "scores": {
+            "current": 432.0196822040342,
+            "detour-1": 433.1634992028883,
+            "detour-2": 437.448223063828,
+            "detour-3": 443.9382965276874
+          }
+        },
+        {
+          "id": 27,
+          "robot": "R02",
+          "stage": "to_home",
+          "time_s": 392.61221996887707,
+          "selected": "free-flow",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 433.90729894546837,
+          "training_revision": 0,
+          "scores": {
+            "current": 434.9983545046819,
+            "free-flow": 433.90729894546837,
+            "detour-1": 444.697424245334
+          }
+        }
+      ],
+      "updates": [],
+      "fit_seconds": 0.06792549998499453,
+      "wall_seconds": 18.867477599997073,
+      "feedback_rows": []
+    },
+    "lightgbm_online": {
+      "makespan": 433.2089688634144,
+      "completed_orders": 8,
+      "push_extensions": 0,
+      "pull_extensions": 314,
+      "intermediate_stops": 106,
+      "stops_in_crossing": 105,
+      "lookahead_calls": 0,
+      "lookahead_timeouts": 0,
+      "lookahead_seconds": 0.0,
+      "deferred_pushes": 0,
+      "last_return": 392.61221996887707,
+      "unloaded_traction_wh": 9.401306402439026,
+      "loaded_traction_wh": 35.016270067567575,
+      "auxiliary_wh": 18.221535407148885,
+      "fleet_wh": 62.639111877155486,
+      "per_robot": {
+        "R01": {
+          "unloaded_wh": 1.7569463143631439,
+          "loaded_wh": 11.276252939189192,
+          "auxiliary_wh": 4.512328462020627
+        },
+        "R02": {
+          "unloaded_wh": 2.7115388685636854,
+          "loaded_wh": 6.919069104729732,
+          "auxiliary_wh": 4.813432987371271
+        },
+        "R03": {
+          "unloaded_wh": 2.965123943089431,
+          "loaded_wh": 9.619568564189189,
+          "auxiliary_wh": 4.770237985593212
+        },
+        "R04": {
+          "unloaded_wh": 1.9676972764227643,
+          "loaded_wh": 7.201379459459461,
+          "auxiliary_wh": 4.125535972163773
+        }
+      },
+      "contacts": 0,
+      "decisions": [
+        {
+          "id": 0,
+          "robot": "R01",
+          "stage": "to_rack",
+          "time_s": 0.0,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 31.805157819998477,
+          "training_revision": 0,
+          "scores": {
+            "current": 31.805157819998477,
+            "detour-1": 31.97421472766756,
+            "detour-2": 34.907482315292654
+          }
+        },
+        {
+          "id": 1,
+          "robot": "R02",
+          "stage": "to_rack",
+          "time_s": 0.0,
+          "selected": "current",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 43.72827479305349,
+          "training_revision": 0,
+          "scores": {
+            "current": 43.72827479305349,
+            "detour-1": 44.54788313257701,
+            "detour-2": 46.5975359289727
+          }
+        },
+        {
+          "id": 2,
+          "robot": "R03",
+          "stage": "to_rack",
+          "time_s": 0.0,
+          "selected": "detour-1",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 43.93320443989614,
+          "training_revision": 0,
+          "scores": {
+            "current": 45.10640122483035,
+            "detour-1": 43.93320443989614,
+            "detour-2": 45.21389341586645
+          }
+        },
+        {
+          "id": 3,
+          "robot": "R04",
+          "stage": "to_rack",
+          "time_s": 0.0,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 43.93320443989614,
+          "training_revision": 0,
+          "scores": {
+            "current": 43.93320443989614,
+            "detour-1": 46.025864480643804,
+            "detour-2": 43.93320443989614
+          }
+        },
+        {
+          "id": 4,
+          "robot": "R01",
+          "stage": "to_station",
+          "time_s": 33.143692571740786,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 94.00460725454457,
+          "training_revision": 1,
+          "scores": {
+            "current": 94.00460725454457,
+            "detour-1": 96.7757316397549,
+            "detour-2": 105.67573855721845,
+            "detour-3": 106.67573855721845
+          }
+        },
+        {
+          "id": 5,
+          "robot": "R03",
+          "stage": "to_station",
+          "time_s": 47.40870951217798,
+          "selected": "free-flow",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 102.27432310484706,
+          "training_revision": 3,
+          "scores": {
+            "current": 105.43628518408671,
+            "free-flow": 102.27432310484706,
+            "detour-1": 116.23237583437384,
+            "detour-2": 119.36216690563312
+          }
+        },
+        {
+          "id": 6,
+          "robot": "R04",
+          "stage": "to_station",
+          "time_s": 47.751063990796716,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 102.61667758346579,
+          "training_revision": 3,
+          "scores": {
+            "current": 102.61667758346579,
+            "detour-1": 102.61667758346579
+          }
+        },
+        {
+          "id": 7,
+          "robot": "R02",
+          "stage": "to_station",
+          "time_s": 57.055970134342104,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 115.43795142021614,
+          "training_revision": 4,
+          "scores": {
+            "current": 115.43795142021614,
+            "detour-1": 115.43795142021614,
+            "detour-2": 122.96376679917455,
+            "detour-3": 122.007076618417
+          }
+        },
+        {
+          "id": 8,
+          "robot": "R01",
+          "stage": "returning",
+          "time_s": 106.50635552951113,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 179.31888240515627,
+          "training_revision": 8,
+          "scores": {
+            "current": 179.31888240515627,
+            "detour-1": 181.06697052181426,
+            "detour-2": 182.34642009645228
+          }
+        },
+        {
+          "id": 9,
+          "robot": "R04",
+          "stage": "returning",
+          "time_s": 118.85544476691804,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 182.9730236680482,
+          "training_revision": 8,
+          "scores": {
+            "current": 182.9730236680482,
+            "detour-1": 182.9730236680482
+          }
+        },
+        {
+          "id": 10,
+          "robot": "R03",
+          "stage": "returning",
+          "time_s": 120.96388764499903,
+          "selected": "free-flow",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 189.34270436687407,
+          "training_revision": 8,
+          "scores": {
+            "current": 192.50466644611373,
+            "free-flow": 189.34270436687407,
+            "detour-1": 190.8568868042767
+          }
+        },
+        {
+          "id": 11,
+          "robot": "R02",
+          "stage": "returning",
+          "time_s": 136.8502038409386,
+          "selected": "free-flow",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 198.75358075674293,
+          "training_revision": 8,
+          "scores": {
+            "current": 199.11757892197355,
+            "free-flow": 198.75358075674293,
+            "detour-1": 199.41198027663484
+          }
+        },
+        {
+          "id": 12,
+          "robot": "R04",
+          "stage": "to_rack",
+          "time_s": 169.8445383745289,
+          "selected": "current",
+          "watched_robot": "R04",
+          "predicted_arrival_s": 190.38029851712685,
+          "training_revision": 8,
+          "scores": {
+            "current": 190.38029851712685,
+            "detour-1": 190.38029851712685
+          }
+        },
+        {
+          "id": 13,
+          "robot": "R01",
+          "stage": "to_rack",
+          "time_s": 181.89724107723157,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 221.44367563959824,
+          "training_revision": 10,
+          "scores": {
+            "current": 221.44367563959824,
+            "detour-1": 222.30247344039233,
+            "detour-2": 224.50247344039232,
+            "detour-3": 224.74521273978544
+          }
+        },
+        {
+          "id": 14,
+          "robot": "R04",
+          "stage": "to_station",
+          "time_s": 196.76093160512195,
+          "selected": "current",
+          "watched_robot": "R04",
+          "predicted_arrival_s": 245.2902264576877,
+          "training_revision": 11,
+          "scores": {
+            "current": 245.2902264576877,
+            "detour-1": 248.62003764000661,
+            "detour-2": 258.6699981783554,
+            "detour-3": 259.5009312675526
+          }
+        },
+        {
+          "id": 15,
+          "robot": "R03",
+          "stage": "to_rack",
+          "time_s": 204.35800423772307,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 246.07688200168238,
+          "training_revision": 12,
+          "scores": {
+            "current": 246.07688200168238,
+            "detour-1": 246.84481340353068,
+            "detour-2": 246.84481340353068,
+            "detour-3": 247.1228691163856
+          }
+        },
+        {
+          "id": 16,
+          "robot": "R02",
+          "stage": "to_rack",
+          "time_s": 208.0474303064901,
+          "selected": "current",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 252.10338824601465,
+          "training_revision": 13,
+          "scores": {
+            "current": 252.10338824601465,
+            "detour-1": 254.05049189221074,
+            "detour-2": 253.4713432657264,
+            "detour-3": 256.01685483173935
+          }
+        },
+        {
+          "id": 17,
+          "robot": "R01",
+          "stage": "to_station",
+          "time_s": 226.95289019407488,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 297.00683474813957,
+          "training_revision": 14,
+          "scores": {
+            "current": 297.00683474813957,
+            "detour-1": 298.5853754924817,
+            "detour-2": 297.86764272028256,
+            "detour-3": 298.75492286479755
+          }
+        },
+        {
+          "id": 18,
+          "robot": "R04",
+          "stage": "returning",
+          "time_s": 248.99168174357703,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 305.75813797385865,
+          "training_revision": 15,
+          "scores": {
+            "current": 305.75813797385865,
+            "detour-1": 312.9966926298498,
+            "detour-2": 312.49887253823726,
+            "detour-3": 310.28096715291855
+          }
+        },
+        {
+          "id": 19,
+          "robot": "R03",
+          "stage": "to_station",
+          "time_s": 251.4808299483767,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 302.5803225994665,
+          "training_revision": 16,
+          "scores": {
+            "current": 302.5803225994665,
+            "detour-1": 303.3461191574767,
+            "detour-2": 314.8951197897366,
+            "detour-3": 317.1172647356895
+          }
+        },
+        {
+          "id": 20,
+          "robot": "R02",
+          "stage": "to_station",
+          "time_s": 257.2029963330109,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 309.157354394326,
+          "training_revision": 17,
+          "scores": {
+            "current": 309.157354394326,
+            "detour-1": 312.135172566136,
+            "detour-2": 323.0326749704948
+          }
+        },
+        {
+          "id": 21,
+          "robot": "R01",
+          "stage": "returning",
+          "time_s": 299.6545511793383,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 369.1206935192785,
+          "training_revision": 19,
+          "scores": {
+            "current": 369.1206935192785,
+            "detour-1": 369.7054681614652,
+            "detour-2": 370.149198669363,
+            "detour-3": 370.8687816359365
+          }
+        },
+        {
+          "id": 22,
+          "robot": "R03",
+          "stage": "returning",
+          "time_s": 312.2770520186115,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 377.2009283239858,
+          "training_revision": 21,
+          "scores": {
+            "current": 377.2009283239858,
+            "detour-1": 378.0617362961288,
+            "detour-2": 378.42060484917084
+          }
+        },
+        {
+          "id": 23,
+          "robot": "R02",
+          "stage": "returning",
+          "time_s": 327.7242272099378,
+          "selected": "current",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 387.3695601099871,
+          "training_revision": 21,
+          "scores": {
+            "current": 387.3695601099871,
+            "detour-1": 390.7963309653684,
+            "detour-2": 393.49780839243704,
+            "detour-3": 393.41705766464054
+          }
+        },
+        {
+          "id": 24,
+          "robot": "R04",
+          "stage": "to_home",
+          "time_s": 329.0646735481266,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 371.0425541922884,
+          "training_revision": 21,
+          "scores": {
+            "current": 371.0425541922884,
+            "detour-1": 371.32714372543944,
+            "detour-2": 373.833845156935
+          }
+        },
+        {
+          "id": 25,
+          "robot": "R01",
+          "stage": "to_home",
+          "time_s": 370.7562121646017,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 405.18555587793225,
+          "training_revision": 23,
+          "scores": {
+            "current": 405.18555587793225,
+            "detour-1": 405.3546127856013,
+            "detour-2": 405.83215609076836
+          }
+        },
+        {
+          "id": 26,
+          "robot": "R03",
+          "stage": "to_home",
+          "time_s": 378.85066947471785,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 427.51781412246123,
+          "training_revision": 24,
+          "scores": {
+            "current": 427.51781412246123,
+            "detour-1": 432.43296280887716,
+            "detour-2": 428.59380146587796
+          }
+        },
+        {
+          "id": 27,
+          "robot": "R02",
+          "stage": "to_home",
+          "time_s": 392.61221996887707,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 434.6769904968157,
+          "training_revision": 25,
+          "scores": {
+            "current": 434.6769904968157,
+            "free-flow": 435.8884533414579,
+            "detour-1": 437.6399726049446
+          }
+        }
+      ],
+      "updates": [
+        {
+          "decision": 0,
+          "robot": "R01",
+          "actual_arrival_s": 31.743692571740784,
+          "leg_started_s": 0.0,
+          "leg": "to_rack"
+        },
+        {
+          "decision": 2,
+          "robot": "R03",
+          "actual_arrival_s": 46.00870951217798,
+          "leg_started_s": 0.0,
+          "leg": "to_rack"
+        },
+        {
+          "decision": 3,
+          "robot": "R03",
+          "actual_arrival_s": 46.00870951217798,
+          "leg_started_s": 0.0,
+          "leg": "to_rack"
+        },
+        {
+          "decision": 1,
+          "robot": "R02",
+          "actual_arrival_s": 55.655970134342105,
+          "leg_started_s": 0.0,
+          "leg": "to_rack"
+        },
+        {
+          "decision": 4,
+          "robot": "R01",
+          "actual_arrival_s": 93.69669282360134,
+          "leg_started_s": 33.143692571740786,
+          "leg": "to_station"
+        },
+        {
+          "decision": 5,
+          "robot": "R03",
+          "actual_arrival_s": 104.49288736386906,
+          "leg_started_s": 47.40870951217798,
+          "leg": "to_station"
+        },
+        {
+          "decision": 6,
+          "robot": "R03",
+          "actual_arrival_s": 104.49288736386906,
+          "leg_started_s": 47.40870951217798,
+          "leg": "to_station"
+        },
+        {
+          "decision": 7,
+          "robot": "R03",
+          "actual_arrival_s": 104.49288736386906,
+          "leg_started_s": 47.40870951217798,
+          "leg": "to_station"
+        },
+        {
+          "decision": 8,
+          "robot": "R01",
+          "actual_arrival_s": 180.49724107723156,
+          "leg_started_s": 106.50635552951113,
+          "leg": "returning"
+        },
+        {
+          "decision": 9,
+          "robot": "R01",
+          "actual_arrival_s": 180.49724107723156,
+          "leg_started_s": 106.50635552951113,
+          "leg": "returning"
+        },
+        {
+          "decision": 12,
+          "robot": "R04",
+          "actual_arrival_s": 195.36093160512195,
+          "leg_started_s": 169.8445383745289,
+          "leg": "to_rack"
+        },
+        {
+          "decision": 10,
+          "robot": "R03",
+          "actual_arrival_s": 202.95800423772306,
+          "leg_started_s": 120.96388764499903,
+          "leg": "returning"
+        },
+        {
+          "decision": 11,
+          "robot": "R02",
+          "actual_arrival_s": 206.6474303064901,
+          "leg_started_s": 136.8502038409386,
+          "leg": "returning"
+        },
+        {
+          "decision": 13,
+          "robot": "R01",
+          "actual_arrival_s": 225.55289019407488,
+          "leg_started_s": 181.89724107723157,
+          "leg": "to_rack"
+        },
+        {
+          "decision": 14,
+          "robot": "R04",
+          "actual_arrival_s": 245.99168174357703,
+          "leg_started_s": 196.76093160512195,
+          "leg": "to_station"
+        },
+        {
+          "decision": 15,
+          "robot": "R03",
+          "actual_arrival_s": 250.0808299483767,
+          "leg_started_s": 204.35800423772307,
+          "leg": "to_rack"
+        },
+        {
+          "decision": 16,
+          "robot": "R02",
+          "actual_arrival_s": 255.80299633301092,
+          "leg_started_s": 208.0474303064901,
+          "leg": "to_rack"
+        },
+        {
+          "decision": 17,
+          "robot": "R01",
+          "actual_arrival_s": 296.6545511793383,
+          "leg_started_s": 226.95289019407488,
+          "leg": "to_station"
+        },
+        {
+          "decision": 18,
+          "robot": "R01",
+          "actual_arrival_s": 296.6545511793383,
+          "leg_started_s": 226.95289019407488,
+          "leg": "to_station"
+        },
+        {
+          "decision": 19,
+          "robot": "R03",
+          "actual_arrival_s": 302.6136783032167,
+          "leg_started_s": 251.4808299483767,
+          "leg": "to_station"
+        },
+        {
+          "decision": 20,
+          "robot": "R03",
+          "actual_arrival_s": 302.6136783032167,
+          "leg_started_s": 251.4808299483767,
+          "leg": "to_station"
+        },
+        {
+          "decision": 21,
+          "robot": "R01",
+          "actual_arrival_s": 369.35621216460174,
+          "leg_started_s": 299.6545511793383,
+          "leg": "returning"
+        },
+        {
+          "decision": 24,
+          "robot": "R01",
+          "actual_arrival_s": 369.35621216460174,
+          "leg_started_s": 299.6545511793383,
+          "leg": "returning"
+        },
+        {
+          "decision": 22,
+          "robot": "R03",
+          "actual_arrival_s": 377.45066947471787,
+          "leg_started_s": 312.2770520186115,
+          "leg": "returning"
+        },
+        {
+          "decision": 23,
+          "robot": "R02",
+          "actual_arrival_s": 391.2122199688771,
+          "leg_started_s": 327.7242272099378,
+          "leg": "returning"
+        },
+        {
+          "decision": 25,
+          "robot": "R01",
+          "actual_arrival_s": 406.10956158185644,
+          "leg_started_s": 370.7562121646017,
+          "leg": "to_home"
+        },
+        {
+          "decision": 26,
+          "robot": "R03",
+          "actual_arrival_s": 429.3214187033891,
+          "leg_started_s": 378.85066947471785,
+          "leg": "to_home"
+        },
+        {
+          "decision": 27,
+          "robot": "R03",
+          "actual_arrival_s": 429.3214187033891,
+          "leg_started_s": 378.85066947471785,
+          "leg": "to_home"
+        }
+      ],
+      "fit_seconds": 0.08374650019686669,
+      "wall_seconds": 18.9169072000077,
+      "feedback_rows": [
+        {
+          "features": {
+            "baseline_remaining": 31.743692571740784,
+            "loaded": false,
+            "pending_orders": 7,
+            "active_routes": 1,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 0,
+            "leg_to_rack": true,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 31.743692571740784
+        },
+        {
+          "features": {
+            "baseline_remaining": 41.18404499172585,
+            "loaded": false,
+            "pending_orders": 5,
+            "active_routes": 3,
+            "same_direction_m": 10.650000000000002,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 5,
+            "leg_to_rack": true,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 46.00870951217798
+        },
+        {
+          "features": {
+            "baseline_remaining": 41.18404499172585,
+            "loaded": false,
+            "pending_orders": 4,
+            "active_routes": 4,
+            "same_direction_m": 10.650000000000002,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 6,
+            "leg_to_rack": true,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 46.00870951217798
+        },
+        {
+          "features": {
+            "baseline_remaining": 42.48473736235372,
+            "loaded": false,
+            "pending_orders": 6,
+            "active_routes": 2,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 1,
+            "leg_to_rack": true,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 55.655970134342105
+        },
+        {
+          "features": {
+            "baseline_remaining": 54.779547673520064,
+            "loaded": true,
+            "pending_orders": 4,
+            "active_routes": 4,
+            "same_direction_m": 3.299999999999999,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 3,
+            "leg_to_rack": false,
+            "leg_to_station": true,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 60.55300025186055
+        },
+        {
+          "features": {
+            "baseline_remaining": 51.129547673520065,
+            "loaded": true,
+            "pending_orders": 4,
+            "active_routes": 3,
+            "same_direction_m": 41.775000000000006,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 23,
+            "leg_to_rack": false,
+            "leg_to_station": true,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 57.08417785169108
+        },
+        {
+          "features": {
+            "baseline_remaining": 51.129547673520065,
+            "loaded": true,
+            "pending_orders": 4,
+            "active_routes": 4,
+            "same_direction_m": 41.775000000000006,
+            "opposite_direction_m": 1.2750000000000004,
+            "shared_nodes": 23,
+            "leg_to_rack": false,
+            "leg_to_station": true,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 56.74182337307234
+        },
+        {
+          "features": {
+            "baseline_remaining": 50.1780076969875,
+            "loaded": true,
+            "pending_orders": 4,
+            "active_routes": 4,
+            "same_direction_m": 29.425,
+            "opposite_direction_m": 9.275,
+            "shared_nodes": 16,
+            "leg_to_rack": false,
+            "leg_to_station": true,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 47.436917229526955
+        },
+        {
+          "features": {
+            "baseline_remaining": 68.21743296937998,
+            "loaded": true,
+            "pending_orders": 4,
+            "active_routes": 3,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 0,
+            "leg_to_rack": false,
+            "leg_to_station": false,
+            "leg_returning": true,
+            "leg_to_home": false
+          },
+          "actual_remaining": 73.99088554772044
+        },
+        {
+          "features": {
+            "baseline_remaining": 59.522484994864996,
+            "loaded": true,
+            "pending_orders": 4,
+            "active_routes": 3,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 1,
+            "leg_to_rack": false,
+            "leg_to_station": false,
+            "leg_returning": true,
+            "leg_to_home": false
+          },
+          "actual_remaining": 61.641796310313524
+        },
+        {
+          "features": {
+            "baseline_remaining": 21.906736385079075,
+            "loaded": false,
+            "pending_orders": 3,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 0,
+            "leg_to_rack": true,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 25.516393230593053
+        },
+        {
+          "features": {
+            "baseline_remaining": 64.84461012652855,
+            "loaded": true,
+            "pending_orders": 4,
+            "active_routes": 4,
+            "same_direction_m": 39.050000000000004,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 20,
+            "leg_to_rack": false,
+            "leg_to_station": false,
+            "leg_returning": true,
+            "leg_to_home": false
+          },
+          "actual_remaining": 81.99411659272403
+        },
+        {
+          "features": {
+            "baseline_remaining": 55.594466422037726,
+            "loaded": true,
+            "pending_orders": 4,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 10.125000000000002,
+            "shared_nodes": 4,
+            "leg_to_rack": false,
+            "leg_to_station": false,
+            "leg_returning": true,
+            "leg_to_home": false
+          },
+          "actual_remaining": 69.79722646555149
+        },
+        {
+          "features": {
+            "baseline_remaining": 40.04599227132933,
+            "loaded": false,
+            "pending_orders": 2,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 0,
+            "leg_to_rack": true,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 43.65564911684331
+        },
+        {
+          "features": {
+            "baseline_remaining": 43.4572975601146,
+            "loaded": true,
+            "pending_orders": 2,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 0,
+            "leg_to_rack": false,
+            "leg_to_station": true,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 49.23075013845508
+        },
+        {
+          "features": {
+            "baseline_remaining": 42.11316886513968,
+            "loaded": false,
+            "pending_orders": 1,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 0,
+            "leg_to_rack": true,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 45.72282571065364
+        },
+        {
+          "features": {
+            "baseline_remaining": 44.14590918100688,
+            "loaded": false,
+            "pending_orders": 0,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 2,
+            "leg_to_rack": true,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 47.755566026520825
+        },
+        {
+          "features": {
+            "baseline_remaining": 63.92820840692294,
+            "loaded": true,
+            "pending_orders": 0,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 1,
+            "leg_to_rack": false,
+            "leg_to_station": true,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 69.7016609852634
+        },
+        {
+          "features": {
+            "baseline_remaining": 50.80441951872868,
+            "loaded": true,
+            "pending_orders": 0,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 1,
+            "leg_to_rack": false,
+            "leg_to_station": true,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 47.66286943576125
+        },
+        {
+          "features": {
+            "baseline_remaining": 45.3593957764995,
+            "loaded": true,
+            "pending_orders": 0,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 0,
+            "leg_to_rack": false,
+            "leg_to_station": true,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 51.13284835484001
+        },
+        {
+          "features": {
+            "baseline_remaining": 45.3593957764995,
+            "loaded": true,
+            "pending_orders": 0,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 3.0749999999999993,
+            "shared_nodes": 2,
+            "leg_to_rack": false,
+            "leg_to_station": true,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 45.410681970205815
+        },
+        {
+          "features": {
+            "baseline_remaining": 63.928208406922934,
+            "loaded": true,
+            "pending_orders": 0,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 1,
+            "leg_to_rack": false,
+            "leg_to_station": false,
+            "leg_returning": true,
+            "leg_to_home": false
+          },
+          "actual_remaining": 69.70166098526346
+        },
+        {
+          "features": {
+            "baseline_remaining": 38.81765950020187,
+            "loaded": true,
+            "pending_orders": 0,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 0,
+            "leg_to_rack": false,
+            "leg_to_station": false,
+            "leg_returning": true,
+            "leg_to_home": false
+          },
+          "actual_remaining": 40.29153861647512
+        },
+        {
+          "features": {
+            "baseline_remaining": 59.40016487776585,
+            "loaded": true,
+            "pending_orders": 0,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 0,
+            "leg_to_rack": false,
+            "leg_to_station": false,
+            "leg_returning": true,
+            "leg_to_home": false
+          },
+          "actual_remaining": 65.17361745610634
+        },
+        {
+          "features": {
+            "baseline_remaining": 56.725849665529616,
+            "loaded": true,
+            "pending_orders": 0,
+            "active_routes": 3,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 1,
+            "leg_to_rack": false,
+            "leg_to_station": false,
+            "leg_returning": true,
+            "leg_to_home": false
+          },
+          "actual_remaining": 63.4879927589393
+        },
+        {
+          "features": {
+            "baseline_remaining": 31.74369257174078,
+            "loaded": false,
+            "pending_orders": 0,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 0,
+            "leg_to_rack": false,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": true
+          },
+          "actual_remaining": 35.35334941725472
+        },
+        {
+          "features": {
+            "baseline_remaining": 46.86109238315726,
+            "loaded": false,
+            "pending_orders": 0,
+            "active_routes": 3,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 1,
+            "leg_to_rack": false,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": true
+          },
+          "actual_remaining": 50.47074922867125
+        },
+        {
+          "features": {
+            "baseline_remaining": 39.06519942763051,
+            "loaded": false,
+            "pending_orders": 0,
+            "active_routes": 3,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 2,
+            "leg_to_rack": false,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": true
+          },
+          "actual_remaining": 36.70919873451203
+        }
+      ]
+    },
+    "svr_fixed": {
+      "makespan": 441.8309921314953,
+      "completed_orders": 8,
+      "push_extensions": 1,
+      "pull_extensions": 333,
+      "intermediate_stops": 106,
+      "stops_in_crossing": 106,
+      "lookahead_calls": 0,
+      "lookahead_timeouts": 0,
+      "lookahead_seconds": 0.0,
+      "deferred_pushes": 0,
+      "last_return": 405.58005850980305,
+      "unloaded_traction_wh": 9.773509254742548,
+      "loaded_traction_wh": 36.283912297297306,
+      "auxiliary_wh": 18.605966308424392,
+      "fleet_wh": 64.66338786046424,
+      "per_robot": {
+        "R01": {
+          "unloaded_wh": 1.6845568699186992,
+          "loaded_wh": 9.466253564189191,
+          "auxiliary_wh": 4.09042715589988
+        },
+        "R02": {
+          "unloaded_wh": 3.362460535230352,
+          "loaded_wh": 7.930817584459461,
+          "auxiliary_wh": 4.909233245905503
+        },
+        "R03": {
+          "unloaded_wh": 2.4820590176151764,
+          "loaded_wh": 11.02232606418919,
+          "auxiliary_wh": 4.73881462084581
+        },
+        "R04": {
+          "unloaded_wh": 2.2444328319783198,
+          "loaded_wh": 7.864515084459459,
+          "auxiliary_wh": 4.867491285773201
+        }
+      },
+      "contacts": 0,
+      "decisions": [
+        {
+          "id": 0,
+          "robot": "R01",
+          "stage": "to_rack",
+          "time_s": 0.0,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 37.175913606517916,
+          "training_revision": 0,
+          "scores": {
+            "current": 37.175913606517916,
+            "detour-1": 37.33548047063553,
+            "detour-2": 40.09797040976693
+          }
+        },
+        {
+          "id": 1,
+          "robot": "R02",
+          "stage": "to_rack",
+          "time_s": 0.0,
+          "selected": "current",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 48.79397468773518,
+          "training_revision": 0,
+          "scores": {
+            "current": 48.79397468773518,
+            "detour-1": 49.503297534985265,
+            "detour-2": 51.23891259928149
+          }
+        },
+        {
+          "id": 2,
+          "robot": "R03",
+          "stage": "to_rack",
+          "time_s": 0.0,
+          "selected": "detour-1",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 49.19042100444981,
+          "training_revision": 0,
+          "scores": {
+            "current": 52.41726526208218,
+            "detour-1": 49.19042100444981,
+            "detour-2": 52.47869673347988
+          }
+        },
+        {
+          "id": 3,
+          "robot": "R04",
+          "stage": "to_rack",
+          "time_s": 0.0,
+          "selected": "detour-1",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 47.424615466843015,
+          "training_revision": 0,
+          "scores": {
+            "current": 49.74058257138162,
+            "detour-1": 47.424615466843015,
+            "detour-2": 49.74058257138162
+          }
+        },
+        {
+          "id": 4,
+          "robot": "R01",
+          "stage": "to_station",
+          "time_s": 33.143692571740786,
+          "selected": "detour-1",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 102.25836703120028,
+          "training_revision": 0,
+          "scores": {
+            "current": 103.47157222764947,
+            "detour-1": 102.25836703120028,
+            "detour-2": 114.12193599703292,
+            "detour-3": 114.93091199424494
+          }
+        },
+        {
+          "id": 5,
+          "robot": "R03",
+          "stage": "to_station",
+          "time_s": 47.40870951217798,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 102.6156734993778,
+          "training_revision": 0,
+          "scores": {
+            "current": 102.6156734993778,
+            "detour-1": 106.01522593661272,
+            "detour-2": 126.39464909292194,
+            "detour-3": 129.08075932268093
+          }
+        },
+        {
+          "id": 6,
+          "robot": "R02",
+          "stage": "to_station",
+          "time_s": 57.055970134342104,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 111.33277420416248,
+          "training_revision": 0,
+          "scores": {
+            "current": 111.33277420416248,
+            "detour-1": 111.33277420416248,
+            "detour-2": 125.32281530543052,
+            "detour-3": 123.95053698113131
+          }
+        },
+        {
+          "id": 7,
+          "robot": "R04",
+          "stage": "to_station",
+          "time_s": 71.65409533370968,
+          "selected": "free-flow",
+          "watched_robot": "R04",
+          "predicted_arrival_s": 128.06026712451586,
+          "training_revision": 0,
+          "scores": {
+            "current": 130.5507831126154,
+            "free-flow": 128.06026712451586,
+            "detour-1": 146.38755000812915
+          }
+        },
+        {
+          "id": 8,
+          "robot": "R01",
+          "stage": "returning",
+          "time_s": 108.37146529264191,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 181.99325570103278,
+          "training_revision": 0,
+          "scores": {
+            "current": 181.99325570103278,
+            "detour-1": 182.00073992709622,
+            "detour-2": 183.28553515391724,
+            "detour-3": 195.30431875174042
+          }
+        },
+        {
+          "id": 9,
+          "robot": "R03",
+          "stage": "returning",
+          "time_s": 109.35799712699985,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 185.1989086340752,
+          "training_revision": 0,
+          "scores": {
+            "current": 185.1989086340752,
+            "free-flow": 191.79868833817085,
+            "detour-1": 191.79868833817085
+          }
+        },
+        {
+          "id": 10,
+          "robot": "R02",
+          "stage": "returning",
+          "time_s": 135.40857498209698,
+          "selected": "current",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 194.42536733960918,
+          "training_revision": 0,
+          "scores": {
+            "current": 194.42536733960918,
+            "detour-1": 196.16533744033828
+          }
+        },
+        {
+          "id": 11,
+          "robot": "R04",
+          "stage": "returning",
+          "time_s": 150.64859948153605,
+          "selected": "detour-1",
+          "watched_robot": "R04",
+          "predicted_arrival_s": 223.2311711355123,
+          "training_revision": 0,
+          "scores": {
+            "current": 226.07635214495184,
+            "free-flow": 225.629622756086,
+            "detour-1": 223.2311711355123,
+            "detour-2": 227.23843621326625
+          }
+        },
+        {
+          "id": 12,
+          "robot": "R01",
+          "stage": "to_rack",
+          "time_s": 185.51043895702037,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 227.52733217837078,
+          "training_revision": 0,
+          "scores": {
+            "current": 227.52733217837078,
+            "detour-1": 228.16714946670163,
+            "detour-2": 231.4551792580449
+          }
+        },
+        {
+          "id": 13,
+          "robot": "R03",
+          "stage": "to_rack",
+          "time_s": 192.1826612597808,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 241.37757535067203,
+          "training_revision": 0,
+          "scores": {
+            "current": 241.37757535067203,
+            "free-flow": 243.81262519801766,
+            "detour-1": 244.68682311165463,
+            "detour-2": 247.47402189248876
+          }
+        },
+        {
+          "id": 14,
+          "robot": "R02",
+          "stage": "to_rack",
+          "time_s": 203.21451496474543,
+          "selected": "current",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 257.09862283423024,
+          "training_revision": 0,
+          "scores": {
+            "current": 257.09862283423024,
+            "detour-1": 259.872282368877,
+            "detour-2": 259.97762158338236,
+            "detour-3": 273.79101317486396
+          }
+        },
+        {
+          "id": 15,
+          "robot": "R04",
+          "stage": "to_rack",
+          "time_s": 221.06394165090597,
+          "selected": "current",
+          "watched_robot": "R04",
+          "predicted_arrival_s": 265.01566996472,
+          "training_revision": 0,
+          "scores": {
+            "current": 265.01566996472,
+            "detour-1": 265.88747797574484,
+            "detour-2": 265.88747797574484,
+            "detour-3": 273.2878058530147
+          }
+        },
+        {
+          "id": 16,
+          "robot": "R01",
+          "stage": "to_station",
+          "time_s": 230.93759114647565,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 276.3785154670513,
+          "training_revision": 0,
+          "scores": {
+            "current": 276.3785154670513,
+            "detour-1": 291.7134050224127,
+            "detour-2": 297.0011039729708,
+            "detour-3": 292.7223156928959
+          }
+        },
+        {
+          "id": 17,
+          "robot": "R03",
+          "stage": "to_station",
+          "time_s": 245.6700983561277,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 321.20896716541984,
+          "training_revision": 0,
+          "scores": {
+            "current": 321.20896716541984,
+            "detour-1": 322.0474564138314,
+            "detour-2": 323.6993111320019,
+            "detour-3": 323.86454988507893
+          }
+        },
+        {
+          "id": 18,
+          "robot": "R02",
+          "stage": "to_station",
+          "time_s": 261.893759616532,
+          "selected": "current",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 316.79721100905067,
+          "training_revision": 0,
+          "scores": {
+            "current": 316.79721100905067,
+            "detour-1": 319.8233168859108,
+            "detour-2": 329.7873373219236,
+            "detour-3": 331.47069369729525
+          }
+        },
+        {
+          "id": 19,
+          "robot": "R04",
+          "stage": "to_station",
+          "time_s": 270.2508809003116,
+          "selected": "current",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 327.7154818316386,
+          "training_revision": 0,
+          "scores": {
+            "current": 327.7154818316386,
+            "detour-1": 328.06520747684567,
+            "detour-2": 338.22436635432973
+          }
+        },
+        {
+          "id": 20,
+          "robot": "R01",
+          "stage": "returning",
+          "time_s": 282.98916054268454,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 325.32186730990804,
+          "training_revision": 0,
+          "scores": {
+            "current": 325.32186730990804,
+            "detour-1": 328.46600902805403
+          }
+        },
+        {
+          "id": 21,
+          "robot": "R03",
+          "stage": "returning",
+          "time_s": 321.3992970326872,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 389.74330129417604,
+          "training_revision": 0,
+          "scores": {
+            "current": 389.74330129417604,
+            "detour-1": 390.635830473237,
+            "detour-2": 391.5551654424113,
+            "detour-3": 392.4024461398401
+          }
+        },
+        {
+          "id": 22,
+          "robot": "R02",
+          "stage": "returning",
+          "time_s": 326.07672220183264,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 393.8898800874172,
+          "training_revision": 0,
+          "scores": {
+            "current": 393.8898800874172,
+            "detour-1": 393.93078449214516,
+            "detour-2": 395.66411184287284,
+            "detour-3": 407.72454883159355
+          }
+        },
+        {
+          "id": 23,
+          "robot": "R04",
+          "stage": "returning",
+          "time_s": 341.5238973931589,
+          "selected": "detour-1",
+          "watched_robot": "R04",
+          "predicted_arrival_s": 402.10681984703854,
+          "training_revision": 0,
+          "scores": {
+            "current": 402.7881082625674,
+            "detour-1": 402.10681984703854,
+            "detour-2": 406.3541236890203,
+            "detour-3": 406.5651302700918
+          }
+        },
+        {
+          "id": 24,
+          "robot": "R01",
+          "stage": "to_home",
+          "time_s": 345.7764159627718,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 366.41863983681475,
+          "training_revision": 0,
+          "scores": {
+            "current": 366.41863983681475,
+            "detour-1": 379.9301967699257,
+            "detour-2": 380.75945996414066,
+            "detour-3": 380.82828847748937
+          }
+        },
+        {
+          "id": 25,
+          "robot": "R03",
+          "stage": "to_home",
+          "time_s": 392.5009580179506,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 424.35968794585693,
+          "training_revision": 0,
+          "scores": {
+            "current": 424.35968794585693,
+            "detour-1": 424.52637593386794,
+            "detour-2": 427.5992166988407
+          }
+        },
+        {
+          "id": 26,
+          "robot": "R02",
+          "stage": "to_home",
+          "time_s": 395.9963684747874,
+          "selected": "current",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 439.6328069097696,
+          "training_revision": 0,
+          "scores": {
+            "current": 439.6328069097696,
+            "detour-1": 440.0492332339588,
+            "detour-2": 442.3747101609785
+          }
+        },
+        {
+          "id": 27,
+          "robot": "R04",
+          "stage": "to_home",
+          "time_s": 405.58005850980305,
+          "selected": "current",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 442.8549610485554,
+          "training_revision": 0,
+          "scores": {
+            "current": 442.8549610485554,
+            "detour-1": 442.8549610485554,
+            "detour-2": 443.9381467872848,
+            "detour-3": 442.8549610485554
+          }
+        }
+      ],
+      "updates": [],
+      "fit_seconds": 0.002550399978645146,
+      "wall_seconds": 20.440565899945796,
+      "feedback_rows": []
+    },
+    "svr_online": {
+      "makespan": 441.8309921314953,
+      "completed_orders": 8,
+      "push_extensions": 1,
+      "pull_extensions": 333,
+      "intermediate_stops": 106,
+      "stops_in_crossing": 106,
+      "lookahead_calls": 0,
+      "lookahead_timeouts": 0,
+      "lookahead_seconds": 0.0,
+      "deferred_pushes": 0,
+      "last_return": 405.58005850980305,
+      "unloaded_traction_wh": 9.773509254742548,
+      "loaded_traction_wh": 36.283912297297306,
+      "auxiliary_wh": 18.605966308424392,
+      "fleet_wh": 64.66338786046424,
+      "per_robot": {
+        "R01": {
+          "unloaded_wh": 1.6845568699186992,
+          "loaded_wh": 9.466253564189191,
+          "auxiliary_wh": 4.09042715589988
+        },
+        "R02": {
+          "unloaded_wh": 3.362460535230352,
+          "loaded_wh": 7.930817584459461,
+          "auxiliary_wh": 4.909233245905503
+        },
+        "R03": {
+          "unloaded_wh": 2.4820590176151764,
+          "loaded_wh": 11.02232606418919,
+          "auxiliary_wh": 4.73881462084581
+        },
+        "R04": {
+          "unloaded_wh": 2.2444328319783198,
+          "loaded_wh": 7.864515084459459,
+          "auxiliary_wh": 4.867491285773201
+        }
+      },
+      "contacts": 0,
+      "decisions": [
+        {
+          "id": 0,
+          "robot": "R01",
+          "stage": "to_rack",
+          "time_s": 0.0,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 37.175913606517916,
+          "training_revision": 0,
+          "scores": {
+            "current": 37.175913606517916,
+            "detour-1": 37.33548047063553,
+            "detour-2": 40.09797040976693
+          }
+        },
+        {
+          "id": 1,
+          "robot": "R02",
+          "stage": "to_rack",
+          "time_s": 0.0,
+          "selected": "current",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 48.79397468773518,
+          "training_revision": 0,
+          "scores": {
+            "current": 48.79397468773518,
+            "detour-1": 49.503297534985265,
+            "detour-2": 51.23891259928149
+          }
+        },
+        {
+          "id": 2,
+          "robot": "R03",
+          "stage": "to_rack",
+          "time_s": 0.0,
+          "selected": "detour-1",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 49.19042100444981,
+          "training_revision": 0,
+          "scores": {
+            "current": 52.41726526208218,
+            "detour-1": 49.19042100444981,
+            "detour-2": 52.47869673347988
+          }
+        },
+        {
+          "id": 3,
+          "robot": "R04",
+          "stage": "to_rack",
+          "time_s": 0.0,
+          "selected": "detour-1",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 47.424615466843015,
+          "training_revision": 0,
+          "scores": {
+            "current": 49.74058257138162,
+            "detour-1": 47.424615466843015,
+            "detour-2": 49.74058257138162
+          }
+        },
+        {
+          "id": 4,
+          "robot": "R01",
+          "stage": "to_station",
+          "time_s": 33.143692571740786,
+          "selected": "detour-1",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 102.17532852123578,
+          "training_revision": 1,
+          "scores": {
+            "current": 103.38129055757248,
+            "detour-1": 102.17532852123578,
+            "detour-2": 113.98339401440151,
+            "detour-3": 114.78885402871641
+          }
+        },
+        {
+          "id": 5,
+          "robot": "R03",
+          "stage": "to_station",
+          "time_s": 47.40870951217798,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 102.56271177130003,
+          "training_revision": 1,
+          "scores": {
+            "current": 102.56271177130003,
+            "detour-1": 105.93308116889469,
+            "detour-2": 126.26199949205704,
+            "detour-3": 128.97284906158262
+          }
+        },
+        {
+          "id": 6,
+          "robot": "R02",
+          "stage": "to_station",
+          "time_s": 57.055970134342104,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 111.25272995163436,
+          "training_revision": 4,
+          "scores": {
+            "current": 111.25272995163436,
+            "detour-1": 111.25272995163436,
+            "detour-2": 125.38459179651599,
+            "detour-3": 123.99377916152683
+          }
+        },
+        {
+          "id": 7,
+          "robot": "R04",
+          "stage": "to_station",
+          "time_s": 71.65409533370968,
+          "selected": "free-flow",
+          "watched_robot": "R04",
+          "predicted_arrival_s": 127.91446468980067,
+          "training_revision": 4,
+          "scores": {
+            "current": 130.51439465288274,
+            "free-flow": 127.91446468980067,
+            "detour-1": 146.30858659192674
+          }
+        },
+        {
+          "id": 8,
+          "robot": "R01",
+          "stage": "returning",
+          "time_s": 108.37146529264191,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 181.6905378122267,
+          "training_revision": 7,
+          "scores": {
+            "current": 181.6905378122267,
+            "detour-1": 181.6979261622726,
+            "detour-2": 182.96629450003712,
+            "detour-3": 194.84123117358564
+          }
+        },
+        {
+          "id": 9,
+          "robot": "R03",
+          "stage": "returning",
+          "time_s": 109.35799712699985,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 184.7465969511698,
+          "training_revision": 7,
+          "scores": {
+            "current": 184.7465969511698,
+            "free-flow": 191.55176331503424,
+            "detour-1": 191.55176331503424
+          }
+        },
+        {
+          "id": 10,
+          "robot": "R02",
+          "stage": "returning",
+          "time_s": 135.40857498209698,
+          "selected": "current",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 194.24471153964652,
+          "training_revision": 7,
+          "scores": {
+            "current": 194.24471153964652,
+            "detour-1": 195.95867903567157
+          }
+        },
+        {
+          "id": 11,
+          "robot": "R04",
+          "stage": "returning",
+          "time_s": 150.64859948153605,
+          "selected": "detour-1",
+          "watched_robot": "R04",
+          "predicted_arrival_s": 223.39214979274448,
+          "training_revision": 8,
+          "scores": {
+            "current": 224.62133875433472,
+            "free-flow": 224.5225661511958,
+            "detour-1": 223.39214979274448,
+            "detour-2": 227.17958486236844
+          }
+        },
+        {
+          "id": 12,
+          "robot": "R01",
+          "stage": "to_rack",
+          "time_s": 185.51043895702037,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 228.42513133893914,
+          "training_revision": 10,
+          "scores": {
+            "current": 228.42513133893914,
+            "detour-1": 229.07195956417354,
+            "detour-2": 232.3025028008621
+          }
+        },
+        {
+          "id": 13,
+          "robot": "R03",
+          "stage": "to_rack",
+          "time_s": 192.1826612597808,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 242.22077632227712,
+          "training_revision": 10,
+          "scores": {
+            "current": 242.22077632227712,
+            "free-flow": 243.8892122963542,
+            "detour-1": 244.75117328683763,
+            "detour-2": 247.5675601100501
+          }
+        },
+        {
+          "id": 14,
+          "robot": "R02",
+          "stage": "to_rack",
+          "time_s": 203.21451496474543,
+          "selected": "current",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 257.8577671543928,
+          "training_revision": 11,
+          "scores": {
+            "current": 257.8577671543928,
+            "detour-1": 260.6152514990363,
+            "detour-2": 260.71977348305137,
+            "detour-3": 273.2400453220535
+          }
+        },
+        {
+          "id": 15,
+          "robot": "R04",
+          "stage": "to_rack",
+          "time_s": 221.06394165090597,
+          "selected": "current",
+          "watched_robot": "R04",
+          "predicted_arrival_s": 265.5351953762132,
+          "training_revision": 12,
+          "scores": {
+            "current": 265.5351953762132,
+            "detour-1": 266.41464824537695,
+            "detour-2": 266.41464824537695,
+            "detour-3": 272.44070965149
+          }
+        },
+        {
+          "id": 16,
+          "robot": "R01",
+          "stage": "to_station",
+          "time_s": 230.93759114647565,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 276.55107998478303,
+          "training_revision": 13,
+          "scores": {
+            "current": 276.55107998478303,
+            "detour-1": 291.6711776098632,
+            "detour-2": 297.54091349176883,
+            "detour-3": 292.6607086386562
+          }
+        },
+        {
+          "id": 17,
+          "robot": "R03",
+          "stage": "to_station",
+          "time_s": 245.6700983561277,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 320.8498784528147,
+          "training_revision": 14,
+          "scores": {
+            "current": 320.8498784528147,
+            "detour-1": 321.6696179101299,
+            "detour-2": 323.2848184387766,
+            "detour-3": 323.44641761521933
+          }
+        },
+        {
+          "id": 18,
+          "robot": "R02",
+          "stage": "to_station",
+          "time_s": 261.893759616532,
+          "selected": "current",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 316.81776052625565,
+          "training_revision": 15,
+          "scores": {
+            "current": 316.81776052625565,
+            "detour-1": 319.7944730153243,
+            "detour-2": 329.5664159197572,
+            "detour-3": 331.2145207107367
+          }
+        },
+        {
+          "id": 19,
+          "robot": "R04",
+          "stage": "to_station",
+          "time_s": 270.2508809003116,
+          "selected": "current",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 328.7012995443258,
+          "training_revision": 16,
+          "scores": {
+            "current": 328.7012995443258,
+            "detour-1": 329.3893276522513,
+            "detour-2": 337.28779914130854
+          }
+        },
+        {
+          "id": 20,
+          "robot": "R01",
+          "stage": "returning",
+          "time_s": 282.98916054268454,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 325.4691042943064,
+          "training_revision": 17,
+          "scores": {
+            "current": 325.4691042943064,
+            "detour-1": 327.9613718456482
+          }
+        },
+        {
+          "id": 21,
+          "robot": "R03",
+          "stage": "returning",
+          "time_s": 321.3992970326872,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 389.8666146128383,
+          "training_revision": 21,
+          "scores": {
+            "current": 389.8666146128383,
+            "detour-1": 390.7632145507579,
+            "detour-2": 391.6862926692347,
+            "detour-3": 392.5366125879401
+          }
+        },
+        {
+          "id": 22,
+          "robot": "R02",
+          "stage": "returning",
+          "time_s": 326.07672220183264,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 394.21423007810404,
+          "training_revision": 21,
+          "scores": {
+            "current": 394.21423007810404,
+            "detour-1": 394.25542562627425,
+            "detour-2": 396.0001232427063,
+            "detour-3": 407.3595667891299
+          }
+        },
+        {
+          "id": 23,
+          "robot": "R04",
+          "stage": "returning",
+          "time_s": 341.5238973931589,
+          "selected": "detour-1",
+          "watched_robot": "R04",
+          "predicted_arrival_s": 402.6785745259701,
+          "training_revision": 21,
+          "scores": {
+            "current": 403.1626714957341,
+            "detour-1": 402.6785745259701,
+            "detour-2": 406.7626969745035,
+            "detour-3": 406.9754792904753
+          }
+        },
+        {
+          "id": 24,
+          "robot": "R01",
+          "stage": "to_home",
+          "time_s": 345.7764159627718,
+          "selected": "current",
+          "watched_robot": "R01",
+          "predicted_arrival_s": 366.34147520913336,
+          "training_revision": 21,
+          "scores": {
+            "current": 366.34147520913336,
+            "detour-1": 379.8432074216812,
+            "detour-2": 380.6694333164164,
+            "detour-3": 380.7379979708933
+          }
+        },
+        {
+          "id": 25,
+          "robot": "R03",
+          "stage": "to_home",
+          "time_s": 392.5009580179506,
+          "selected": "current",
+          "watched_robot": "R03",
+          "predicted_arrival_s": 424.3351179377885,
+          "training_revision": 24,
+          "scores": {
+            "current": 424.3351179377885,
+            "detour-1": 424.5009865209293,
+            "detour-2": 427.55657353971435
+          }
+        },
+        {
+          "id": 26,
+          "robot": "R02",
+          "stage": "to_home",
+          "time_s": 395.9963684747874,
+          "selected": "current",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 439.5235080947612,
+          "training_revision": 24,
+          "scores": {
+            "current": 439.5235080947612,
+            "detour-1": 439.93609615212654,
+            "detour-2": 442.23934030727685
+          }
+        },
+        {
+          "id": 27,
+          "robot": "R04",
+          "stage": "to_home",
+          "time_s": 405.58005850980305,
+          "selected": "current",
+          "watched_robot": "R02",
+          "predicted_arrival_s": 442.76229428607655,
+          "training_revision": 25,
+          "scores": {
+            "current": 442.76229428607655,
+            "detour-1": 442.76229428607655,
+            "detour-2": 443.5556601877479,
+            "detour-3": 442.76229428607655
+          }
+        }
+      ],
+      "updates": [
+        {
+          "decision": 0,
+          "robot": "R01",
+          "actual_arrival_s": 31.743692571740784,
+          "leg_started_s": 0.0,
+          "leg": "to_rack"
+        },
+        {
+          "decision": 1,
+          "robot": "R02",
+          "actual_arrival_s": 55.655970134342105,
+          "leg_started_s": 0.0,
+          "leg": "to_rack"
+        },
+        {
+          "decision": 2,
+          "robot": "R02",
+          "actual_arrival_s": 55.655970134342105,
+          "leg_started_s": 0.0,
+          "leg": "to_rack"
+        },
+        {
+          "decision": 3,
+          "robot": "R02",
+          "actual_arrival_s": 55.655970134342105,
+          "leg_started_s": 0.0,
+          "leg": "to_rack"
+        },
+        {
+          "decision": 4,
+          "robot": "R01",
+          "actual_arrival_s": 96.858654902841,
+          "leg_started_s": 33.143692571740786,
+          "leg": "to_station"
+        },
+        {
+          "decision": 5,
+          "robot": "R03",
+          "actual_arrival_s": 106.35799712699985,
+          "leg_started_s": 47.40870951217798,
+          "leg": "to_station"
+        },
+        {
+          "decision": 6,
+          "robot": "R03",
+          "actual_arrival_s": 106.35799712699985,
+          "leg_started_s": 47.40870951217798,
+          "leg": "to_station"
+        },
+        {
+          "decision": 7,
+          "robot": "R04",
+          "actual_arrival_s": 147.64859948153605,
+          "leg_started_s": 71.65409533370968,
+          "leg": "to_station"
+        },
+        {
+          "decision": 8,
+          "robot": "R01",
+          "actual_arrival_s": 184.11043895702036,
+          "leg_started_s": 108.37146529264191,
+          "leg": "returning"
+        },
+        {
+          "decision": 9,
+          "robot": "R01",
+          "actual_arrival_s": 184.11043895702036,
+          "leg_started_s": 108.37146529264191,
+          "leg": "returning"
+        },
+        {
+          "decision": 10,
+          "robot": "R02",
+          "actual_arrival_s": 201.81451496474543,
+          "leg_started_s": 135.40857498209698,
+          "leg": "returning"
+        },
+        {
+          "decision": 11,
+          "robot": "R04",
+          "actual_arrival_s": 219.66394165090597,
+          "leg_started_s": 150.64859948153605,
+          "leg": "returning"
+        },
+        {
+          "decision": 12,
+          "robot": "R01",
+          "actual_arrival_s": 229.53759114647565,
+          "leg_started_s": 185.51043895702037,
+          "leg": "to_rack"
+        },
+        {
+          "decision": 13,
+          "robot": "R03",
+          "actual_arrival_s": 244.2700983561277,
+          "leg_started_s": 192.1826612597808,
+          "leg": "to_rack"
+        },
+        {
+          "decision": 14,
+          "robot": "R02",
+          "actual_arrival_s": 260.49375961653203,
+          "leg_started_s": 203.21451496474543,
+          "leg": "to_rack"
+        },
+        {
+          "decision": 15,
+          "robot": "R04",
+          "actual_arrival_s": 268.8508809003116,
+          "leg_started_s": 221.06394165090597,
+          "leg": "to_rack"
+        },
+        {
+          "decision": 16,
+          "robot": "R01",
+          "actual_arrival_s": 279.98916054268454,
+          "leg_started_s": 230.93759114647565,
+          "leg": "to_station"
+        },
+        {
+          "decision": 18,
+          "robot": "R02",
+          "actual_arrival_s": 316.4133484864378,
+          "leg_started_s": 261.893759616532,
+          "leg": "to_station"
+        },
+        {
+          "decision": 19,
+          "robot": "R02",
+          "actual_arrival_s": 316.4133484864378,
+          "leg_started_s": 261.893759616532,
+          "leg": "to_station"
+        },
+        {
+          "decision": 17,
+          "robot": "R03",
+          "actual_arrival_s": 318.3992970326872,
+          "leg_started_s": 245.6700983561277,
+          "leg": "to_station"
+        },
+        {
+          "decision": 20,
+          "robot": "R03",
+          "actual_arrival_s": 318.3992970326872,
+          "leg_started_s": 245.6700983561277,
+          "leg": "to_station"
+        },
+        {
+          "decision": 24,
+          "robot": "R01",
+          "actual_arrival_s": 368.13844403098915,
+          "leg_started_s": 345.7764159627718,
+          "leg": "to_home"
+        },
+        {
+          "decision": 21,
+          "robot": "R03",
+          "actual_arrival_s": 391.10095801795063,
+          "leg_started_s": 321.3992970326872,
+          "leg": "returning"
+        },
+        {
+          "decision": 22,
+          "robot": "R03",
+          "actual_arrival_s": 391.10095801795063,
+          "leg_started_s": 321.3992970326872,
+          "leg": "returning"
+        },
+        {
+          "decision": 23,
+          "robot": "R04",
+          "actual_arrival_s": 404.1800585098031,
+          "leg_started_s": 341.5238973931589,
+          "leg": "returning"
+        },
+        {
+          "decision": 25,
+          "robot": "R03",
+          "actual_arrival_s": 426.49331587612284,
+          "leg_started_s": 392.5009580179506,
+          "leg": "to_home"
+        },
+        {
+          "decision": 26,
+          "robot": "R02",
+          "actual_arrival_s": 441.8309921314953,
+          "leg_started_s": 395.9963684747874,
+          "leg": "to_home"
+        },
+        {
+          "decision": 27,
+          "robot": "R02",
+          "actual_arrival_s": 441.8309921314953,
+          "leg_started_s": 395.9963684747874,
+          "leg": "to_home"
+        }
+      ],
+      "fit_seconds": 0.045695500331930816,
+      "wall_seconds": 19.795730900019407,
+      "feedback_rows": [
+        {
+          "features": {
+            "baseline_remaining": 31.743692571740784,
+            "loaded": false,
+            "pending_orders": 7,
+            "active_routes": 1,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 0,
+            "leg_to_rack": true,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 31.743692571740784
+        },
+        {
+          "features": {
+            "baseline_remaining": 42.48473736235372,
+            "loaded": false,
+            "pending_orders": 6,
+            "active_routes": 2,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 1,
+            "leg_to_rack": true,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 55.655970134342105
+        },
+        {
+          "features": {
+            "baseline_remaining": 42.48473736235372,
+            "loaded": false,
+            "pending_orders": 5,
+            "active_routes": 3,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 1,
+            "leg_to_rack": true,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 55.655970134342105
+        },
+        {
+          "features": {
+            "baseline_remaining": 42.48473736235372,
+            "loaded": false,
+            "pending_orders": 4,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 1,
+            "leg_to_rack": true,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 55.655970134342105
+        },
+        {
+          "features": {
+            "baseline_remaining": 57.94150975275972,
+            "loaded": true,
+            "pending_orders": 4,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 1,
+            "leg_to_rack": false,
+            "leg_to_station": true,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 63.71496233110021
+        },
+        {
+          "features": {
+            "baseline_remaining": 51.129547673520065,
+            "loaded": true,
+            "pending_orders": 4,
+            "active_routes": 4,
+            "same_direction_m": 18.725,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 10,
+            "leg_to_rack": false,
+            "leg_to_station": true,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 58.94928761482187
+        },
+        {
+          "features": {
+            "baseline_remaining": 50.1780076969875,
+            "loaded": true,
+            "pending_orders": 4,
+            "active_routes": 4,
+            "same_direction_m": 18.725,
+            "opposite_direction_m": 4.0,
+            "shared_nodes": 10,
+            "leg_to_rack": false,
+            "leg_to_station": true,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 49.302026992657744
+        },
+        {
+          "features": {
+            "baseline_remaining": 44.73826639985129,
+            "loaded": true,
+            "pending_orders": 4,
+            "active_routes": 4,
+            "same_direction_m": 1.2750000000000004,
+            "opposite_direction_m": 10.55,
+            "shared_nodes": 4,
+            "leg_to_rack": false,
+            "leg_to_station": true,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 75.99450414782638
+        },
+        {
+          "features": {
+            "baseline_remaining": 69.96552108603797,
+            "loaded": true,
+            "pending_orders": 4,
+            "active_routes": 3,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 0,
+            "leg_to_rack": false,
+            "leg_to_station": false,
+            "leg_returning": true,
+            "leg_to_home": false
+          },
+          "actual_remaining": 75.73897366437845
+        },
+        {
+          "features": {
+            "baseline_remaining": 69.96552108603797,
+            "loaded": true,
+            "pending_orders": 4,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 1,
+            "leg_to_rack": false,
+            "leg_to_station": false,
+            "leg_returning": true,
+            "leg_to_home": false
+          },
+          "actual_remaining": 74.75244183002052
+        },
+        {
+          "features": {
+            "baseline_remaining": 52.15244731756731,
+            "loaded": true,
+            "pending_orders": 4,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 1.2750000000000004,
+            "shared_nodes": 2,
+            "leg_to_rack": false,
+            "leg_to_station": false,
+            "leg_returning": true,
+            "leg_to_home": false
+          },
+          "actual_remaining": 66.40593998264845
+        },
+        {
+          "features": {
+            "baseline_remaining": 63.24188959102939,
+            "loaded": true,
+            "pending_orders": 4,
+            "active_routes": 4,
+            "same_direction_m": 2.7249999999999996,
+            "opposite_direction_m": 8.0,
+            "shared_nodes": 6,
+            "leg_to_rack": false,
+            "leg_to_station": false,
+            "leg_returning": true,
+            "leg_to_home": false
+          },
+          "actual_remaining": 69.01534216936992
+        },
+        {
+          "features": {
+            "baseline_remaining": 40.41749534394132,
+            "loaded": false,
+            "pending_orders": 3,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 0,
+            "leg_to_rack": true,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 44.02715218945528
+        },
+        {
+          "features": {
+            "baseline_remaining": 48.47778025083294,
+            "loaded": false,
+            "pending_orders": 2,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 0,
+            "leg_to_rack": true,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 52.08743709634692
+        },
+        {
+          "features": {
+            "baseline_remaining": 53.669587806272666,
+            "loaded": false,
+            "pending_orders": 1,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 0,
+            "leg_to_rack": true,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 57.2792446517866
+        },
+        {
+          "features": {
+            "baseline_remaining": 44.17728240389164,
+            "loaded": false,
+            "pending_orders": 0,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 0,
+            "leg_to_rack": true,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 47.786939249405634
+        },
+        {
+          "features": {
+            "baseline_remaining": 38.424294121410874,
+            "loaded": true,
+            "pending_orders": 0,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 1,
+            "leg_to_rack": false,
+            "leg_to_station": true,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 49.05156939620889
+        },
+        {
+          "features": {
+            "baseline_remaining": 48.746136291565335,
+            "loaded": true,
+            "pending_orders": 0,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 0,
+            "leg_to_rack": false,
+            "leg_to_station": true,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 54.51958886990582
+        },
+        {
+          "features": {
+            "baseline_remaining": 47.864760744606095,
+            "loaded": true,
+            "pending_orders": 0,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 3.0749999999999993,
+            "shared_nodes": 2,
+            "leg_to_rack": false,
+            "leg_to_station": true,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 46.16246758612624
+        },
+        {
+          "features": {
+            "baseline_remaining": 66.95574609821892,
+            "loaded": true,
+            "pending_orders": 0,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 1,
+            "leg_to_rack": false,
+            "leg_to_station": true,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 72.72919867655946
+        },
+        {
+          "features": {
+            "baseline_remaining": 37.36604876237369,
+            "loaded": true,
+            "pending_orders": 0,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 0,
+            "leg_to_rack": false,
+            "leg_to_station": true,
+            "leg_returning": false,
+            "leg_to_home": false
+          },
+          "actual_remaining": 35.41013649000263
+        },
+        {
+          "features": {
+            "baseline_remaining": 18.752371222703342,
+            "loaded": false,
+            "pending_orders": 0,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 0,
+            "leg_to_rack": false,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": true
+          },
+          "actual_remaining": 22.36202806821734
+        },
+        {
+          "features": {
+            "baseline_remaining": 63.928208406922934,
+            "loaded": true,
+            "pending_orders": 0,
+            "active_routes": 3,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 1,
+            "leg_to_rack": false,
+            "leg_to_station": false,
+            "leg_returning": true,
+            "leg_to_home": false
+          },
+          "actual_remaining": 69.70166098526346
+        },
+        {
+          "features": {
+            "baseline_remaining": 63.928208406922934,
+            "loaded": true,
+            "pending_orders": 0,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 0,
+            "leg_to_rack": false,
+            "leg_to_station": false,
+            "leg_returning": true,
+            "leg_to_home": false
+          },
+          "actual_remaining": 65.024235816118
+        },
+        {
+          "features": {
+            "baseline_remaining": 56.88270853830368,
+            "loaded": true,
+            "pending_orders": 0,
+            "active_routes": 4,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 5.800000000000001,
+            "shared_nodes": 3,
+            "leg_to_rack": false,
+            "leg_to_station": false,
+            "leg_returning": true,
+            "leg_to_home": false
+          },
+          "actual_remaining": 62.65616111664417
+        },
+        {
+          "features": {
+            "baseline_remaining": 30.38270101265835,
+            "loaded": false,
+            "pending_orders": 0,
+            "active_routes": 3,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 0,
+            "leg_to_rack": false,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": true
+          },
+          "actual_remaining": 33.99235785817223
+        },
+        {
+          "features": {
+            "baseline_remaining": 42.2249668111939,
+            "loaded": false,
+            "pending_orders": 0,
+            "active_routes": 3,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 0,
+            "leg_to_rack": false,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": true
+          },
+          "actual_remaining": 45.83462365670789
+        },
+        {
+          "features": {
+            "baseline_remaining": 35.436769940941716,
+            "loaded": false,
+            "pending_orders": 0,
+            "active_routes": 3,
+            "same_direction_m": 0.0,
+            "opposite_direction_m": 0.0,
+            "shared_nodes": 1,
+            "leg_to_rack": false,
+            "leg_to_station": false,
+            "leg_returning": false,
+            "leg_to_home": true
+          },
+          "actual_remaining": 36.25093362169224
+        }
+      ]
+    }
+  }
+}

@@ -12,29 +12,27 @@ from socs.devs.TESEngin import TESEnginBase
 
 from ..DEVSModelCreator import create_model
 from ..MotionEnergyCollector import attach_motion_collector
-from ..RobotPathPlanner import RobotPathPlanner, _key
 from ..WarehouseLayout import shortest_route
 from .crossed_candidate_screening import bundle_metrics, route_timing
 from .run_crossing_energy_comparison import DEFAULT_CONFIG
 from .run_full_workflow_energy import summarize_run
 
 
-def alternatives(controller, name, goal, baseline):
+def alternatives(controller, name, goal, baseline, *, loaded=False):
     planner = controller.path_planner
-    graph = planner.graph
     blocked = [r["reported_position"] for n, r in controller.roadmap.robots.items() if n != name]
     blocked += [p.vertices[-1] for n, p in controller.roadmap.paths.items() if n != name]
     assignment = {"goal_position": goal}
     routes = {baseline: "current"}
-    fastest = planner.plan(name, assignment, blocked_positions=blocked)
+    clearance = {}
+    fastest = planner.plan(name, assignment, blocked_positions=blocked, loaded=loaded,
+                           clearance_cache=clearance)
     routes.setdefault(fastest, "free-flow")
     for a, b in pairwise(fastest):
         forbidden = (planner.by_position[a], planner.by_position[b])
-        edges = [edge for edge in graph["edges"]
-                 if forbidden not in pairwise(map(_key, edge["path"]))]
-        detour = RobotPathPlanner(controller.roadmap, {**graph, "edges": edges})
         try:
-            path = detour.plan(name, assignment, blocked_positions=blocked)
+            path = planner.plan(name, assignment, blocked_positions=blocked, loaded=loaded,
+                                forbidden_arc=forbidden, clearance_cache=clearance)
         except ValueError:
             continue
         if len(set(path)) == len(path):
@@ -47,7 +45,7 @@ def alternatives(controller, name, goal, baseline):
         pairs = [bundle_metrics({"candidate": path, "remaining": other}) for other in residual]
         metrics[path] = {key: sum(pair[key] for pair in pairs)
                          for key in ("crossings", "reverse_runs", "reverse_length_m")}
-        metrics[path]["free_flow_s"] = route_timing(path)[2]
+        metrics[path]["free_flow_s"] = route_timing(path, loaded=loaded)[2]
     result = {label: path for path, label in routes.items() if label != "detour"}
     detours = {path for path, label in routes.items() if label == "detour"}
     priorities = (("free_flow_s",), ("crossings", "reverse_length_m"),
@@ -194,7 +192,7 @@ def predict_completion(model, now, *, travel=None):
                 predicted_top3_mean_s=mean(finishes[name] for name in tail[:3]))
 
 
-def run(robot_count, order_count, seed, config):
+def run(robot_count, order_count, seed, config, *, capture_features=None):
     model = create_model(robot_count=robot_count, order_count=order_count, seed=seed,
                          full_cycle=True, collision_check=True,
                          rolling_passage="allow", crossing_stops="allow")
@@ -245,9 +243,12 @@ def run(robot_count, order_count, seed, config):
         engine.restore_snapshot(snapshot)
         applied = False
         prediction = None
+        features = None
         checked = len(controller.order_history)
         while isfinite(model.tNext):
             engine.execute_one_step()
+            if capture_features is not None and applied and features is None:
+                features = capture_features(model, engine.tNow, chosen["robot"])
             if prediction is None and len(controller.order_history) != checked:
                 if any(event["event"] == "rack_arrival" and event["order"] == chosen["order"]
                        for event in controller.order_history[checked:]):
@@ -282,6 +283,8 @@ def run(robot_count, order_count, seed, config):
             "actual_top3_mean_s": mean(home[name] for name in actual_tail[:3]),
             "actual_finish_s": home,
         }
+        if features is not None:
+            results[label]["dispatch_features"] = features
     if traces:
         common_end = max(results[label]["rack_arrival_s"] for label in traces)
         for label, (intervals, finished) in traces.items():

@@ -21,7 +21,8 @@ from .warehouse_dispatch_route_experiment import (
 OBJECTIVES = {"max": "predicted_max_s", "top3": "predicted_top3_mean_s"}
 
 
-def run(objective, seed, *, robots=30, orders=100):
+def run(objective, seed, *, robots=30, orders=100, dispatch_predictor=None,
+        collect_training=False):
     model = create_model(robot_count=robots, order_count=orders, seed=seed,
                          full_cycle=True, collision_check=True,
                          rolling_passage="allow", crossing_stops="allow")
@@ -33,6 +34,7 @@ def run(objective, seed, *, robots=30, orders=100):
     travel = free_flow_travel(controller.roadmap.layout)
     start_leg = controller._start_leg
     decisions = []
+    decision_seconds = []
     dispatch = None
     discovering = False
     replacement = None
@@ -57,6 +59,11 @@ def run(objective, seed, *, robots=30, orders=100):
         nonlocal applied, replacement
         engine.restore_snapshot(snapshot)
         replacement, applied = route, False
+        if dispatch_predictor is not None:
+            engine.execute_one_step()
+            if not applied or engine.tNow != dispatch_time:
+                raise RuntimeError("The ML trial did not stop at the dispatch epoch.")
+            return dispatch_predictor(model, engine.tNow, dispatch[0], travel)
         checked = len(controller.order_history)
         previous_time = engine.tNow
         repeated_steps = 0
@@ -89,6 +96,7 @@ def run(objective, seed, *, robots=30, orders=100):
         if not lowering or not controller.pending_orders:
             engine.execute_one_step()
             continue
+        decision_started = perf_counter()
         snapshot = engine.capture_snapshot()
         dispatch = None
         discovering = True
@@ -97,6 +105,7 @@ def run(objective, seed, *, robots=30, orders=100):
         if dispatch is None:
             continue
         name, order, goal, routes = dispatch
+        dispatch_time = engine.tNow
         if not decisions:
             print(f"{objective}: first decision for {name}, order {order}, "
                   f"at {engine.tNow:.3f}s, {len(routes)} candidates", flush=True)
@@ -111,8 +120,11 @@ def run(objective, seed, *, robots=30, orders=100):
         if not applied:
             raise RuntimeError("Selected route was not committed.")
         replacement = None
+        elapsed = perf_counter() - decision_started
+        decision_seconds.append(elapsed)
         decisions.append(dict(time_s=engine.tNow, robot=name, order=order, goal=goal,
-                              selected=best, scores=scores, routes=routes))
+                              selected=best, scores=scores, routes=routes,
+                              decision_wall_seconds=elapsed))
         if len(decisions) <= 3 or len(decisions) % 5 == 0:
             print(f"{objective}: {len(decisions)} decisions, {controller.completed_orders} "
                   f"returns, wall time {perf_counter()-started:.0f}s", flush=True)
@@ -121,11 +133,29 @@ def run(objective, seed, *, robots=30, orders=100):
     stats = summarize_run(engine, collector, orders, config)
     finishes = sorted((event["time"] for event in controller.order_history
                        if event["event"] == "home_arrival"), reverse=True)
+    feedback = []
+    if collect_training:
+        home_times = {event["robot"]: event["time"] for event in controller.order_history
+                      if event["event"] == "home_arrival"}
+        for decision in decisions:
+            rows = decision["scores"][decision["selected"]]["training_features"]
+            epoch = decision["time_s"]
+            feedback.append(dict(seed=seed, order=decision["order"],
+                candidate=decision["selected"], robots=[
+                    dict(name=name, features=features,
+                         actual_remaining=max(0., home_times.get(name, epoch) - epoch))
+                    for name, features in rows.items()
+                ]))
+            for score in decision["scores"].values():
+                score.pop("training_features")
     return dict(objective=objective, seed=seed, robots=robots, orders=orders,
+                route_evaluator="lightgbm" if dispatch_predictor is not None else "devs",
+                route_decision_seconds=sum(decision_seconds),
                 collision_sample_interval_s=sample_interval, policy=["allow", "allow"],
                 observed_top3_mean_s=mean(finishes[:3]), contacts=len(model.collision_history),
                 wall_seconds=perf_counter()-started, decisions=decisions,
-                waits=wait_statistics(controller, 0.), **stats)
+                waits=wait_statistics(controller, 0.),
+                **({"online_feedback": feedback} if collect_training else {}), **stats)
 
 
 def main():
