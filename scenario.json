@@ -1,1 +1,1 @@
-{"robots": 2, "orders": 3, "seed": 0, "rollingPassage": "allow", "crossingStops": "allow"}
+{"robots": 30, "orders": 100, "seed": 0, "rollingPassage": "allow", "crossingStops": "allow"}

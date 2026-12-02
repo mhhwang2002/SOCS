@@ -449,6 +449,8 @@ if (replayURL) {
   $('replay-settings').hidden = false;
   $('cancel').textContent = 'Cancel loading';
   $('status').textContent = 'Load the recorded simulation to watch the run.';
+  $('speed').append(new Option('32', '32'), new Option('64', '64'));
+  $('speed').value = '16';
   fetch('/scenario.json').then(response => response.json()).then(({ robots, orders, seed }) => {
     $('scenario').textContent = `${robots} robots · ${orders} orders · Seed ${seed}`;
     $('model-description').textContent = `${robots} robots · ${orders} orders · Simulation recording`;
