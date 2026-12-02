@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SOCS · RMFS</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body data-replay="./replay.ndjson.gz">
+  <header><a href="/" id="home">SOCS</a><span>Simulation and Optimization of Complex Systems</span></header>
+  <main>
+    <section id="catalog">
+      <h1 id="catalog-title">Simulation models</h1>
+      <button class="model" id="choose"><strong>RMFS</strong><span id="model-description">Mobile robot rack transport and order fulfillment</span><span id="open-model">Open model</span></button>
+    </section>
+    <section id="workspace" hidden>
+      <h1>RMFS <small>Robotic Mobile Fulfillment System</small></h1>
+      <div class="workspace">
+        <details class="panel" id="run-settings" open>
+          <summary>Run settings</summary>
+          <form id="settings">
+            <label>Robots<input id="robots" type="number" min="1" max="32" value="10" required></label>
+            <label>Orders<input id="orders" type="number" min="1" max="100" value="10" required></label>
+            <label class="check"><input id="animation" type="checkbox" checked>Record animation</label>
+            <details id="rmfs-spec-details">
+              <summary>RMFS robot and rack specs</summary>
+              <fieldset id="rmfs-specs">
+                <fieldset>
+                  <legend>Unloaded</legend>
+                  <label>Acceleration (m/s²)<input name="unloaded_acceleration" type="number" min="0.01" max="5" step="any" value="0.41" required></label>
+                  <label>Deceleration (m/s²)<input name="unloaded_deceleration" type="number" min="0.01" max="5" step="any" value="0.41" required></label>
+                  <label>Top speed (m/s)<input name="unloaded_speed" type="number" min="0.05" max="5" step="any" value="2" required></label>
+                  <label>Turn speed (°/s)<input name="unloaded_yaw_speed" type="number" min="1" max="180" step="any" value="55.9125" required></label>
+                  <label>Turn acceleration (°/s²)<input name="unloaded_yaw_acceleration" type="number" min="1" max="720" step="any" value="143.2394" required></label>
+                  <label>Turn deceleration (°/s²)<input name="unloaded_yaw_deceleration" type="number" min="1" max="720" step="any" value="143.2394" required></label>
+                </fieldset>
+                <fieldset>
+                  <legend>Loaded</legend>
+                  <label>Acceleration (m/s²)<input name="loaded_acceleration" type="number" min="0.01" max="5" step="any" value="0.37" required></label>
+                  <label>Deceleration (m/s²)<input name="loaded_deceleration" type="number" min="0.01" max="5" step="any" value="0.37" required></label>
+                  <label>Top speed (m/s)<input name="loaded_speed" type="number" min="0.05" max="5" step="any" value="2" required></label>
+                  <label>Turn speed (°/s)<input name="loaded_yaw_speed" type="number" min="1" max="180" step="any" value="32.4505" required></label>
+                  <label>Turn acceleration (°/s²)<input name="loaded_yaw_acceleration" type="number" min="1" max="720" step="any" value="143.2394" required></label>
+                  <label>Turn deceleration (°/s²)<input name="loaded_yaw_deceleration" type="number" min="1" max="720" step="any" value="143.2394" required></label>
+                </fieldset>
+                <label>Rack mass (kg)<input name="rack_mass" type="number" min="0" max="2000" step="any" value="300" required></label>
+              </fieldset>
+            </details>
+            <button class="primary" id="run">Start simulation</button>
+          </form>
+        </details>
+        <aside class="panel" id="replay-settings" hidden>
+          <h2>Recorded run</h2>
+          <p id="scenario"></p>
+          <button type="button" id="load-replay">Load recording</button>
+          <p><a href="https://socs-rmfs-471738225938.us-central1.run.app">Configure a simulation</a></p>
+        </aside>
+        <div class="panel" id="viewer">
+          <div class="heading">
+            <h2>Simulation</h2>
+            <div class="run-actions">
+              <output id="clock">0.0 s</output>
+              <span class="energy-readout" title="Estimated straight-line traction and auxiliary power for the fleet">Est. energy <output id="energy">0.00 Wh</output></span>
+              <button type="button" id="cancel" hidden>Cancel run</button>
+              <button type="button" id="play" hidden>Pause</button>
+              <button type="button" id="full-screen" aria-controls="viewport">Full screen</button>
+            </div>
+          </div>
+          <div id="viewport" aria-label="RMFS warehouse viewer">
+            <span id="buffering" class="buffering" role="status" hidden>Buffering…</span>
+            <p id="viewer-error" hidden>The 3D viewer could not load. You can still run the simulation and view statistics.</p>
+          </div>
+          <details id="simulation-controls" open>
+            <summary>Simulation controls</summary>
+            <div class="controls" aria-label="View and display controls">
+              <label>View <select id="view-mode" title="In an isometric view, right-drag or twist with two fingers to rotate.">
+                <option value="top">Top View</option>
+                <option value="iso">Iso &amp; Parallel</option>
+                <option value="perspective">Iso &amp; Perspective</option>
+              </select></label>
+              <button data-action="reset-angle" id="reset-angle" hidden>Reset angle</button>
+              <button data-action="info" aria-pressed="true">Info</button><button data-action="wire" aria-pressed="true">Wireframe</button>
+              <span id="sweep-controls" hidden>
+                <button data-action="sweep" aria-pressed="true" title="S · Swept footprint along the remaining planned route">Sweep Path</button>
+                <button data-action="approved" aria-pressed="true" title="G · Portion authorized by the traffic manager and still reserved">Remaining Approved Sweep</button>
+              </span>
+            </div>
+            <div class="controls" id="playback">
+              <label class="buffer-setting">Playback buffer (sec)
+                <input id="playback-buffer" form="settings" type="number" min="0" max="10" step="0.5" value="2" autocomplete="off" required>
+              </label>
+              <label>speed <select id="speed" aria-label="Playback speed" autocomplete="off">
+                <option value="1">1×</option><option value="2">2×</option><option value="4">4×</option>
+                <option value="8" selected>8×</option><option value="16">16×</option><option value="32">32×</option><option value="64">64×</option>
+              </select></label>
+              <input type="range" id="seek" min="0" max="0" step="any" value="0" aria-label="Playback position" aria-describedby="seek-wait" disabled>
+              <small id="seek-wait" hidden>Seeking is available when the recording is ready.</small>
+            </div>
+            <p id="status" role="status">Choose your settings to start a run.</p>
+          </details>
+        </div>
+        <details class="panel" id="phase" hidden>
+          <summary>DEVSph phase diagram</summary>
+          <label>Robot <select id="phase-robot" aria-label="Robot shown in the phase diagram"></select></label>
+          <svg id="graph" viewBox="0 0 560 330" role="img" aria-label="Robot phases and transitions"></svg>
+          <output id="transition"></output>
+        </details>
+        <section class="panel" id="results" hidden>
+          <h2>Run statistics</h2><dl id="metrics"></dl>
+          <details><summary>Orders shipped by robot</summary><dl id="counts"></dl></details>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
