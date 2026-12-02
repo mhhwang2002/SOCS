@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SOCS · RMFS</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-replay="/replay.ndjson.gz">
+  <header><a href="/" id="home">SOCS</a><span>Simulation and Optimization of Complex Systems</span></header>
+  <main>
+    <section id="catalog">
+      <h1 id="catalog-title">Simulation models</h1>
+      <button class="model" id="choose"><strong>RMFS</strong><span id="model-description">Mobile robot rack transport and order fulfillment</span><span id="open-model">Open model</span></button>
+    </section>
+    <section id="workspace" hidden>
+      <h1>RMFS <small>Robotic Mobile Fulfillment System</small></h1>
+      <div class="workspace">
+        <details class="panel" id="run-settings" open>
+          <summary>Run settings</summary>
+          <form id="settings">
+            <label>Robots<input id="robots" type="number" min="1" max="30" value="10" required></label>
+            <label>Orders<input id="orders" type="number" min="1" max="100" value="10" required></label>
+            <label class="check"><input id="animation" type="checkbox" checked>Animation</label>
+            <button class="primary" id="run">Start simulation</button>
+          </form>
+        </details>
+        <aside class="panel" id="replay-settings" hidden>
+          <h2>Recorded run</h2>
+          <p id="scenario"></p>
+          <button type="button" id="load-replay">Load recording</button>
+          <p><a href="https://socs-rmfs-471738225938.us-central1.run.app">Configure a simulation</a></p>
+        </aside>
+        <div class="panel" id="viewer">
+          <div class="heading">
+            <h2>Simulation</h2>
+            <div class="run-actions">
+              <output id="clock">0.0 s</output>
+              <span class="energy-readout" title="Estimated straight-line traction and auxiliary power for the fleet">Est. energy <output id="energy">0.00 Wh</output></span>
+              <button type="button" id="cancel" hidden>Cancel run</button>
+              <button type="button" id="play" hidden>Pause</button>
+              <button type="button" id="full-screen" aria-controls="viewport">Full screen</button>
+            </div>
+          </div>
+          <div id="viewport" aria-label="RMFS warehouse viewer"></div>
+          <details id="simulation-controls" open>
+            <summary>Simulation controls</summary>
+            <div class="controls" aria-label="Camera controls">
+              <button data-action="top" aria-pressed="true">Top view</button><button data-action="iso" aria-pressed="false">Isometric</button>
+              <button data-action="in" aria-label="Zoom in">＋</button><button data-action="out" aria-label="Zoom out">−</button>
+              <button data-action="up" aria-label="Pan up">↑</button><button data-action="down" aria-label="Pan down">↓</button>
+              <button data-action="left" aria-label="Pan left">←</button><button data-action="right" aria-label="Pan right">→</button>
+              <button data-action="info" aria-pressed="true">Info</button><button data-action="wire" aria-pressed="true">Wireframe</button>
+            </div>
+            <div class="controls" id="sweep-controls" aria-label="Sweep overlays" hidden>
+              <button data-action="sweep" aria-pressed="false" title="S · Swept footprint along the remaining planned route">Sweep Path</button>
+              <button data-action="approved" aria-pressed="false" title="G · Portion authorized by the traffic manager and still reserved">Remaining Approved Sweep</button>
+            </div>
+            <div class="controls" id="playback" hidden>
+              <label>Playback speed <select id="speed"><option>1</option><option>2</option><option>4</option><option>8</option><option>16</option></select>×</label>
+              <input type="range" id="seek" min="0" max="0" step="0.05" value="0" aria-label="Playback position">
+            </div>
+            <p id="status" role="status">Choose your settings to start a run.</p>
+          </details>
+        </div>
+        <details class="panel" id="phase" hidden>
+          <summary>DEVSph phase diagram</summary>
+          <label>Robot <select id="phase-robot" aria-label="Robot shown in the phase diagram"></select></label>
+          <svg id="graph" viewBox="0 0 560 330" role="img" aria-label="Robot phases and transitions"></svg>
+          <output id="transition"></output>
+        </details>
+        <section class="panel" id="results" hidden>
+          <h2>Run statistics</h2><dl id="metrics"></dl>
+          <details><summary>Orders shipped by robot</summary><dl id="counts"></dl></details>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
