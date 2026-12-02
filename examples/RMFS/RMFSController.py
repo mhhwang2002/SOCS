@@ -1,9 +1,9 @@
 """One DEVSph controller containing TrafficManager and the shared RoadMap."""
 
-from math import inf, isfinite, atan2, degrees
+from math import dist, inf, isfinite, atan2, degrees
 from heapq import heappush, heappop
 from collections import deque
-from itertools import combinations
+from itertools import combinations, islice, pairwise
 from random import Random
 
 from socs.devs import DEVSph
@@ -14,6 +14,7 @@ from .TrafficManager import TrafficManager
 from .WarehouseTrafficManager import WarehouseTrafficManager
 from .path_geometry import Path, PathPosition, Subpath, TuplePath, sweep_2d, include_path_points
 from .snapshot_state import copy_state
+from .dispatch import match_layers
 
 
 class RMFSController(DEVSph):
@@ -23,7 +24,7 @@ class RMFSController(DEVSph):
                  initial_headings=None, full_cycle=False, workstations=None,
                  service_duration=3.0, departure_policy='destination-clear', safe_prefix=False,
                  motion_extension=True, flexible_crossing=False, crossing_policy='fifo',
-                 traffic_manager_type=TrafficManager):
+                 traffic_manager_type=TrafficManager, dispatch=None, arrival_predictor=None):
         super().__init__("RMFSController")
         self.planning_error = planning_error
         self.initial_paths = dict(paths)
@@ -40,6 +41,19 @@ class RMFSController(DEVSph):
         self.order_mode = rack_positions is not None
         self.rack_positions = dict(rack_positions or {})
         self.seed = seed
+        self.dispatch = dispatch
+        self.arrival_predictor = arrival_predictor
+        if dispatch is not None:
+            if not full_cycle or type(dispatch.get('candidate_racks')) is not int or dispatch['candidate_racks'] not in (1, 2):
+                raise ValueError("Dispatch options require full-cycle orders and one or two candidate racks.")
+            if any(dispatch.get(key) not in ('single', 'multiple') for key in ('rack_matching', 'station_matching')):
+                raise ValueError("Unknown dispatch matching mode.")
+            if dispatch.get('criterion') not in ('fifo', 'random', 'distance', 'eta'):
+                raise ValueError("Unknown dispatch selection criterion.")
+            if dispatch['criterion'] == 'eta' and arrival_predictor is None:
+                raise ValueError("The expected arrival time option requires a trained arrival predictor.")
+        self.batch_dispatch = dispatch is not None and 'multiple' in (
+            dispatch['rack_matching'], dispatch['station_matching'])
         self.initial_headings = dict(initial_headings or {})
         self.roadmap = RoadMap(paths,footprints=footprints,layout=layout)
         self.path_planner = None
@@ -101,6 +115,7 @@ class RMFSController(DEVSph):
         if event is None:
             return False
         if self.full_cycle:
+            self.seen_orders = set()
             return self._cycle_event(event)
         manager = self.traffic_manager
         if self.order_mode and event.port == "?orders":
@@ -152,6 +167,12 @@ class RMFSController(DEVSph):
             self.robot_counts = dict.fromkeys(self.initial_paths, 0)
             self.shipped_orders = 0
             self.finished_assignments = []
+            self.order_racks = {}
+            self.rack_available = dict.fromkeys(self.rack_positions, 0.)
+            self.robot_available = dict.fromkeys(self.initial_paths, 0.)
+            self.station_available = dict.fromkeys(self.workstations, 0.)
+            self.station_waiting = {}
+            self.dispatch_pending = False
 
     def receive_orders(self, orders):
         """Initial batch only; later lifecycle/rolling dispatch is not implemented."""
@@ -216,7 +237,11 @@ class RMFSController(DEVSph):
         self.traffic_manager.install_plan(paths, TuplePath(tuple(paths), tuple(rows)), self.tNow)
 
     def _wait_delay(self):
-        if not self.full_cycle or self.traffic_manager.halted or not self.work_events:
+        if not self.full_cycle or self.traffic_manager.halted:
+            return inf
+        if self.dispatch_pending:
+            return 0.
+        if not self.work_events:
             return inf
         return max(0., self.work_events[0][0]-self.tNow)
 
@@ -231,7 +256,7 @@ class RMFSController(DEVSph):
                        self.roadmap.footprints[other], self.roadmap.policy), self.roadmap.policy.tolerance)
                    for other in self.roadmap.paths if other != name)
 
-    def _plan_leg(self, name, goal, *, loaded):
+    def _plan_leg(self, name, goal, *, loaded, distance_only=False):
         blocked = []
         if self.departure_policy == 'destination-clear':
             if not self._target_clear(name, goal):
@@ -244,7 +269,7 @@ class RMFSController(DEVSph):
         try:
             return self.path_planner.plan(name, {"goal_position": goal},
                                           blocked_positions=blocked, loaded=loaded,
-                                          traffic_routes=traffic_routes)
+                                          traffic_routes=traffic_routes, distance_only=distance_only)
         except ValueError:
             return None
 
@@ -262,6 +287,9 @@ class RMFSController(DEVSph):
         return True
 
     def _dispatch_cycle_orders(self):
+        if self.dispatch is not None:
+            self._dispatch_selected_orders()
+            return
         idle = sorted((n for n, s in self.robot_status.items() if s in ("idle", "home")),
                       key=lambda n: (self.robot_counts[n], n))
         for name in idle:
@@ -274,18 +302,83 @@ class RMFSController(DEVSph):
                 route = self._plan_leg(name, goal, loaded=False)
                 if route is None:
                     continue
-                assignment = dict(order=self.pending_orders.popleft(), rack=rack,
-                                  rack_position=goal)
-                self.assignments[name] = assignment
-                self.rack_reservations[rack] = name
-                self._cycle_log("assigned", name)
-                self._start_leg(name, goal, "to_rack", loaded=False, route=route)
+                self._assign_rack(name, rack, route)
                 break
+
+    def _assign_rack(self, name, rack, route):
+        goal = tuple(self.rack_positions[rack])
+        order = self.pending_orders.popleft()
+        self.order_racks.pop(order, None)
+        self.assignments[name] = dict(order=order, rack=rack, rack_position=goal)
+        self.rack_reservations[rack] = name
+        self._cycle_log("assigned", name)
+        self._start_leg(name, goal, "to_rack", loaded=False, route=route)
+
+    def _route_cost(self, name, route, *, loaded, fifo_rank):
+        criterion = self.dispatch['criterion']
+        if criterion == 'distance':
+            return sum(dist(a, b) for a, b in pairwise(route))
+        if criterion == 'eta':
+            return self.arrival_predictor(self, name, route, loaded)
+        if criterion == 'random':
+            return self.random.random()
+        return fifo_rank
+
+    def _dispatch_selected_orders(self):
+        robots = sorted((name for name, status in self.robot_status.items() if status in ('idle', 'home')),
+                        key=lambda name: (self.robot_available[name], name))
+        racks = sorted((rack for rack in self.rack_positions if rack not in self.rack_reservations),
+                       key=lambda rack: (self.rack_available[rack], repr(rack)))
+        if not robots or not racks or not self.pending_orders:
+            return
+        # Freeze each order's candidates before committing any assignments.
+        # A retry may wait for a reserved candidate to return.
+        population = sorted(racks, key=repr)
+        for order in self.pending_orders:
+            if order not in self.order_racks:
+                rng = Random(f'{self.seed}:rack-candidates:{order}')
+                self.order_racks[order] = rng.sample(population, min(len(racks), self.dispatch['candidate_racks']))
+        distance_only = self.dispatch['criterion'] == 'distance'
+        multiple = self.dispatch['rack_matching'] == 'multiple'
+        while robots and racks and self.pending_orders:
+            orders = list(islice(self.pending_orders, len(robots) if multiple else 1))
+            candidates = {order: set(self.order_racks[order]) for order in orders}
+            eligible = set.union(*candidates.values())
+            routes, costs = {}, []
+            for rack_rank, rack in enumerate(racks):
+                if rack not in eligible:
+                    continue
+                for robot_rank, name in enumerate(robots):
+                    route = self._plan_leg(name, tuple(self.rack_positions[rack]), loaded=False,
+                                           distance_only=distance_only)
+                    if route is not None:
+                        routes[name, rack] = route
+                        cost = self._route_cost(name, route, loaded=False,
+                                                fifo_rank=robot_rank * len(racks) + rack_rank)
+                        costs.append((rack, name, cost))
+            matches = match_layers(orders, (
+                [(order, rack, 0.) for order in orders for rack in racks if rack in candidates[order]],
+                costs,
+            ))
+            if not matches:
+                return
+            for index, (_, rack, name) in enumerate(matches):
+                # Earlier assignments can change route clearance in this batch.
+                route = routes[name, rack] if index == 0 else self._plan_leg(
+                    name, tuple(self.rack_positions[rack]), loaded=False, distance_only=distance_only)
+                if route is None:
+                    return
+                self._assign_rack(name, rack, route)
+                robots.remove(name)
+                racks.remove(rack)
+            if multiple:
+                return
 
     def _leg_arrived(self, name):
         status = self.robot_status[name]
         if status == "to_rack":
             self.robot_status[name] = "waiting_station"
+            self.station_waiting[name] = self.tNow
             self._cycle_log("rack_arrival", name)
         elif status == "to_station":
             self.robot_status[name] = "processing"
@@ -297,6 +390,7 @@ class RMFSController(DEVSph):
             self._cycle_log("rack_return_arrival", name)
         elif status == "to_home":
             self.robot_status[name] = "home"
+            self.robot_available[name] = self.tNow
             self._cycle_log("home_arrival", name)
         else:
             raise ValueError(f"Unexpected movement completion in {status}.")
@@ -311,6 +405,7 @@ class RMFSController(DEVSph):
                                  self.roadmap.footprints[owner], self.roadmap.policy)
             if not region.intersects(remaining, self.roadmap.policy.tolerance):
                 del self.station_reservations[station]
+                self.station_available[station] = self.tNow
                 self._cycle_log("station_released", owner, station_id=station)
 
     def _advance_cycle(self):
@@ -318,10 +413,12 @@ class RMFSController(DEVSph):
             return
         self._release_departed_stations()
         self._dispatch_cycle_orders()
+        if self.dispatch is not None:
+            self._dispatch_selected_stations()
         for name in self.robot_status:
             status = self.robot_status[name]
             assignment = self.assignments.get(name)
-            if status == "waiting_station":
+            if status == "waiting_station" and self.dispatch is None:
                 # Reserve a clear station BEFORE lifting. Plan its route only
                 # after the plant confirms lifting has actually finished.
                 stations = sorted((s for s in self.workstations if s not in self.station_reservations),
@@ -330,15 +427,16 @@ class RMFSController(DEVSph):
                     if (self.departure_policy == 'destination-clear' and
                             not self._target_clear(name, self.workstations[station])):
                         continue
-                    assignment["station"] = station
-                    self.station_reservations[station] = name
-                    self.station_counts[station] += 1
-                    self.robot_status[name] = "lifting"
-                    self.service_commands.append(PortValue(f"!lift_{name}", assignment["rack"]))
-                    self._cycle_log("station_reserved", name)
+                    self._reserve_station(name, station)
                     break
             elif status == "waiting_station_route":
-                self._start_leg(name, self.workstations[assignment["station"]], "to_station", loaded=True)
+                goal = self.workstations[assignment["station"]]
+                if self.dispatch is not None and self.dispatch['criterion'] == 'distance':
+                    route = self._plan_leg(name, goal, loaded=True, distance_only=True)
+                    if route is not None:
+                        self._start_leg(name, goal, "to_station", loaded=True, route=route)
+                else:
+                    self._start_leg(name, goal, "to_station", loaded=True)
             elif status == "waiting_return_route":
                 self._start_leg(name, assignment["rack_position"], "returning", loaded=True)
             elif status in ("idle", "home") and not self.pending_orders:
@@ -348,7 +446,40 @@ class RMFSController(DEVSph):
                 else:
                     self._start_leg(name, home, "to_home", loaded=False)
 
+    def _reserve_station(self, name, station):
+        assignment = self.assignments[name]
+        assignment["station"] = station
+        self.station_reservations[station] = name
+        self.station_counts[station] += 1
+        self.station_waiting.pop(name, None)
+        self.robot_status[name] = "lifting"
+        self.service_commands.append(PortValue(f"!lift_{name}", assignment["rack"]))
+        self._cycle_log("station_reserved", name)
+
+    def _dispatch_selected_stations(self):
+        waiting = sorted(self.station_waiting, key=lambda name: (self.station_waiting[name], name))
+        stations = sorted((s for s in self.workstations if s not in self.station_reservations),
+                          key=lambda s: (self.station_available[s], s))
+        distance_only = self.dispatch['criterion'] == 'distance'
+        costs = []
+        for name in waiting:
+            for rank, station in enumerate(stations):
+                route = self._plan_leg(name, self.workstations[station], loaded=True,
+                                       distance_only=distance_only)
+                if route is not None:
+                    costs.append((name, station, self._route_cost(name, route, loaded=True, fifo_rank=rank)))
+        if self.dispatch['station_matching'] == 'multiple':
+            for name, station in match_layers(waiting, (costs,), strict_prefix=False):
+                self._reserve_station(name, station)
+        else:
+            for name in waiting:
+                choices = [(cost, station) for robot, station, cost in costs
+                           if robot == name and station not in self.station_reservations]
+                if choices:
+                    self._reserve_station(name, min(choices)[1])
+
     def _work_finished(self, event):
+        self.dispatch_pending = False
         while self.work_events and self.work_events[0][0] <= self.tNow+1e-9:
             _, name = heappop(self.work_events)
             if self.robot_status[name] != "processing":
@@ -366,9 +497,10 @@ class RMFSController(DEVSph):
             manager.choose_push(event.value, self.tNow)
         elif event.port == "?orders":
             orders = tuple(event.value)
-            if self.received_orders or len(set(orders)) != len(orders):
-                raise ValueError("Expected one initial batch of unique orders.")
-            self.received_orders = len(orders)
+            if len(set(orders)) != len(orders) or self.seen_orders.intersection(orders):
+                raise ValueError("Expected unique order IDs.")
+            self.seen_orders.update(orders)
+            self.received_orders += len(orders)
             self.pending_orders.extend(orders)
             self._cycle_log("orders_received", count=len(orders))
         else:
@@ -408,11 +540,14 @@ class RMFSController(DEVSph):
                         raise ValueError("Unexpected lower completion.")
                     self._cycle_log("returned", name)
                     self.finished_assignments.append(dict(robot=name, time=self.tNow, **self.assignments[name]))
-                    del self.rack_reservations[self.assignments[name]["rack"]]
+                    rack = self.assignments[name]["rack"]
+                    del self.rack_reservations[rack]
+                    self.rack_available[rack] = self.tNow
                     del self.assignments[name]
                     self.completed_orders += 1
                     self.roadmap.robots[name]["lift_up"] = False
                     self.robot_status[name] = "idle"
+                    self.robot_available[name] = self.tNow
                     break
                 if event.port == f"?collision_{name}":
                     manager.halt(name, event.value, self.tNow)
@@ -421,7 +556,10 @@ class RMFSController(DEVSph):
                     break
             else:
                 raise ValueError(f"Unknown controller report {event.port}.")
-        self._advance_cycle()
+        if self.batch_dispatch:
+            self.dispatch_pending = not manager.halted
+        else:
+            self._advance_cycle()
         self.phase = "Command" if manager.has_commands or self.service_commands else "Wait"
         return True  # Service deadlines may change even if the phase stays Wait.
 
@@ -451,7 +589,9 @@ class RMFSController(DEVSph):
             if self.full_cycle:
                 state["cycle"] = copy_state({name: getattr(self, name) for name in (
                     "service_commands", "work_events", "station_reservations", "station_counts",
-                    "robot_counts", "shipped_orders", "finished_assignments")})
+                    "robot_counts", "shipped_orders", "finished_assignments", "seen_orders",
+                    "order_racks", "rack_available", "robot_available", "station_available",
+                    "station_waiting", "dispatch_pending")})
         return state
 
     def set_snapshot(self, state):

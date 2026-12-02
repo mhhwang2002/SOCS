@@ -24,3 +24,9 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Local build and deployment artifacts
+/.rmfs-ppt-build/
+/texput.log
+/tmp/
+/sites/

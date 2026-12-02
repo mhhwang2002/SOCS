@@ -19,7 +19,8 @@ def create_model(*, robot_count, order_count=100, seed=0, layout=None,
                  collision_check=False, initial_headings=None, full_cycle=False,
                  workstations=None, lift_duration=1.4, lower_duration=1.4,
                  service_duration=3.0, departure_policy='destination-clear',
-                 rolling_passage=None, crossing_stops=None):
+                 rolling_passage=None, crossing_stops=None, drive_profiles=None, turn_profiles=None,
+                 arrivals=None, dispatch=None, arrival_predictor=None):
     """Build order dispatch with persistent physical robots.
 
     robot_starts maps robot names to layout node IDs; rack_positions maps rack
@@ -27,6 +28,13 @@ def create_model(*, robot_count, order_count=100, seed=0, layout=None,
     """
     if not isinstance(robot_count, int) or isinstance(robot_count, bool) or robot_count < 1:
         raise ValueError('robot_count must be at least 1')
+    generator = OrderGenerator(order_count, **(arrivals or {}))
+    if not full_cycle and generator.initial_orders != order_count:
+        raise ValueError('Timed arrivals require full-cycle orders.')
+    if dispatch is not None and dispatch.get('criterion') == 'eta' and arrival_predictor is None:
+        from .arrival_prediction import load_arrival_predictor
+
+        arrival_predictor = load_arrival_predictor()
 
     segmented = rolling_passage is not None or crossing_stops is not None
     if segmented and (not full_cycle or departure_policy != 'destination-clear'):
@@ -59,7 +67,10 @@ def create_model(*, robot_count, order_count=100, seed=0, layout=None,
     if not rack_positions:
         raise ValueError("Supply rack_positions for this layout.")
     if motion_graph is None:
-        if default_layout:
+        if drive_profiles is not None:
+            profiles = dict(zip(('empty', 'loaded'), drive_profiles, strict=True))
+            motion_graph = compile_motion_graph(layout, profiles)
+        elif default_layout:
             cache_name = 'warehouse30_motion_graph.json' if robot_count > 20 else 'warehouse_motion_graph.json'
             cache = FilePath(__file__).with_name("precomputed")/cache_name
             try:
@@ -77,16 +88,17 @@ def create_model(*, robot_count, order_count=100, seed=0, layout=None,
         rack_positions=rack_positions, motion_graph=motion_graph, seed=seed,
         initial_headings=initial_headings, full_cycle=full_cycle,
         workstations=layout.get("warehouse_stations") if workstations is None else workstations,
-        service_duration=service_duration, departure_policy=departure_policy, **controller_options)
+        service_duration=service_duration, departure_policy=departure_policy, dispatch=dispatch,
+        arrival_predictor=arrival_predictor, **controller_options)
     model = RMFS("RMFS_OrderWorkflow" if full_cycle else "RMFS_InitialRackDispatch",
                  collision_check=collision_check)
     robots = tuple(MRobot(name, node, lift_up=False, control_points=layout["control_points"],
                          command_coordinates="metres", stop_on_collision=True,
                          initial_heading_deg=(initial_headings or {}).get(name),
-                         lift_duration=lift_duration, lower_duration=lower_duration, passage_push=rolling)
+                         lift_duration=lift_duration, lower_duration=lower_duration, passage_push=rolling,
+                         drive_profiles=drive_profiles, turn_profiles=turn_profiles)
                    for name, node in robot_starts.items())
     sensors = tuple(PSensor(f"S{i+1}", stop_on_collision=True) for i in range(robot_count))
-    generator = OrderGenerator(order_count)
     model.add_components(controller, generator, *robots, *sensors)
     model.controller, model.robots, model.sensors = controller, robots, sensors
     model.order_generator = generator

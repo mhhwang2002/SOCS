@@ -34,8 +34,17 @@ class RMFS(CoupledDEVS):
         # Command before a simultaneous old-target arrival/turn is executed.
         # Other ties follow names, never object identity or set iteration order.
         if self.IMM:
-            selected = min(self.IMM,key=lambda m:(
-                not (hasattr(m,'traffic_manager') and m.phase=='Command'),m.name))
+            controller = getattr(self, 'controller', None)
+
+            def priority(model):
+                if hasattr(model, 'traffic_manager') and model.phase == 'Command':
+                    return 0, model.name
+                # Collect availability reports at this time before dispatch.
+                if model is controller and getattr(model, 'dispatch_pending', False):
+                    return 2, model.name
+                return 1, model.name
+
+            selected = min(self.IMM, key=priority)
             self.IMM = {selected}
         return super().Delta_y(t)
 

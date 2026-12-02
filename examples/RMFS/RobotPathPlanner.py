@@ -65,7 +65,7 @@ class RobotPathPlanner:
             self.outgoing[_key(edge["source"])].append(edge)
 
     def plan(self, robot, assignment, *, blocked_positions=(), loaded=False,
-             traffic_routes=(), forbidden_arc=None, clearance_cache=None):
+             traffic_routes=(), forbidden_arc=None, clearance_cache=None, distance_only=False):
         """Return a metre-coordinate path to a rack or explicit goal_position.
 
         This first dispatch mode protects every other start and assigned rack
@@ -100,7 +100,7 @@ class RobotPathPlanner:
             excluded = self._edges_by_arc.get(forbidden_arc, ())
         traffic_sweeps = [
             sweep_2d(part, self.roadmap.footprints[part.path.name], self.roadmap.policy).regions
-            for part in traffic_routes if not part.is_point
+            for part in traffic_routes if not distance_only and not part.is_point
         ]
 
         def safe(bounds):
@@ -120,13 +120,14 @@ class RobotPathPlanner:
             return (start,)
         mode = "loaded" if loaded else "empty"
         limits = self.graph["profiles"][mode]
+        heuristic_scale = 1. if distance_only else limits["speed"]
         padding = (hx + margin + tolerance, hy + margin + tolerance)
         sweep_lines = {}
         initial = (self.by_position[start], self.roadmap.robots[robot].get("heading_deg"))
         target = self.by_position[goal]
         costs, previous = {initial: 0.0}, {}
         serial = count()
-        queue = [(dist(start, goal)/limits["speed"], 0.0, next(serial), initial)]
+        queue = [(dist(start, goal)/heuristic_scale, 0.0, next(serial), initial)]
         while queue:
             _, cost, _, state = heappop(queue)
             if cost != costs[state]:
@@ -161,11 +162,14 @@ class RobotPathPlanner:
                     ) / limits["speed"]
                 direction = edge["entry_heading_deg"]
                 turn = 0 if heading is None else abs((direction-heading+180) % 360-180)
-                value = cost+edge["travel_time_s"][mode]+turn/limits["yaw_rate"]+traffic_costs[bounds]
+                if distance_only:
+                    value = cost + dist(self.points[vertex], self.points[nxt])
+                else:
+                    value = cost + edge["travel_time_s"][mode] + turn/limits["yaw_rate"] + traffic_costs[bounds]
                 successor = (nxt, edge["exit_heading_deg"])
                 if value < costs.get(successor, inf):
                     costs[successor] = value
                     previous[successor] = (state, edge)
-                    heappush(queue, (value+dist(self.points[nxt], goal)/limits["speed"],
+                    heappush(queue, (value+dist(self.points[nxt], goal)/heuristic_scale,
                                      value, next(serial), successor))
         raise ValueError("No route avoiding the protected endpoints.")

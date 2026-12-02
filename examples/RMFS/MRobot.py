@@ -20,7 +20,7 @@ class MRobot(DEVSph):
                  stop_on_collision=True, initial_heading_deg=None,
                  command_coordinates="grid", control_points=None,
                  lift_duration=1.4, lower_duration=1.4, passage_push=False, clearance_points=(),
-                 motion_limits=None):
+                 motion_limits=None, drive_profiles=None, turn_profiles=None):
         if command_coordinates not in ("grid", "metres"):
             raise ValueError("command_coordinates must be 'grid' or 'metres'.")
         if initial_heading_deg is not None and not isfinite(initial_heading_deg):
@@ -58,6 +58,9 @@ class MRobot(DEVSph):
         self.stop_on_collision = stop_on_collision
         self.passage_push = passage_push
         self.motion_limits_override = motion_limits
+        self.drive_profiles = (EMPTY, LOADED) if drive_profiles is None else drive_profiles
+        self.turn_profiles = ((_YAW_ACCELERATION, _YAW_ACCELERATION, _EMPTY_YAW_SPEED),
+                              (_YAW_ACCELERATION, _YAW_ACCELERATION, _LOADED_YAW_SPEED)) if turn_profiles is None else turn_profiles
         self.clearance_points = tuple(clearance_points)
         self.add_input_ports("?command", "?collision", "?lift", "?lower", "?orient",
                              "?extend_motion")
@@ -302,7 +305,7 @@ class MRobot(DEVSph):
 
     @property
     def motion_limits(self):
-        return self.motion_limits_override or (LOADED if self._variable.lift_up else EMPTY)
+        return self.motion_limits_override or self.drive_profiles[bool(self._variable.lift_up)]
 
     def motion_plan(self):
         v = self._variable
@@ -342,8 +345,8 @@ class MRobot(DEVSph):
         target = degrees(atan2(direction[1], direction[0]))
         v.turn_angle = (target-v.turn_start_heading+180) % 360-180
         angle = radians(abs(v.turn_angle))
-        yaw_speed = _LOADED_YAW_SPEED if v.lift_up else _EMPTY_YAW_SPEED
-        v.turn_profile = (StraightProfile(angle, _YAW_ACCELERATION, _YAW_ACCELERATION, yaw_speed)
+        acceleration, deceleration, yaw_speed = self.turn_profiles[bool(v.lift_up)]
+        v.turn_profile = (StraightProfile(angle, acceleration, deceleration, yaw_speed)
                           if angle else None)
         v.turn_duration = v.turn_profile.duration if v.turn_profile else 0.0
 
