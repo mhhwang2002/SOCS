@@ -73,16 +73,18 @@ def collect(seed):
     return rows
 
 
-def train_delay(training, fields):
+def train_delay(training, fields, *, inputs=None, coordinate_columns=0):
     import lightgbm as lgb
     import numpy as np
 
-    inputs = np.array([[r["features"][key] for key in fields] for r in training])
+    if inputs is None:
+        inputs = np.array([[r["features"][key] for key in fields] for r in training], dtype=float)
     target = [r["actual_remaining"] - r["features"]["baseline_remaining"] for r in training]
     return lgb.train(
         dict(objective="regression_l1", num_leaves=7, min_data_in_leaf=12,
              learning_rate=.05, num_threads=1, verbosity=-1, seed=0),
-        lgb.Dataset(inputs, label=target, feature_name=list(fields)), num_boost_round=60,
+        lgb.Dataset(inputs, label=target, feature_name=[
+            *fields, *(f"coordinate_{i}" for i in range(coordinate_columns))]), num_boost_round=60,
     )
 
 

@@ -1,0 +1,403 @@
+{
+  "splits": {
+    "train": {
+      "seeds": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "candidates": 91,
+      "snapshots": 24,
+      "robot_labels": 712
+    },
+    "validation": {
+      "seeds": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "candidates": 26,
+      "snapshots": 8,
+      "robot_labels": 205
+    },
+    "test": {
+      "seeds": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "candidates": 31,
+      "snapshots": 8,
+      "robot_labels": 232
+    }
+  },
+  "lightgbm_weight": 0.7,
+  "close_score_seconds": 16.0,
+  "validation_weight_loss": {
+    "0.1": 12.350110440099336,
+    "0.2": 12.350110440099336,
+    "0.3": 14.240537217047752,
+    "0.4": 14.240537217047752,
+    "0.5": 13.463713322399308,
+    "0.6": 9.9856030954574,
+    "0.7": 9.9856030954574,
+    "0.8": 16.29922010250982,
+    "0.9": 16.29922010250982
+  },
+  "validation_threshold_loss": {
+    "0.0": 19.847159222413595,
+    "0.25": 19.847159222413595,
+    "0.5": 19.847159222413595,
+    "1.0": 19.847159222413595,
+    "2.0": 25.2804449107075,
+    "4.0": 18.96682790365508,
+    "8.0": 16.432335227564252,
+    "16.0": 9.815617764008508
+  },
+  "models": {
+    "lightgbm": {
+      "mae_s": 4.640721335314337,
+      "mean_regret_s": 9.16281302990366,
+      "optimal_choices": 5,
+      "choices": [
+        {
+          "seed": 36,
+          "decision": 1,
+          "selected": "current",
+          "best": "current",
+          "actual_s": 477.8669597463184,
+          "best_s": 477.8669597463184,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 36,
+          "decision": 4,
+          "selected": "free-flow",
+          "best": "current",
+          "actual_s": 477.8669597463184,
+          "best_s": 477.8669597463184,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 37,
+          "decision": 1,
+          "selected": "current",
+          "best": "current",
+          "actual_s": 527.3553008138339,
+          "best_s": 527.3553008138339,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 37,
+          "decision": 4,
+          "selected": "current",
+          "best": "detour-1",
+          "actual_s": 527.3553008138339,
+          "best_s": 499.3523678957948,
+          "regret_s": 28.00293291803905
+        },
+        {
+          "seed": 38,
+          "decision": 1,
+          "selected": "current",
+          "best": "current",
+          "actual_s": 497.545310038079,
+          "best_s": 497.545310038079,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 38,
+          "decision": 4,
+          "selected": "current",
+          "best": "detour-2",
+          "actual_s": 497.545310038079,
+          "best_s": 476.20982442758833,
+          "regret_s": 21.33548561049065
+        },
+        {
+          "seed": 39,
+          "decision": 1,
+          "selected": "current",
+          "best": "detour-2",
+          "actual_s": 526.5726709753287,
+          "best_s": 502.60858526462914,
+          "regret_s": 23.964085710699578
+        },
+        {
+          "seed": 39,
+          "decision": 4,
+          "selected": "free-flow",
+          "best": "current",
+          "actual_s": 526.5726709753287,
+          "best_s": 526.5726709753287,
+          "regret_s": 0.0
+        }
+      ]
+    },
+    "image": {
+      "mae_s": 18.6566003473998,
+      "mean_regret_s": 12.86762547183644,
+      "optimal_choices": 4,
+      "choices": [
+        {
+          "seed": 36,
+          "decision": 1,
+          "selected": "detour-3",
+          "best": "current",
+          "actual_s": 509.7665189310808,
+          "best_s": 477.8669597463184,
+          "regret_s": 31.89955918476238
+        },
+        {
+          "seed": 36,
+          "decision": 4,
+          "selected": "free-flow",
+          "best": "current",
+          "actual_s": 477.8669597463184,
+          "best_s": 477.8669597463184,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 37,
+          "decision": 1,
+          "selected": "detour-1",
+          "best": "current",
+          "actual_s": 571.8418271252541,
+          "best_s": 527.3553008138339,
+          "regret_s": 44.48652631142022
+        },
+        {
+          "seed": 37,
+          "decision": 4,
+          "selected": "detour-1",
+          "best": "detour-1",
+          "actual_s": 499.3523678957948,
+          "best_s": 499.3523678957948,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 38,
+          "decision": 1,
+          "selected": "detour-1",
+          "best": "current",
+          "actual_s": 497.545310038079,
+          "best_s": 497.545310038079,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 38,
+          "decision": 4,
+          "selected": "detour-2",
+          "best": "detour-2",
+          "actual_s": 476.20982442758833,
+          "best_s": 476.20982442758833,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 39,
+          "decision": 1,
+          "selected": "current",
+          "best": "detour-2",
+          "actual_s": 526.5726709753287,
+          "best_s": 502.60858526462914,
+          "regret_s": 23.964085710699578
+        },
+        {
+          "seed": 39,
+          "decision": 4,
+          "selected": "detour-1",
+          "best": "current",
+          "actual_s": 529.1635035431381,
+          "best_s": 526.5726709753287,
+          "regret_s": 2.5908325678093433
+        }
+      ]
+    },
+    "weighted_average": {
+      "mae_s": 7.712214416043547,
+      "mean_regret_s": 11.548234198273128,
+      "optimal_choices": 3,
+      "choices": [
+        {
+          "seed": 36,
+          "decision": 1,
+          "selected": "current",
+          "best": "current",
+          "actual_s": 477.8669597463184,
+          "best_s": 477.8669597463184,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 36,
+          "decision": 4,
+          "selected": "detour-1",
+          "best": "current",
+          "actual_s": 477.8669597463184,
+          "best_s": 477.8669597463184,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 37,
+          "decision": 1,
+          "selected": "detour-3",
+          "best": "current",
+          "actual_s": 552.573473035132,
+          "best_s": 527.3553008138339,
+          "regret_s": 25.21817222129812
+        },
+        {
+          "seed": 37,
+          "decision": 4,
+          "selected": "current",
+          "best": "detour-1",
+          "actual_s": 527.3553008138339,
+          "best_s": 499.3523678957948,
+          "regret_s": 28.00293291803905
+        },
+        {
+          "seed": 38,
+          "decision": 1,
+          "selected": "current",
+          "best": "current",
+          "actual_s": 497.545310038079,
+          "best_s": 497.545310038079,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 38,
+          "decision": 4,
+          "selected": "detour-1",
+          "best": "detour-2",
+          "actual_s": 488.81967459592727,
+          "best_s": 476.20982442758833,
+          "regret_s": 12.609850168338937
+        },
+        {
+          "seed": 39,
+          "decision": 1,
+          "selected": "current",
+          "best": "detour-2",
+          "actual_s": 526.5726709753287,
+          "best_s": 502.60858526462914,
+          "regret_s": 23.964085710699578
+        },
+        {
+          "seed": 39,
+          "decision": 4,
+          "selected": "detour-1",
+          "best": "current",
+          "actual_s": 529.1635035431381,
+          "best_s": 526.5726709753287,
+          "regret_s": 2.5908325678093433
+        }
+      ]
+    },
+    "close_score_gate": {
+      "mean_regret_s": 12.86762547183644,
+      "optimal_choices": 4,
+      "image_calls": 8,
+      "changed_choices": 6,
+      "choices": [
+        {
+          "seed": 36,
+          "decision": 1,
+          "selected": "detour-3",
+          "numeric_selection": "current",
+          "best": "current",
+          "actual_s": 509.7665189310808,
+          "best_s": 477.8669597463184,
+          "regret_s": 31.89955918476238,
+          "image_used": true
+        },
+        {
+          "seed": 36,
+          "decision": 4,
+          "selected": "free-flow",
+          "numeric_selection": "free-flow",
+          "best": "current",
+          "actual_s": 477.8669597463184,
+          "best_s": 477.8669597463184,
+          "regret_s": 0.0,
+          "image_used": true
+        },
+        {
+          "seed": 37,
+          "decision": 1,
+          "selected": "detour-1",
+          "numeric_selection": "current",
+          "best": "current",
+          "actual_s": 571.8418271252541,
+          "best_s": 527.3553008138339,
+          "regret_s": 44.48652631142022,
+          "image_used": true
+        },
+        {
+          "seed": 37,
+          "decision": 4,
+          "selected": "detour-1",
+          "numeric_selection": "current",
+          "best": "detour-1",
+          "actual_s": 499.3523678957948,
+          "best_s": 499.3523678957948,
+          "regret_s": 0.0,
+          "image_used": true
+        },
+        {
+          "seed": 38,
+          "decision": 1,
+          "selected": "detour-1",
+          "numeric_selection": "current",
+          "best": "current",
+          "actual_s": 497.545310038079,
+          "best_s": 497.545310038079,
+          "regret_s": 0.0,
+          "image_used": true
+        },
+        {
+          "seed": 38,
+          "decision": 4,
+          "selected": "detour-2",
+          "numeric_selection": "current",
+          "best": "detour-2",
+          "actual_s": 476.20982442758833,
+          "best_s": 476.20982442758833,
+          "regret_s": 0.0,
+          "image_used": true
+        },
+        {
+          "seed": 39,
+          "decision": 1,
+          "selected": "current",
+          "numeric_selection": "current",
+          "best": "detour-2",
+          "actual_s": 526.5726709753287,
+          "best_s": 502.60858526462914,
+          "regret_s": 23.964085710699578,
+          "image_used": true
+        },
+        {
+          "seed": 39,
+          "decision": 4,
+          "selected": "detour-1",
+          "numeric_selection": "free-flow",
+          "best": "current",
+          "actual_s": 529.1635035431381,
+          "best_s": 526.5726709753287,
+          "regret_s": 2.5908325678093433,
+          "image_used": true
+        }
+      ]
+    }
+  }
+}

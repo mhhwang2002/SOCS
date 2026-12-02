@@ -1,0 +1,367 @@
+{
+  "robot_count": 8,
+  "order_count": 16,
+  "dispatch_snapshots": 40,
+  "candidates": 148,
+  "splits": {
+    "train": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "validation": [
+      32,
+      33,
+      34,
+      35
+    ],
+    "test": [
+      36,
+      37,
+      38,
+      39
+    ]
+  },
+  "metadata": {
+    "additional_features": 4,
+    "source": "dispatch-time position and current-leg goal"
+  },
+  "baseline": {
+    "settings": [
+      7,
+      80
+    ],
+    "validation": {
+      "mae_s": 7.317749449384551,
+      "mean_regret_s": 16.29922010250982,
+      "optimal_choices": 4,
+      "choices": [
+        {
+          "seed": 32,
+          "decision": 1,
+          "selected": "current",
+          "best": "detour-2",
+          "actual_s": 560.8952659744452,
+          "best_s": 514.1761174231868,
+          "regret_s": 46.7191485512584
+        },
+        {
+          "seed": 32,
+          "decision": 4,
+          "selected": "current",
+          "best": "detour-2",
+          "actual_s": 560.8952659744452,
+          "best_s": 548.969248677831,
+          "regret_s": 11.92601729661419
+        },
+        {
+          "seed": 33,
+          "decision": 1,
+          "selected": "current",
+          "best": "current",
+          "actual_s": 529.0392268167832,
+          "best_s": 529.0392268167832,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 33,
+          "decision": 4,
+          "selected": "current",
+          "best": "current",
+          "actual_s": 529.0392268167832,
+          "best_s": 529.0392268167832,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 34,
+          "decision": 1,
+          "selected": "current",
+          "best": "detour-1",
+          "actual_s": 529.2289727447454,
+          "best_s": 478.72003668832605,
+          "regret_s": 50.50893605641937
+        },
+        {
+          "seed": 34,
+          "decision": 4,
+          "selected": "current",
+          "best": "current",
+          "actual_s": 529.2289727447454,
+          "best_s": 529.2289727447454,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 35,
+          "decision": 1,
+          "selected": "current",
+          "best": "current",
+          "actual_s": 451.5084335307317,
+          "best_s": 451.5084335307317,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 35,
+          "decision": 4,
+          "selected": "detour-2",
+          "best": "current",
+          "actual_s": 472.7480924465183,
+          "best_s": 451.5084335307317,
+          "regret_s": 21.239658915786606
+        }
+      ]
+    },
+    "test": {
+      "mae_s": 4.640721335314337,
+      "mean_regret_s": 9.16281302990366,
+      "optimal_choices": 5,
+      "choices": [
+        {
+          "seed": 36,
+          "decision": 1,
+          "selected": "current",
+          "best": "current",
+          "actual_s": 477.8669597463184,
+          "best_s": 477.8669597463184,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 36,
+          "decision": 4,
+          "selected": "free-flow",
+          "best": "current",
+          "actual_s": 477.8669597463184,
+          "best_s": 477.8669597463184,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 37,
+          "decision": 1,
+          "selected": "current",
+          "best": "current",
+          "actual_s": 527.3553008138339,
+          "best_s": 527.3553008138339,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 37,
+          "decision": 4,
+          "selected": "current",
+          "best": "detour-1",
+          "actual_s": 527.3553008138339,
+          "best_s": 499.3523678957948,
+          "regret_s": 28.00293291803905
+        },
+        {
+          "seed": 38,
+          "decision": 1,
+          "selected": "current",
+          "best": "current",
+          "actual_s": 497.545310038079,
+          "best_s": 497.545310038079,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 38,
+          "decision": 4,
+          "selected": "current",
+          "best": "detour-2",
+          "actual_s": 497.545310038079,
+          "best_s": 476.20982442758833,
+          "regret_s": 21.33548561049065
+        },
+        {
+          "seed": 39,
+          "decision": 1,
+          "selected": "current",
+          "best": "detour-2",
+          "actual_s": 526.5726709753287,
+          "best_s": 502.60858526462914,
+          "regret_s": 23.964085710699578
+        },
+        {
+          "seed": 39,
+          "decision": 4,
+          "selected": "free-flow",
+          "best": "current",
+          "actual_s": 526.5726709753287,
+          "best_s": 526.5726709753287,
+          "regret_s": 0.0
+        }
+      ]
+    }
+  },
+  "endpoint_lightgbm": {
+    "settings": [
+      15,
+      40
+    ],
+    "validation": {
+      "mae_s": 7.919594733613601,
+      "mean_regret_s": 16.29922010250982,
+      "optimal_choices": 4,
+      "choices": [
+        {
+          "seed": 32,
+          "decision": 1,
+          "selected": "current",
+          "best": "detour-2",
+          "actual_s": 560.8952659744452,
+          "best_s": 514.1761174231868,
+          "regret_s": 46.7191485512584
+        },
+        {
+          "seed": 32,
+          "decision": 4,
+          "selected": "current",
+          "best": "detour-2",
+          "actual_s": 560.8952659744452,
+          "best_s": 548.969248677831,
+          "regret_s": 11.92601729661419
+        },
+        {
+          "seed": 33,
+          "decision": 1,
+          "selected": "current",
+          "best": "current",
+          "actual_s": 529.0392268167832,
+          "best_s": 529.0392268167832,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 33,
+          "decision": 4,
+          "selected": "current",
+          "best": "current",
+          "actual_s": 529.0392268167832,
+          "best_s": 529.0392268167832,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 34,
+          "decision": 1,
+          "selected": "current",
+          "best": "detour-1",
+          "actual_s": 529.2289727447454,
+          "best_s": 478.72003668832605,
+          "regret_s": 50.50893605641937
+        },
+        {
+          "seed": 34,
+          "decision": 4,
+          "selected": "current",
+          "best": "current",
+          "actual_s": 529.2289727447454,
+          "best_s": 529.2289727447454,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 35,
+          "decision": 1,
+          "selected": "current",
+          "best": "current",
+          "actual_s": 451.5084335307317,
+          "best_s": 451.5084335307317,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 35,
+          "decision": 4,
+          "selected": "detour-2",
+          "best": "current",
+          "actual_s": 472.7480924465183,
+          "best_s": 451.5084335307317,
+          "regret_s": 21.239658915786606
+        }
+      ]
+    },
+    "test": {
+      "mae_s": 5.887954287498304,
+      "mean_regret_s": 9.16281302990366,
+      "optimal_choices": 5,
+      "choices": [
+        {
+          "seed": 36,
+          "decision": 1,
+          "selected": "current",
+          "best": "current",
+          "actual_s": 477.8669597463184,
+          "best_s": 477.8669597463184,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 36,
+          "decision": 4,
+          "selected": "detour-1",
+          "best": "current",
+          "actual_s": 477.8669597463184,
+          "best_s": 477.8669597463184,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 37,
+          "decision": 1,
+          "selected": "current",
+          "best": "current",
+          "actual_s": 527.3553008138339,
+          "best_s": 527.3553008138339,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 37,
+          "decision": 4,
+          "selected": "current",
+          "best": "detour-1",
+          "actual_s": 527.3553008138339,
+          "best_s": 499.3523678957948,
+          "regret_s": 28.00293291803905
+        },
+        {
+          "seed": 38,
+          "decision": 1,
+          "selected": "current",
+          "best": "current",
+          "actual_s": 497.545310038079,
+          "best_s": 497.545310038079,
+          "regret_s": 0.0
+        },
+        {
+          "seed": 38,
+          "decision": 4,
+          "selected": "current",
+          "best": "detour-2",
+          "actual_s": 497.545310038079,
+          "best_s": 476.20982442758833,
+          "regret_s": 21.33548561049065
+        },
+        {
+          "seed": 39,
+          "decision": 1,
+          "selected": "current",
+          "best": "detour-2",
+          "actual_s": 526.5726709753287,
+          "best_s": 502.60858526462914,
+          "regret_s": 23.964085710699578
+        },
+        {
+          "seed": 39,
+          "decision": 4,
+          "selected": "current",
+          "best": "current",
+          "actual_s": 526.5726709753287,
+          "best_s": 526.5726709753287,
+          "regret_s": 0.0
+        }
+      ]
+    }
+  },
+  "wall_seconds": 26.071910099941306
+}

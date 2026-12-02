@@ -127,6 +127,208 @@ policy. The resulting makespan and fleet energy should be reported separately.
 This comparison distinguishes the single-robot free-flow travel time used
 during search from the fleet outcomes that emerge during execution.
 
+\section{Experiments to Date}
+\label{sec:experiments-to-date}
+
+The experiments progressed from small roadmap examples to a full warehouse
+workflow. Each comparison below is reported within its own workload and
+decision scope. A single dispatch from a shared snapshot, a complete run
+with repeated route decisions, and a runtime benchmark measure different
+outcomes. Warehouse runs reported here used the existing FIFO traffic
+controller and sensor-confirmed clearance. The full workflow includes rack
+pickup, workstation service, rack return, and final home arrival.
+Energy values are estimates from the existing straight-drive and auxiliary
+power model. Simulated completion times are in seconds, and wall-clock
+times measure execution on the test machine.
+
+\subsection{Small roadmap examples and candidate screening}
+
+The initial experiments used an unloaded dispatch on a small grid and a
+clustered-rack layout. A* searched the roadmap using time costs for straight
+runs and heading changes. The sweep-aware variant added a cost for overlap
+with previously planned residual sweeps. A separate variant prohibited
+opposite-direction use of previously planned arcs.
+
+In the crossed four-robot layout, the four homes and rack assignments were
+held fixed. The five initial bundles were expanded by varying the A* planning
+order and the sweep rules. After deduplication there were 30 route bundles.
+All 30 completed with zero detected contacts. The best measured bundle used
+planning order R3, R2, R1, R4 and prohibited opposing shared arcs. It achieved
+47.755~s and 5.371~Wh. The original sweep-aware bundle took 63.926~s and
+5.775~Wh. With the best planning order and opposing arcs allowed, the result
+was 56.035~s and 5.421~Wh. A bundle with 13.725~m of opposing shared arcs
+ranked third in makespan, while the zero-opposing-distance group contained
+both the best and the worst makespan.
+
+A filter that retained bundles within 6\% of the minimum aggregate free-flow
+travel time retained 22 of the 30 bundles, including the measured best and the
+four fastest. A subsequent screen ranked bundles by free-flow travel time,
+point crossings, contiguous opposing shared runs, and opposing shared
+distance. Adding estimated free-flow occupancy overlap produced the same
+top five and top ten as spatial ranking alone. At a budget of 15, both methods
+retained four of the five fastest bundles and three of the five lowest-energy
+bundles, with different membership. Both methods retained the overall
+best bundle at a budget of five.
+
+\subsection{One warehouse dispatch from a shared snapshot}
+
+In the eight-robot, 16-order pilot with rack-assignment seed 0, R03 was
+redispatched at 166.744~s after a rack return. Five candidates were executed
+from the same snapshot. The A* free-flow candidate reached the assigned
+rack fastest at 65.183~s after dispatch. Detour 1 reached it in 73.462~s
+and achieved the lowest full-run makespan and energy, 528.307~s and
+137.888~Wh. The existing route took 616.593~s and 147.643~Wh for the full
+workflow. All five branches completed with zero detected contacts.
+
+The cumulative distance traveled by the other seven robots was tested as a
+short-horizon indicator. Measuring at R03's candidate-specific rack arrival
+favored detour 2, which had the longest observation window. Distance per
+second and distance at a common horizon both favored detour 3, the second
+fastest full-run candidate. A separate estimate projected each robot's
+remaining travel, service, rack return, and home arrival at R03's rack arrival.
+The maximum predicted completion time favored detour 1, while the mean of
+the three latest predicted completions favored detour 3. Predicted maxima
+underestimated observed makespan by approximately 53--160~s across the
+five branches.
+
+\subsection{Repeated decisions in the 30-robot warehouse}
+
+Table~\ref{tab:warehouse-policy-record} records complete 100-order runs at
+rack-assignment seed 0. In the first two rows, DEVS lookahead ran each
+candidate until the reassigned robot reached its rack. The remaining fleet
+completion times were then estimated. In the next three rows, an offline
+model scored each candidate from the dispatch state using zero seconds of
+DEVS lookahead. These models used the same 264 robot-level training rows
+from eight-robot, 16-order runs. The maximum and latest-three mean refer
+to the aggregation of predicted robot completion times. All rows represent
+completed workflows with zero detected contacts. Wall times are run
+records under the corresponding implementation and execution conditions.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Recorded 30-robot, 100-order workflow runs using final completion estimates.}
+\label{tab:warehouse-policy-record}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Route evaluation & Decision score & Makespan (s) & Energy (Wh) & Wall time \\
+\midrule
+DEVS to rack arrival & Maximum & 3168.65 & 1613.94 & 4:05:07 \\
+DEVS to rack arrival & Latest-three mean & 2492.12 & 1361.15 & 2:53:52 \\
+LightGBM, zero lookahead & Maximum & 2692.66 & 1416.05 & 0:24:53 \\
+LightGBM, zero lookahead & Latest-three mean & 2781.42 & 1482.21 & 0:30:17 \\
+RBF-SVR, zero lookahead & Maximum & 3000.10 & 1545.54 & 0:30:44 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two DEVS policies evaluated 259 and 258 candidate branches,
+respectively. In a separate paired rerun with RBF-SVR, the LightGBM maximum
+policy reproduced its makespan and energy and took 27~min 03~s. The
+average decision latency in that paired comparison was 12.66~s for
+LightGBM and 13.63~s for RBF-SVR, including candidate generation, state
+restoration, feature construction, and model inference.
+
+\subsection{Offline model validation and online updates}
+
+The initial LightGBM and RBF-SVR tests learned a correction to an analytical
+remaining-time estimate. Two held-out small-warehouse rack-assignment seeds
+yielded seven candidate branches. The free-flow estimate, LightGBM with
+state variables, LightGBM with additional route-overlap variables, and
+RBF-SVR with those variables gave robot-level mean absolute errors of
+83.83, 36.75, 35.04, and 37.25~s, respectively. With the maximum predicted
+completion criterion, the LightGBM route-overlap model selected the measured
+best candidate in one of the two cases, with a 53.46~s loss in the other.
+The other three methods selected the measured best in both cases. The
+existing route was the measured best in both cases.
+
+A separate online supervised-learning experiment used current-leg
+completion as the target. It considered home-to-rack, rack-to-workstation,
+workstation-to-rack, redispatch, and homeward legs. Each candidate was
+scored by the latest predicted current-leg completion among a common set
+of affected robots. For the chosen candidate, the input for the predicted
+last robot was retained until that robot completed the identified leg.
+Only that observed completion was used as feedback for the decision.
+Queue size, load, leg type, free-flow time, and residual-route overlap
+summaries were used as inputs.
+
+In a four-robot, eight-order pilot, LightGBM makespan changed from 433.269
+to 433.209~s with online updates. RBF-SVR remained at 441.831~s. At
+30 robots and 100 orders with seed 0, the separate current-leg policies
+gave the results in Table~\ref{tab:warehouse-online-record}. Each online
+run received 330 feedback rows. These came from 106 distinct completed
+legs for LightGBM and 111 for RBF-SVR. The updated models were used for
+299 and 300 subsequent decisions, respectively. Cumulative fitting time,
+including initial fitting, was below 0.65~s in either online run.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Current-leg prediction with and without online supervised updates.}
+\label{tab:warehouse-online-record}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Model & Training policy & Makespan (s) & Energy (Wh) & Wall time \\
+\midrule
+LightGBM & Fixed & 2950.11 & 1498.49 & 0:13:36 \\
+LightGBM & Online & 2941.41 & 1487.95 & 0:13:47 \\
+RBF-SVR & Fixed & 2890.07 & 1511.50 & 0:14:02 \\
+RBF-SVR & Online & 3173.07 & 1617.10 & 0:14:53 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Raw remaining-path coordinates were also added to the fixed LightGBM
+current-leg model. Each robot contributed its physical position, remaining
+waypoint coordinates in traversal order, and destination. Missing waypoint
+columns were padded. In the four-robot pilot, adding coordinates changed
+makespan from 433.27 to 411.75~s at seed 8 and from 409.90 to 431.51~s at
+seed 9. At full scale, both models were trained from 11,562 rows collected
+in two 30-robot runs and were tested at seeds 8 and 9. Adding coordinates
+changed makespan from 2742.59 to 3016.21~s at seed 8 and from 2678.11 to
+2856.57~s at seed 9. Coordinate feature construction took about 0.17~s per
+full run in total. The longest encoded route had 64 points and all
+waypoints were retained.
+
+\subsection{Runtime measurements}
+
+The runtime tests used candidate branches from a common dispatch snapshot.
+For the eight-robot warehouse, evaluating five candidates took 3.781~s
+with sequential CPU evaluation and 2.135~s with process-parallel CPU
+evaluation. For the 30-robot warehouse, four candidates took 76.925~s
+sequentially and 23.640~s in parallel. Repeating the 30-robot benchmark with
+the same four processes gave 23.772~s from a cold pool and 22.531 and
+22.973~s from the reused pool. Candidate scores were preserved.
+
+In a separate 30-robot trial, the CPU and per-request CUDA parallel times
+were 23.416 and 32.032~s. An audit of 1,061 sensor release reports found
+a median of ten robots reevaluated per report, with four to fourteen in
+this case. Event batching reduced sweep backend calls from 17,104 to
+10,458 and reduced CUDA time from 32.462 to 28.695~s in the matched
+batch test. A further test compared CPU, CUDA batching, and CUDA batching
+with resident sweep buffers at 24.180, 32.030, and 28.388~s, respectively.
+Candidate arrivals and scores agreed within each comparison.
+
+A horizon test compared 15, 30, and 45~s of simulated lookahead against
+lookahead through rack arrival. Evaluation times were 11.591, 15.933,
+16.533, and 22.297~s. All horizons selected the existing route under the
+maximum criterion. The latest-three mean selected the existing route at
+the three fixed horizons and detour 1 at rack arrival.
+
+For the LightGBM maximum policy, the 30-robot full-workflow run took
+1539.07~s with 0.1~s periodic sampling and 1363.79~s in event-only mode.
+All 68 route decisions, makespan, and energy agreed. The sampled and
+event-only runs were executed concurrently in separate processes. Event-only
+mode retains contact checks at DEVS events.
+
+Finally, the RMFS snapshot implementation was revised to isolate mutable
+state at the snapshot boundary and share immutable path data and compiled
+tasks. At the first 30-robot redispatch, one capture and five restores fell
+from 2.978 to 0.236~s. Total decision time fell from 5.097 to 2.250~s.
+Candidate paths, scores, and the selected route agreed. This measurement
+covers one redispatch. A complete workflow runtime was not measured after
+the snapshot change.
+
 \begin{thebibliography}{99}
 \bibitem{seifert1995}
 R. W. Seifert, M. G. Kay, and J. R. Wilson.

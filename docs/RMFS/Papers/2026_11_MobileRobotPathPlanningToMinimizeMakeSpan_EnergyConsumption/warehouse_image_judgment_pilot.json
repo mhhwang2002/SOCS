@@ -1,0 +1,121 @@
+{
+  "robots": 8,
+  "orders": 16,
+  "training_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "trials": {
+    "10": {
+      "selected": {
+        "image": "current",
+        "lightgbm": "current"
+      },
+      "best": "free-flow",
+      "lightgbm_scores_s": {
+        "current": 322.86005891894774,
+        "free-flow": 322.86005891894774,
+        "detour-1": 333.66052611577936,
+        "detour-2": 322.86005891894774
+      },
+      "outcomes": {
+        "current": {
+          "makespan": 608.1684880516113,
+          "fleet_wh": 143.9330571173545,
+          "rack_arrival_s": 229.05813699342218
+        },
+        "free-flow": {
+          "makespan": 570.3592372757026,
+          "fleet_wh": 144.8739284141214,
+          "rack_arrival_s": 250.82798532689554
+        },
+        "detour-1": {
+          "makespan": 576.5659171779453,
+          "fleet_wh": 148.5052342148185,
+          "rack_arrival_s": 246.10673778013359
+        },
+        "detour-2": {
+          "makespan": 584.6336868034945,
+          "fleet_wh": 145.0909516925442,
+          "rack_arrival_s": 253.9303098221897
+        }
+      },
+      "image_judgment": {
+        "candidate": "current",
+        "reason": "The route uses the upper horizontal aisle before approaching the rack. The alternatives use more of the horizontal segment that R07 will traverse westbound."
+      }
+    },
+    "11": {
+      "selected": {
+        "image": "detour-1",
+        "lightgbm": "current"
+      },
+      "best": "current",
+      "lightgbm_scores_s": {
+        "current": 400.07045591110625,
+        "detour-1": 400.07045591110625
+      },
+      "outcomes": {
+        "current": {
+          "makespan": 527.7078389039972,
+          "fleet_wh": 139.81970186514891,
+          "rack_arrival_s": 242.9348761508169
+        },
+        "detour-1": {
+          "makespan": 557.9600386235467,
+          "fleet_wh": 138.85577652117948,
+          "rack_arrival_s": 243.26831691224322
+        }
+      },
+      "image_judgment": {
+        "candidate": "detour-1",
+        "reason": "The lower approach stays in the visibly sparse part of the map until its final turn near the rack."
+      }
+    },
+    "12": {
+      "selected": {
+        "image": "detour-2",
+        "lightgbm": "current"
+      },
+      "best": "detour-2",
+      "lightgbm_scores_s": {
+        "current": 386.30376238597853,
+        "free-flow": 386.30376238597853,
+        "detour-1": 386.30376238597853,
+        "detour-2": 386.30376238597853
+      },
+      "outcomes": {
+        "current": {
+          "makespan": 545.3799327437114,
+          "fleet_wh": 142.78105197673864,
+          "rack_arrival_s": 235.56384844489997
+        },
+        "free-flow": {
+          "makespan": 541.9724275621302,
+          "fleet_wh": 139.1097000002224,
+          "rack_arrival_s": 235.77634844489998
+        },
+        "detour-1": {
+          "makespan": 551.1206725964881,
+          "fleet_wh": 140.1078545262343,
+          "rack_arrival_s": 247.32100357945217
+        },
+        "detour-2": {
+          "makespan": 524.5750092823363,
+          "fleet_wh": 139.80691853089263,
+          "rack_arrival_s": 201.11223031362462
+        }
+      },
+      "image_judgment": {
+        "candidate": "detour-2",
+        "reason": "The route passes south of R04's reserved horizontal segment and avoids the junction at its west end."
+      }
+    }
+  }
+}

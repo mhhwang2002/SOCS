@@ -1,9 +1,9 @@
 """Controller-owned blackboard: approval is distinct from plant observation."""
 
-from copy import deepcopy
 from math import dist
 
 from .path_geometry import GeometryPolicy, PathPosition, RectangularFootprint, Subpath, sweep_2d
+from .snapshot_state import copy_state
 
 
 class RoadMap:
@@ -220,11 +220,11 @@ class RoadMap:
         return Subpath(path,start,PathPosition(len(path.vertices)-1) if end is None else end)
 
     def get_snapshot(self):
-        return deepcopy(dict(paths=self.paths, robots=self.robots, history=self.history,
+        return copy_state(dict(paths=self.paths, robots=self.robots, history=self.history,
                              interference_edges=self.interference_edges,components=self.components))
 
     def set_snapshot(self, state):
-        state = deepcopy(state)
+        state = copy_state(state)
         self.paths = state.get("paths", self.paths)
         self.robots, self.history = state["robots"], state["history"]
         self.interference_edges,self.components = state["interference_edges"],state["components"]

@@ -1,0 +1,357 @@
+{
+  "robots": 8,
+  "orders": 16,
+  "training_rows": 712,
+  "metrics": {
+    "current_leg_max": {
+      "mean_regret_s": 9.16281302990366,
+      "optimal_choices": 5
+    },
+    "current_leg_all_max": {
+      "mean_regret_s": 9.16281302990366,
+      "optimal_choices": 5
+    },
+    "predicted_finish_s": {
+      "mean_regret_s": 6.167302316066213,
+      "optimal_choices": 6
+    }
+  },
+  "decisions": [
+    {
+      "seed": 36,
+      "decision": 1,
+      "scores": {
+        "current": {
+          "current_leg_max": 42.67745981582239,
+          "current_leg_all_max": 57.189024415039434,
+          "predicted_finish_s": 385.3856635449048,
+          "predicted_last_robot": "R04",
+          "makespan": 477.8669597463184,
+          "regret_s": 0.0
+        },
+        "detour-1": {
+          "current_leg_max": 47.70283903426547,
+          "current_leg_all_max": 57.189024415039434,
+          "predicted_finish_s": 385.3856635449048,
+          "predicted_last_robot": "R04",
+          "makespan": 530.09198123469,
+          "regret_s": 52.225021488371624
+        },
+        "detour-2": {
+          "current_leg_max": 47.70283903426548,
+          "current_leg_all_max": 57.189024415039434,
+          "predicted_finish_s": 385.3856635449048,
+          "predicted_last_robot": "R04",
+          "makespan": 481.1379551350705,
+          "regret_s": 3.2709953887521124
+        },
+        "detour-3": {
+          "current_leg_max": 50.92648435348611,
+          "current_leg_all_max": 57.189024415039434,
+          "predicted_finish_s": 385.3856635449048,
+          "predicted_last_robot": "R04",
+          "makespan": 509.7665189310808,
+          "regret_s": 31.89955918476238
+        }
+      },
+      "choices": {
+        "current_leg_max": "current",
+        "current_leg_all_max": "current",
+        "predicted_finish_s": "current"
+      }
+    },
+    {
+      "seed": 36,
+      "decision": 4,
+      "scores": {
+        "current": {
+          "current_leg_max": 77.2766529102025,
+          "current_leg_all_max": 77.2766529102025,
+          "predicted_finish_s": 405.32437340974116,
+          "predicted_last_robot": "R08",
+          "makespan": 477.8669597463184,
+          "regret_s": 0.0
+        },
+        "free-flow": {
+          "current_leg_max": 72.97049813666133,
+          "current_leg_all_max": 72.97049813666133,
+          "predicted_finish_s": 405.32437340974116,
+          "predicted_last_robot": "R08",
+          "makespan": 477.8669597463184,
+          "regret_s": 0.0
+        },
+        "detour-1": {
+          "current_leg_max": 73.48261481325821,
+          "current_leg_all_max": 73.48261481325821,
+          "predicted_finish_s": 405.32437340974116,
+          "predicted_last_robot": "R08",
+          "makespan": 477.8669597463184,
+          "regret_s": 0.0
+        },
+        "detour-2": {
+          "current_leg_max": 79.64369427316726,
+          "current_leg_all_max": 79.64369427316726,
+          "predicted_finish_s": 405.32437340974116,
+          "predicted_last_robot": "R08",
+          "makespan": 502.10788570918714,
+          "regret_s": 24.240925962868744
+        },
+        "detour-3": {
+          "current_leg_max": 80.26392111182571,
+          "current_leg_all_max": 80.26392111182571,
+          "predicted_finish_s": 405.32437340974116,
+          "predicted_last_robot": "R08",
+          "makespan": 477.8669597463184,
+          "regret_s": 0.0
+        }
+      },
+      "choices": {
+        "current_leg_max": "free-flow",
+        "current_leg_all_max": "free-flow",
+        "predicted_finish_s": "current"
+      }
+    },
+    {
+      "seed": 37,
+      "decision": 1,
+      "scores": {
+        "current": {
+          "current_leg_max": 76.36968232558391,
+          "current_leg_all_max": 76.36968232558391,
+          "predicted_finish_s": 424.2439891675482,
+          "predicted_last_robot": "R07",
+          "makespan": 527.3553008138339,
+          "regret_s": 0.0
+        },
+        "detour-1": {
+          "current_leg_max": 80.61806088613949,
+          "current_leg_all_max": 80.61806088613949,
+          "predicted_finish_s": 426.04921591364706,
+          "predicted_last_robot": "R06",
+          "makespan": 571.8418271252541,
+          "regret_s": 44.48652631142022
+        },
+        "detour-2": {
+          "current_leg_max": 76.36968232558391,
+          "current_leg_all_max": 76.36968232558391,
+          "predicted_finish_s": 424.2439891675482,
+          "predicted_last_robot": "R07",
+          "makespan": 572.5445630310336,
+          "regret_s": 45.18926221719971
+        },
+        "detour-3": {
+          "current_leg_max": 76.36968232558391,
+          "current_leg_all_max": 76.36968232558391,
+          "predicted_finish_s": 424.2439891675482,
+          "predicted_last_robot": "R07",
+          "makespan": 552.573473035132,
+          "regret_s": 25.21817222129812
+        }
+      },
+      "choices": {
+        "current_leg_max": "current",
+        "current_leg_all_max": "current",
+        "predicted_finish_s": "current"
+      }
+    },
+    {
+      "seed": 37,
+      "decision": 4,
+      "scores": {
+        "current": {
+          "current_leg_max": 17.053114460039836,
+          "current_leg_all_max": 70.16740274351545,
+          "predicted_finish_s": 444.5540651991577,
+          "predicted_last_robot": "R08",
+          "makespan": 527.3553008138339,
+          "regret_s": 28.00293291803905
+        },
+        "detour-1": {
+          "current_leg_max": 19.85889331754369,
+          "current_leg_all_max": 70.16740274351545,
+          "predicted_finish_s": 444.5540651991577,
+          "predicted_last_robot": "R08",
+          "makespan": 499.3523678957948,
+          "regret_s": 0.0
+        }
+      },
+      "choices": {
+        "current_leg_max": "current",
+        "current_leg_all_max": "current",
+        "predicted_finish_s": "current"
+      }
+    },
+    {
+      "seed": 38,
+      "decision": 1,
+      "scores": {
+        "current": {
+          "current_leg_max": 53.43339607139608,
+          "current_leg_all_max": 53.43339607139608,
+          "predicted_finish_s": 423.84512495818143,
+          "predicted_last_robot": "R08",
+          "makespan": 497.545310038079,
+          "regret_s": 0.0
+        },
+        "detour-1": {
+          "current_leg_max": 54.30016082706804,
+          "current_leg_all_max": 54.30016082706804,
+          "predicted_finish_s": 423.84512495818143,
+          "predicted_last_robot": "R08",
+          "makespan": 497.545310038079,
+          "regret_s": 0.0
+        },
+        "detour-2": {
+          "current_leg_max": 53.43339607139608,
+          "current_leg_all_max": 53.43339607139608,
+          "predicted_finish_s": 423.84512495818143,
+          "predicted_last_robot": "R08",
+          "makespan": 513.3246993698372,
+          "regret_s": 15.779389331758182
+        },
+        "detour-3": {
+          "current_leg_max": 53.43339607139608,
+          "current_leg_all_max": 53.43339607139608,
+          "predicted_finish_s": 423.84512495818143,
+          "predicted_last_robot": "R08",
+          "makespan": 497.545310038079,
+          "regret_s": 0.0
+        }
+      },
+      "choices": {
+        "current_leg_max": "current",
+        "current_leg_all_max": "current",
+        "predicted_finish_s": "current"
+      }
+    },
+    {
+      "seed": 38,
+      "decision": 4,
+      "scores": {
+        "current": {
+          "current_leg_max": 46.030972178123115,
+          "current_leg_all_max": 46.957890474056924,
+          "predicted_finish_s": 396.1977234555795,
+          "predicted_last_robot": "R08",
+          "makespan": 497.545310038079,
+          "regret_s": 21.33548561049065
+        },
+        "detour-1": {
+          "current_leg_max": 46.8897699789172,
+          "current_leg_all_max": 46.957890474056924,
+          "predicted_finish_s": 396.1977234555795,
+          "predicted_last_robot": "R08",
+          "makespan": 488.81967459592727,
+          "regret_s": 12.609850168338937
+        },
+        "detour-2": {
+          "current_leg_max": 52.66604465086899,
+          "current_leg_all_max": 52.66604465086899,
+          "predicted_finish_s": 396.1977234555795,
+          "predicted_last_robot": "R08",
+          "makespan": 476.20982442758833,
+          "regret_s": 0.0
+        },
+        "detour-3": {
+          "current_leg_max": 52.84159147101411,
+          "current_leg_all_max": 52.84159147101411,
+          "predicted_finish_s": 396.1977234555795,
+          "predicted_last_robot": "R08",
+          "makespan": 476.3853712477334,
+          "regret_s": 0.1755468201450867
+        }
+      },
+      "choices": {
+        "current_leg_max": "current",
+        "current_leg_all_max": "current",
+        "predicted_finish_s": "current"
+      }
+    },
+    {
+      "seed": 39,
+      "decision": 1,
+      "scores": {
+        "current": {
+          "current_leg_max": 65.87868911034514,
+          "current_leg_all_max": 65.87868911034514,
+          "predicted_finish_s": 471.19862545191035,
+          "predicted_last_robot": "R07",
+          "makespan": 526.5726709753287,
+          "regret_s": 23.964085710699578
+        },
+        "detour-1": {
+          "current_leg_max": 65.87868911034514,
+          "current_leg_all_max": 65.87868911034514,
+          "predicted_finish_s": 471.19862545191035,
+          "predicted_last_robot": "R07",
+          "makespan": 505.8612644802413,
+          "regret_s": 3.2526792156121473
+        },
+        "detour-2": {
+          "current_leg_max": 65.87868911034514,
+          "current_leg_all_max": 65.87868911034514,
+          "predicted_finish_s": 470.7046258506347,
+          "predicted_last_robot": "R07",
+          "makespan": 502.60858526462914,
+          "regret_s": 0.0
+        },
+        "detour-3": {
+          "current_leg_max": 65.87868911034514,
+          "current_leg_all_max": 65.87868911034514,
+          "predicted_finish_s": 471.19862545191035,
+          "predicted_last_robot": "R07",
+          "makespan": 526.5726709753287,
+          "regret_s": 23.964085710699578
+        }
+      },
+      "choices": {
+        "current_leg_max": "current",
+        "current_leg_all_max": "current",
+        "predicted_finish_s": "detour-2"
+      }
+    },
+    {
+      "seed": 39,
+      "decision": 4,
+      "scores": {
+        "current": {
+          "current_leg_max": 55.35328223895295,
+          "current_leg_all_max": 55.35328223895295,
+          "predicted_finish_s": 434.5778424088652,
+          "predicted_last_robot": "R03",
+          "makespan": 526.5726709753287,
+          "regret_s": 0.0
+        },
+        "free-flow": {
+          "current_leg_max": 58.560401222622836,
+          "current_leg_all_max": 58.560401222622836,
+          "predicted_finish_s": 434.5778424088652,
+          "predicted_last_robot": "R03",
+          "makespan": 526.5726709753287,
+          "regret_s": 0.0
+        },
+        "detour-1": {
+          "current_leg_max": 61.39009065517321,
+          "current_leg_all_max": 61.39009065517321,
+          "predicted_finish_s": 434.5778424088652,
+          "predicted_last_robot": "R03",
+          "makespan": 529.1635035431381,
+          "regret_s": 2.5908325678093433
+        },
+        "detour-2": {
+          "current_leg_max": 59.043180690586574,
+          "current_leg_all_max": 59.043180690586574,
+          "predicted_finish_s": 434.5778424088652,
+          "predicted_last_robot": "R03",
+          "makespan": 531.5964959279967,
+          "regret_s": 5.023824952667951
+        }
+      },
+      "choices": {
+        "current_leg_max": "current",
+        "current_leg_all_max": "current",
+        "predicted_finish_s": "current"
+      }
+    }
+  ]
+}

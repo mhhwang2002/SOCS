@@ -5,6 +5,8 @@ from .path_geometry import PathPosition, Subpath, sweep_2d
 
 
 class WarehouseTrafficManager(TrafficManager):
+    snapshot_compiled_tasks = True
+
     def __init__(self, roadmap, tuple_path, *, stopping_allowed, **options):
         self.stopping_allowed = stopping_allowed
         layout = roadmap.layout

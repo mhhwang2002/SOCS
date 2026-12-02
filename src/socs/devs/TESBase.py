@@ -213,7 +213,7 @@ class TES(HierNamedObj, AlarmClock):
         get_state, _ = self._snapshot_hooks()
 
         has_model_state = callable(get_state)
-        model_state = deepcopy(get_state()) if has_model_state else None
+        model_state = self._copy_snapshot_state(get_state()) if has_model_state else None
 
         children = {}
 
@@ -252,7 +252,7 @@ class TES(HierNamedObj, AlarmClock):
 
         if snapshot.has_model_state:
             _, set_snapshot = self._snapshot_hooks()
-            set_snapshot(deepcopy(snapshot.model_state))
+            set_snapshot(self._copy_snapshot_state(snapshot.model_state))
 
         self.tLast = common_state["time_last"]
         self.tNext = common_state["time_next"]
@@ -316,6 +316,10 @@ class TES(HierNamedObj, AlarmClock):
 
     def _after_restore_state(self):
         """Rebuild derived runtime state after restoration."""
+
+    def _copy_snapshot_state(self, state):
+        """Protect models whose snapshot hooks return or consume live state."""
+        return deepcopy(state)
 
 
 class PortValue:

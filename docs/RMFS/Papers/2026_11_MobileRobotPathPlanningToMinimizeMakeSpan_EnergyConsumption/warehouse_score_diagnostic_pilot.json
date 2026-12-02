@@ -1,0 +1,694 @@
+{
+  "robots": 8,
+  "orders": 16,
+  "training_seeds": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "test_seeds": [
+    36,
+    37,
+    38,
+    39
+  ],
+  "training_rows": 712,
+  "counts": {
+    "both": 1,
+    "prediction_only": 1,
+    "objective_only": 2,
+    "neither": 4
+  },
+  "means": {
+    "predicted_regret_s": 9.16281302990366,
+    "observed_regret_s": 6.7952804351497065,
+    "prediction_effect_s": 2.3675325947539534
+  },
+  "decisions": [
+    {
+      "seed": 36,
+      "decision": 1,
+      "related": [
+        "R01",
+        "R02"
+      ],
+      "candidates": [
+        {
+          "candidate": "current",
+          "predicted": 42.67745981582239,
+          "observed": 42.4580093291801,
+          "makespan": 477.8669597463184,
+          "predicted_by_robot": {
+            "R01": 28.388585490696972,
+            "R02": 42.67745981582239
+          },
+          "observed_by_robot": {
+            "R01": 28.75915300237645,
+            "R02": 42.4580093291801
+          }
+        },
+        {
+          "candidate": "detour-1",
+          "predicted": 47.70283903426547,
+          "observed": 45.729004717932156,
+          "makespan": 530.09198123469,
+          "predicted_by_robot": {
+            "R01": 28.388585490696972,
+            "R02": 47.70283903426547
+          },
+          "observed_by_robot": {
+            "R01": 28.75915300237645,
+            "R02": 45.729004717932156
+          }
+        },
+        {
+          "candidate": "detour-2",
+          "predicted": 47.70283903426548,
+          "observed": 45.729004717932156,
+          "makespan": 481.1379551350705,
+          "predicted_by_robot": {
+            "R01": 28.388585490696972,
+            "R02": 47.70283903426548
+          },
+          "observed_by_robot": {
+            "R01": 28.75915300237645,
+            "R02": 45.729004717932156
+          }
+        },
+        {
+          "candidate": "detour-3",
+          "predicted": 50.92648435348611,
+          "observed": 48.952650037152836,
+          "makespan": 509.7665189310808,
+          "predicted_by_robot": {
+            "R01": 28.388585490696972,
+            "R02": 50.92648435348611
+          },
+          "observed_by_robot": {
+            "R01": 28.75915300237645,
+            "R02": 48.952650037152836
+          }
+        }
+      ],
+      "predicted_choice": "current",
+      "observed_choice": "current",
+      "makespan_choice": "current",
+      "prediction_mismatch": false,
+      "objective_mismatch": false,
+      "predicted_regret_s": 0.0,
+      "observed_regret_s": 0.0,
+      "prediction_effect_s": 0.0
+    },
+    {
+      "seed": 36,
+      "decision": 4,
+      "related": [
+        "R03",
+        "R05",
+        "R06"
+      ],
+      "candidates": [
+        {
+          "candidate": "current",
+          "predicted": 77.2766529102025,
+          "observed": 67.7775289298934,
+          "makespan": 477.8669597463184,
+          "predicted_by_robot": {
+            "R03": 34.59965079345528,
+            "R05": 33.750698381187306,
+            "R06": 77.2766529102025
+          },
+          "observed_by_robot": {
+            "R03": 29.557781550075646,
+            "R05": 42.37031465025527,
+            "R06": 67.7775289298934
+          }
+        },
+        {
+          "candidate": "free-flow",
+          "predicted": 72.97049813666133,
+          "observed": 65.15313375397747,
+          "makespan": 477.8669597463184,
+          "predicted_by_robot": {
+            "R03": 34.92207930245242,
+            "R05": 33.750698381187306,
+            "R06": 72.97049813666133
+          },
+          "observed_by_robot": {
+            "R03": 29.557781550075646,
+            "R05": 42.37031465025527,
+            "R06": 65.15313375397747
+          }
+        },
+        {
+          "candidate": "detour-1",
+          "predicted": 73.48261481325821,
+          "observed": 65.28444940134648,
+          "makespan": 477.8669597463184,
+          "predicted_by_robot": {
+            "R03": 34.92207930245242,
+            "R05": 31.867974943868894,
+            "R06": 73.48261481325821
+          },
+          "observed_by_robot": {
+            "R03": 29.557781550075646,
+            "R05": 42.37031465025527,
+            "R06": 65.28444940134648
+          }
+        },
+        {
+          "candidate": "detour-2",
+          "predicted": 79.64369427316726,
+          "observed": 67.80390230407107,
+          "makespan": 502.10788570918714,
+          "predicted_by_robot": {
+            "R03": 34.92207930245242,
+            "R05": 33.750698381187306,
+            "R06": 79.64369427316726
+          },
+          "observed_by_robot": {
+            "R03": 29.557781550075646,
+            "R05": 42.37031465025527,
+            "R06": 67.80390230407107
+          }
+        },
+        {
+          "candidate": "detour-3",
+          "predicted": 80.26392111182571,
+          "observed": 68.42412914272953,
+          "makespan": 477.8669597463184,
+          "predicted_by_robot": {
+            "R03": 34.92207930245242,
+            "R05": 33.750698381187306,
+            "R06": 80.26392111182571
+          },
+          "observed_by_robot": {
+            "R03": 29.557781550075646,
+            "R05": 42.37031465025527,
+            "R06": 68.42412914272953
+          }
+        }
+      ],
+      "predicted_choice": "free-flow",
+      "observed_choice": "free-flow",
+      "makespan_choice": "current",
+      "prediction_mismatch": false,
+      "objective_mismatch": false,
+      "predicted_regret_s": 0.0,
+      "observed_regret_s": 0.0,
+      "prediction_effect_s": 0.0
+    },
+    {
+      "seed": 37,
+      "decision": 1,
+      "related": [
+        "R02",
+        "R04",
+        "R06",
+        "R07"
+      ],
+      "candidates": [
+        {
+          "candidate": "current",
+          "predicted": 76.36968232558391,
+          "observed": 72.68495649918518,
+          "makespan": 527.3553008138339,
+          "predicted_by_robot": {
+            "R02": 68.25199732285476,
+            "R04": 25.64827641100061,
+            "R06": 76.36968232558391,
+            "R07": 57.99571856133112
+          },
+          "observed_by_robot": {
+            "R02": 68.94658005786093,
+            "R04": 24.254159183452288,
+            "R06": 72.68495649918518,
+            "R07": 57.25266450646572
+          }
+        },
+        {
+          "candidate": "detour-1",
+          "predicted": 80.61806088613949,
+          "observed": 94.20092099720415,
+          "makespan": 571.8418271252541,
+          "predicted_by_robot": {
+            "R02": 70.81594729884642,
+            "R04": 25.64827641100061,
+            "R06": 80.61806088613949,
+            "R07": 57.99571856133112
+          },
+          "observed_by_robot": {
+            "R02": 94.20092099720415,
+            "R04": 24.254159183452288,
+            "R06": 72.68495649918518,
+            "R07": 57.25266450646572
+          }
+        },
+        {
+          "candidate": "detour-2",
+          "predicted": 76.36968232558391,
+          "observed": 72.68495649918518,
+          "makespan": 572.5445630310336,
+          "predicted_by_robot": {
+            "R02": 70.97832456340637,
+            "R04": 25.64827641100061,
+            "R06": 76.36968232558391,
+            "R07": 57.99571856133112
+          },
+          "observed_by_robot": {
+            "R02": 71.67290729841255,
+            "R04": 24.254159183452288,
+            "R06": 72.68495649918518,
+            "R07": 57.25266450646572
+          }
+        },
+        {
+          "candidate": "detour-3",
+          "predicted": 76.36968232558391,
+          "observed": 72.68495649918518,
+          "makespan": 552.573473035132,
+          "predicted_by_robot": {
+            "R02": 68.66797128254393,
+            "R04": 25.325847902003474,
+            "R06": 76.36968232558391,
+            "R07": 57.99571856133112
+          },
+          "observed_by_robot": {
+            "R02": 72.00537785865504,
+            "R04": 24.254159183452288,
+            "R06": 72.68495649918518,
+            "R07": 57.25266450646572
+          }
+        }
+      ],
+      "predicted_choice": "current",
+      "observed_choice": "current",
+      "makespan_choice": "current",
+      "prediction_mismatch": false,
+      "objective_mismatch": false,
+      "predicted_regret_s": 0.0,
+      "observed_regret_s": 0.0,
+      "prediction_effect_s": 0.0
+    },
+    {
+      "seed": 37,
+      "decision": 4,
+      "related": [
+        "R05"
+      ],
+      "candidates": [
+        {
+          "candidate": "current",
+          "predicted": 17.053114460039836,
+          "observed": 20.620478318233495,
+          "makespan": 527.3553008138339,
+          "predicted_by_robot": {
+            "R05": 17.053114460039836
+          },
+          "observed_by_robot": {
+            "R05": 20.620478318233495
+          }
+        },
+        {
+          "candidate": "detour-1",
+          "predicted": 19.85889331754369,
+          "observed": 24.53807391982164,
+          "makespan": 499.3523678957948,
+          "predicted_by_robot": {
+            "R05": 19.85889331754369
+          },
+          "observed_by_robot": {
+            "R05": 24.53807391982164
+          }
+        }
+      ],
+      "predicted_choice": "current",
+      "observed_choice": "current",
+      "makespan_choice": "detour-1",
+      "prediction_mismatch": false,
+      "objective_mismatch": true,
+      "predicted_regret_s": 28.00293291803905,
+      "observed_regret_s": 28.00293291803905,
+      "prediction_effect_s": 0.0
+    },
+    {
+      "seed": 38,
+      "decision": 1,
+      "related": [
+        "R01",
+        "R03",
+        "R05"
+      ],
+      "candidates": [
+        {
+          "candidate": "current",
+          "predicted": 53.43339607139608,
+          "observed": 53.123612628167734,
+          "makespan": 497.545310038079,
+          "predicted_by_robot": {
+            "R01": 45.77067667983201,
+            "R03": 40.20427916891372,
+            "R05": 53.43339607139608
+          },
+          "observed_by_robot": {
+            "R01": 52.30356706999811,
+            "R03": 53.123612628167734,
+            "R05": 49.274327966027386
+          }
+        },
+        {
+          "candidate": "detour-1",
+          "predicted": 54.30016082706804,
+          "observed": 53.123612628167734,
+          "makespan": 497.545310038079,
+          "predicted_by_robot": {
+            "R01": 53.21499281472411,
+            "R03": 40.73385061569011,
+            "R05": 54.30016082706804
+          },
+          "observed_by_robot": {
+            "R01": 46.52914698333453,
+            "R03": 53.123612628167734,
+            "R05": 49.274327966027386
+          }
+        },
+        {
+          "candidate": "detour-2",
+          "predicted": 53.43339607139608,
+          "observed": 55.99707842917624,
+          "makespan": 513.3246993698372,
+          "predicted_by_robot": {
+            "R01": 50.63313624568805,
+            "R03": 41.2278502169657,
+            "R05": 53.43339607139608
+          },
+          "observed_by_robot": {
+            "R01": 55.99707842917624,
+            "R03": 53.123612628167734,
+            "R05": 49.274327966027386
+          }
+        },
+        {
+          "candidate": "detour-3",
+          "predicted": 53.43339607139608,
+          "observed": 53.123612628167734,
+          "makespan": 497.545310038079,
+          "predicted_by_robot": {
+            "R01": 49.04654397440776,
+            "R03": 40.20427916891372,
+            "R05": 53.43339607139608
+          },
+          "observed_by_robot": {
+            "R01": 52.30356706999811,
+            "R03": 53.123612628167734,
+            "R05": 49.274327966027386
+          }
+        }
+      ],
+      "predicted_choice": "current",
+      "observed_choice": "current",
+      "makespan_choice": "current",
+      "prediction_mismatch": false,
+      "objective_mismatch": false,
+      "predicted_regret_s": 0.0,
+      "observed_regret_s": 0.0,
+      "prediction_effect_s": 0.0
+    },
+    {
+      "seed": 38,
+      "decision": 4,
+      "related": [
+        "R05"
+      ],
+      "candidates": [
+        {
+          "candidate": "current",
+          "predicted": 46.030972178123115,
+          "observed": 48.00867607582302,
+          "makespan": 497.545310038079,
+          "predicted_by_robot": {
+            "R05": 46.030972178123115
+          },
+          "observed_by_robot": {
+            "R05": 48.00867607582302
+          }
+        },
+        {
+          "candidate": "detour-1",
+          "predicted": 46.8897699789172,
+          "observed": 48.86747387661708,
+          "makespan": 488.81967459592727,
+          "predicted_by_robot": {
+            "R05": 46.8897699789172
+          },
+          "observed_by_robot": {
+            "R05": 48.86747387661708
+          }
+        },
+        {
+          "candidate": "detour-2",
+          "predicted": 52.66604465086899,
+          "observed": 50.559456496229444,
+          "makespan": 476.20982442758833,
+          "predicted_by_robot": {
+            "R05": 52.66604465086899
+          },
+          "observed_by_robot": {
+            "R05": 50.559456496229444
+          }
+        },
+        {
+          "candidate": "detour-3",
+          "predicted": 52.84159147101411,
+          "observed": 50.735003316374616,
+          "makespan": 476.3853712477334,
+          "predicted_by_robot": {
+            "R05": 52.84159147101411
+          },
+          "observed_by_robot": {
+            "R05": 50.735003316374616
+          }
+        }
+      ],
+      "predicted_choice": "current",
+      "observed_choice": "current",
+      "makespan_choice": "detour-2",
+      "prediction_mismatch": false,
+      "objective_mismatch": true,
+      "predicted_regret_s": 21.33548561049065,
+      "observed_regret_s": 21.33548561049065,
+      "prediction_effect_s": 0.0
+    },
+    {
+      "seed": 39,
+      "decision": 1,
+      "related": [
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08"
+      ],
+      "candidates": [
+        {
+          "candidate": "current",
+          "predicted": 65.87868911034514,
+          "observed": 67.82424719237349,
+          "makespan": 526.5726709753287,
+          "predicted_by_robot": {
+            "R02": 22.463241957955663,
+            "R03": 19.6743917040827,
+            "R04": 36.389613210610705,
+            "R05": 37.73566617735343,
+            "R06": 65.87868911034514,
+            "R07": 38.965504056530825,
+            "R08": 62.50708873782462
+          },
+          "observed_by_robot": {
+            "R02": 22.05564842601035,
+            "R03": 35.7648491397446,
+            "R04": 36.38164046382053,
+            "R05": 45.345356369991265,
+            "R06": 60.40978248129855,
+            "R07": 35.27540289788931,
+            "R08": 67.82424719237349
+          }
+        },
+        {
+          "candidate": "detour-1",
+          "predicted": 65.87868911034514,
+          "observed": 68.68304499316758,
+          "makespan": 505.8612644802413,
+          "predicted_by_robot": {
+            "R02": 22.463241957955663,
+            "R03": 19.6743917040827,
+            "R04": 37.0034966690901,
+            "R05": 37.73566617735343,
+            "R06": 65.87868911034514,
+            "R07": 38.965504056530825,
+            "R08": 65.06306735856522
+          },
+          "observed_by_robot": {
+            "R02": 22.05564842601035,
+            "R03": 35.7648491397446,
+            "R04": 36.38164046382053,
+            "R05": 45.345356369991265,
+            "R06": 60.40978248129855,
+            "R07": 35.27540289788931,
+            "R08": 68.68304499316758
+          }
+        },
+        {
+          "candidate": "detour-2",
+          "predicted": 65.87868911034514,
+          "observed": 62.572644650778415,
+          "makespan": 502.60858526462914,
+          "predicted_by_robot": {
+            "R02": 22.463241957955663,
+            "R03": 19.6743917040827,
+            "R04": 34.44274858625711,
+            "R05": 37.73566617735343,
+            "R06": 65.87868911034514,
+            "R07": 38.471504455255236,
+            "R08": 65.43835116278619
+          },
+          "observed_by_robot": {
+            "R02": 22.05564842601035,
+            "R03": 35.7648491397446,
+            "R04": 36.38164046382053,
+            "R05": 45.345356369991265,
+            "R06": 60.40978248129855,
+            "R07": 35.27540289788931,
+            "R08": 62.572644650778415
+          }
+        },
+        {
+          "candidate": "detour-3",
+          "predicted": 65.87868911034514,
+          "observed": 67.82424719237349,
+          "makespan": 526.5726709753287,
+          "predicted_by_robot": {
+            "R02": 22.463241957955663,
+            "R03": 19.6743917040827,
+            "R04": 36.389613210610705,
+            "R05": 37.73566617735343,
+            "R06": 65.87868911034514,
+            "R07": 38.965504056530825,
+            "R08": 64.08522830542451
+          },
+          "observed_by_robot": {
+            "R02": 22.05564842601035,
+            "R03": 35.7648491397446,
+            "R04": 36.38164046382053,
+            "R05": 45.345356369991265,
+            "R06": 60.40978248129855,
+            "R07": 35.27540289788931,
+            "R08": 67.82424719237349
+          }
+        }
+      ],
+      "predicted_choice": "current",
+      "observed_choice": "detour-2",
+      "makespan_choice": "detour-2",
+      "prediction_mismatch": true,
+      "objective_mismatch": false,
+      "predicted_regret_s": 23.964085710699578,
+      "observed_regret_s": 0.0,
+      "prediction_effect_s": 23.964085710699578
+    },
+    {
+      "seed": 39,
+      "decision": 4,
+      "related": [
+        "R02",
+        "R04",
+        "R08"
+      ],
+      "candidates": [
+        {
+          "candidate": "current",
+          "predicted": 55.35328223895295,
+          "observed": 59.75612101497151,
+          "makespan": 526.5726709753287,
+          "predicted_by_robot": {
+            "R02": 52.618507422032806,
+            "R04": 55.35328223895295,
+            "R08": 31.911962374161572
+          },
+          "observed_by_robot": {
+            "R02": 44.549455669794725,
+            "R04": 59.75612101497151,
+            "R08": 30.042606728552954
+          }
+        },
+        {
+          "candidate": "free-flow",
+          "predicted": 58.560401222622836,
+          "observed": 59.75612101497151,
+          "makespan": 526.5726709753287,
+          "predicted_by_robot": {
+            "R02": 52.618507422032806,
+            "R04": 58.560401222622836,
+            "R08": 35.12395699138531
+          },
+          "observed_by_robot": {
+            "R02": 44.549455669794725,
+            "R04": 59.75612101497151,
+            "R08": 30.042606728552954
+          }
+        },
+        {
+          "candidate": "detour-1",
+          "predicted": 61.39009065517321,
+          "observed": 62.58581044752188,
+          "makespan": 529.1635035431381,
+          "predicted_by_robot": {
+            "R02": 52.618507422032806,
+            "R04": 61.39009065517321,
+            "R08": 35.12395699138531
+          },
+          "observed_by_robot": {
+            "R02": 44.549455669794725,
+            "R04": 62.58581044752188,
+            "R08": 30.042606728552954
+          }
+        },
+        {
+          "candidate": "detour-2",
+          "predicted": 59.043180690586574,
+          "observed": 58.87602532141457,
+          "makespan": 531.5964959279967,
+          "predicted_by_robot": {
+            "R02": 51.71142267477379,
+            "R04": 59.043180690586574,
+            "R08": 31.41829158884474
+          },
+          "observed_by_robot": {
+            "R02": 44.549455669794725,
+            "R04": 58.87602532141457,
+            "R08": 30.042606728552954
+          }
+        }
+      ],
+      "predicted_choice": "current",
+      "observed_choice": "detour-2",
+      "makespan_choice": "current",
+      "prediction_mismatch": true,
+      "objective_mismatch": true,
+      "predicted_regret_s": 0.0,
+      "observed_regret_s": 5.023824952667951,
+      "prediction_effect_s": -5.023824952667951
+    }
+  ]
+}

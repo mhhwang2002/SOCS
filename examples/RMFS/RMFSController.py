@@ -3,7 +3,6 @@
 from math import inf, isfinite, atan2, degrees
 from heapq import heappush, heappop
 from collections import deque
-from copy import deepcopy
 from itertools import combinations
 from random import Random
 
@@ -12,7 +11,9 @@ from socs.devs.TESBase import PortValue
 
 from .RoadMap import RoadMap
 from .TrafficManager import TrafficManager
+from .WarehouseTrafficManager import WarehouseTrafficManager
 from .path_geometry import Path, PathPosition, Subpath, TuplePath, sweep_2d, include_path_points
+from .snapshot_state import copy_state
 
 
 class RMFSController(DEVSph):
@@ -442,13 +443,13 @@ class RMFSController(DEVSph):
     def get_snapshot(self):
         state = dict(phase=self.phase, manager=self.traffic_manager.get_snapshot())
         if self.order_mode:
-            state["orders"] = deepcopy(dict(pending_orders=self.pending_orders,
+            state["orders"] = copy_state(dict(pending_orders=self.pending_orders,
                 assignments=self.assignments, rack_reservations=self.rack_reservations,
                 robot_status=self.robot_status, order_history=self.order_history,
                 received_orders=self.received_orders, completed_orders=self.completed_orders,
                 random_state=self.random.getstate()))
             if self.full_cycle:
-                state["cycle"] = deepcopy({name: getattr(self, name) for name in (
+                state["cycle"] = copy_state({name: getattr(self, name) for name in (
                     "service_commands", "work_events", "station_reservations", "station_counts",
                     "robot_counts", "shipped_orders", "finished_assignments")})
         return state
@@ -457,13 +458,21 @@ class RMFSController(DEVSph):
         self.phase = state["phase"]
         self.traffic_manager.set_snapshot(state["manager"])
         if self.order_mode:
-            orders = deepcopy(state["orders"])
+            orders = copy_state(state["orders"])
             self.random.setstate(orders.pop("random_state"))
             for name, value in orders.items():
                 setattr(self, name, value)
             if self.full_cycle:
-                for name, value in deepcopy(state["cycle"]).items():
+                for name, value in copy_state(state["cycle"]).items():
                     setattr(self, name, value)
+
+    def _copy_snapshot_state(self, state):
+        if type(self) is RMFSController and type(self.traffic_manager) in (
+            TrafficManager, WarehouseTrafficManager
+        ):
+            # Both snapshot hooks already isolate every mutable container.
+            return state
+        return super()._copy_snapshot_state(state)
 
     def get_state(self):
         return self.get_snapshot()

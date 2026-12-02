@@ -1,16 +1,18 @@
 """Execute a validated tuple path; only RMFSController emits DEVS commands."""
 
 from collections import deque
-from copy import deepcopy
 from itertools import chain
 from math import atan2, degrees, radians, cos, sin, dist
 
 from .path_geometry import (GeometryPolicy, RectangularFootprint, Subpath, PathPosition,
                             TuplePath, sweep_2d, include_path_points)
 from .sweep_backend import SweepBackend
+from .snapshot_state import copy_state
 
 
 class TrafficManager:
+    snapshot_compiled_tasks = False
+
     def __init__(self, roadmap, tuple_path, *, event_release=False, footprints=None,
                  command_blocks=None, preorient=False, safe_prefix=False, motion_extension=True,
                  flexible_crossing=False, crossing_policy='fifo', allow_crossing_stops=False,
@@ -477,7 +479,7 @@ class TrafficManager:
         self.roadmap._record("collision", time, name, partners=tuple(partners))
 
     def get_snapshot(self):
-        return deepcopy(dict(tuple_path=self.tuple_path, command_blocks=self.command_blocks,
+        state = copy_state(dict(tuple_path=self.tuple_path, command_blocks=self.command_blocks,
                              command_buffer=self.command_buffer, stage=self.stage,
                              awaiting=self.awaiting, completed_stages=self.completed_stages,
                              stage_history=self.stage_history, next_command_id=self.next_command_id,
@@ -485,13 +487,20 @@ class TrafficManager:
                              issued_tasks=self.issued_tasks,finished_tasks=self.finished_tasks,
                              active_tasks=self.active_tasks,command_tasks=self.command_tasks,
                              task_wait_since=self.task_wait_since,
-                             orientation_buffer=self.orientation_buffer, orienting=self.orienting,
-                             roadmap=self.roadmap.get_snapshot()))
+                             orientation_buffer=self.orientation_buffer, orienting=self.orienting))
+        state["roadmap"] = self.roadmap.get_snapshot()
+        if self.snapshot_compiled_tasks:
+            state["compiled_tasks"] = (self.tasks, self.task_sweeps)
+        return state
 
     def set_snapshot(self, state):
-        state = deepcopy(state)
-        self.roadmap.set_snapshot(state.pop("roadmap"))
-        self.task_wait_since = state.pop("task_wait_since",{})
+        self.roadmap.set_snapshot(state["roadmap"])
+        compiled = state.get("compiled_tasks")
+        self.task_wait_since = copy_state(state.get("task_wait_since", {}))
         for name, value in state.items():
-            setattr(self, name, value)
-        self._build_tasks()
+            if name not in ("roadmap", "compiled_tasks", "task_wait_since"):
+                setattr(self, name, copy_state(value))
+        if compiled is not None and self.snapshot_compiled_tasks and not self.flexible_crossing:
+            self.tasks, self.task_sweeps = compiled
+        else:
+            self._build_tasks()

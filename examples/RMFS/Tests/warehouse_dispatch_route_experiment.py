@@ -4,7 +4,7 @@ from argparse import ArgumentParser
 from functools import cache
 from itertools import pairwise
 from json import dumps, loads
-from math import isfinite
+from math import inf, isfinite
 from pathlib import Path
 from statistics import mean, median
 
@@ -114,12 +114,18 @@ def free_flow_travel(layout):
     return travel
 
 
-def predict_completion(model, now, *, travel=None):
+def predict_completion(model, now, *, travel=None, leg_remaining=None, proposed_leg=None):
     """Estimate the workload tail from current legs, service, and queued orders."""
     controller = model.controller
     roadmap = controller.roadmap
     if travel is None:
         travel = free_flow_travel(roadmap.layout)
+    leg_remaining = {} if leg_remaining is None else leg_remaining
+
+    def leg_time(name, route, loaded=False):
+        if name in leg_remaining:
+            return leg_remaining[name]
+        return route_timing(route, loaded=loaded)[2]
 
     @cache
     def station_for(rack):
@@ -132,12 +138,15 @@ def predict_completion(model, now, *, travel=None):
     position = {}
     for name, status in controller.robot_status.items():
         robot = robots[name]
-        route = roadmap.remaining_subpath(name).coordinates()
+        if proposed_leg is not None and name == proposed_leg[0]:
+            _, status, route = proposed_leg
+        else:
+            route = roadmap.remaining_subpath(name).coordinates()
         end = route[-1]
         assignment = controller.assignments.get(name)
         position[name] = end
         if assignment is None:
-            available[name] = now + route_timing(route)[2]
+            available[name] = now + leg_time(name, route)
             continue
         rack = assignment["rack_position"]
         station = (controller.workstations[assignment["station"]]
@@ -147,19 +156,19 @@ def predict_completion(model, now, *, travel=None):
         to_station = travel(rack, station, True)
         returning = travel(station, rack, True)
         if status in ("to_rack", "waiting_station"):
-            remaining = route_timing(route)[2] + lift + to_station + service + returning + lower
+            remaining = leg_time(name, route) + lift + to_station + service + returning + lower
         elif status in ("lifting", "waiting_station_route"):
             lift_left = (max(0., robot.tNext - now) if robot.phase == "LiftRack" else lift)
             remaining = (lift_left if status == "lifting" else 0.) + to_station + service + returning + lower
         elif status == "to_station":
-            remaining = route_timing(route, loaded=True)[2] + service + returning + lower
+            remaining = leg_time(name, route, loaded=True) + service + returning + lower
         elif status == "processing":
             deadline = next(time for time, owner in controller.work_events if owner == name)
             remaining = max(0., deadline - now) + returning + lower
         elif status == "waiting_return_route":
             remaining = returning + lower
         elif status == "returning":
-            remaining = route_timing(route, loaded=True)[2] + lower
+            remaining = leg_time(name, route, loaded=True) + lower
         elif status == "lowering":
             remaining = max(0., robot.tNext - now) if robot.phase == "LowerRack" else lower
         else:
@@ -173,16 +182,20 @@ def predict_completion(model, now, *, travel=None):
     if pending:
         known_racks = sorted({tuple(a["rack_position"]) for a in
                               (*controller.finished_assignments, *controller.assignments.values())})
-        for _ in range(pending):
-            name = min(available, key=lambda n: (available[n], n))
+        @cache
+        def workload(name, origin):
             robot = robots[name]
-            costs = sorted((travel(position[name], rack)
+            costs = sorted((travel(origin, rack)
                             + travel(rack, station_for(rack), True)
                             + travel(station_for(rack), rack, True)
                             + robot.lift_duration + robot.lower_duration + service, rack)
                            for rack in known_racks)
-            available[name] += median(cost for cost, _ in costs)
-            position[name] = costs[len(costs) // 2][1]
+            return median(cost for cost, _ in costs), costs[len(costs) // 2][1]
+
+        for _ in range(pending):
+            name = min(available, key=lambda n: (available[n], n))
+            duration, position[name] = workload(name, position[name])
+            available[name] += duration
 
     finishes = {name: available[name] + travel(position[name], path.vertices[0])
                 for name, path in controller.initial_paths.items()}
@@ -192,12 +205,15 @@ def predict_completion(model, now, *, travel=None):
                 predicted_top3_mean_s=mean(finishes[name] for name in tail[:3]))
 
 
-def run(robot_count, order_count, seed, config, *, capture_features=None):
+def run(robot_count, order_count, seed, config, *, capture_features=None, dispatch_index=1,
+        capture_only=False):
+    if capture_only and capture_features is None:
+        raise ValueError("capture_only requires a capture_features callback.")
     model = create_model(robot_count=robot_count, order_count=order_count, seed=seed,
                          full_cycle=True, collision_check=True,
                          rolling_passage="allow", crossing_stops="allow")
     collector = attach_motion_collector(model, model.robots, track_load=True)
-    engine = TESEnginBase(model, TimeIntervalAnimation=.02)
+    engine = TESEnginBase(model, TimeIntervalAnimation=inf)
     engine.bVerbose = False
     controller = model.controller
     start_leg = controller._start_leg
@@ -206,9 +222,10 @@ def run(robot_count, order_count, seed, config, *, capture_features=None):
     replacement = None
     can_discover = False
     applied = False
+    eligible = 0
 
     def select_route(name, goal, status, *, loaded, route=None):
-        nonlocal applied, routes
+        nonlocal applied, routes, eligible
         if status == "to_rack" and controller.order_history[-1]["event"] == "assigned":
             order = controller.assignments[name]["order"]
             if chosen and (name, order) == (chosen["robot"], chosen["order"]):
@@ -221,6 +238,9 @@ def run(robot_count, order_count, seed, config, *, capture_features=None):
                   and (name, controller.tNow) in lower_completions):
                 candidates, metrics = alternatives(controller, name, goal, route)
                 if any(label.startswith("detour") for label in candidates):
+                    eligible += 1
+                    if eligible != dispatch_index:
+                        return start_leg(name, goal, status, loaded=loaded, route=route)
                     routes = candidates
                     chosen.update(robot=name, order=order, goal=tuple(goal),
                                   time=controller.tNow, candidate_metrics=metrics)
@@ -235,7 +255,7 @@ def run(robot_count, order_count, seed, config, *, capture_features=None):
             snapshot = engine.capture_snapshot()
         engine.execute_one_step()
     if not chosen:
-        raise RuntimeError("No post-return dispatch with a distinct detour was found.")
+        raise RuntimeError(f"Post-return dispatch {dispatch_index} with a detour was not found.")
 
     results = {}
     traces = {}
@@ -249,6 +269,8 @@ def run(robot_count, order_count, seed, config, *, capture_features=None):
             engine.execute_one_step()
             if capture_features is not None and applied and features is None:
                 features = capture_features(model, engine.tNow, chosen["robot"])
+                if capture_only:
+                    break
             if prediction is None and len(controller.order_history) != checked:
                 if any(event["event"] == "rack_arrival" and event["order"] == chosen["order"]
                        for event in controller.order_history[checked:]):
@@ -256,6 +278,9 @@ def run(robot_count, order_count, seed, config, *, capture_features=None):
                 checked = len(controller.order_history)
         if not applied:
             raise RuntimeError("Route was not injected after snapshot restore.")
+        if capture_only:
+            results[label] = dict(route=replacement, dispatch_features=features)
+            continue
         try:
             stats = summarize_run(engine, collector, order_count, config)
         except RuntimeError as error:
@@ -285,6 +310,17 @@ def run(robot_count, order_count, seed, config, *, capture_features=None):
         }
         if features is not None:
             results[label]["dispatch_features"] = features
+            events = {"to_rack": "rack_arrival", "to_station": "service_started",
+                      "returning": "rack_return_arrival", "to_home": "home_arrival"}
+            arrivals_by_leg = {}
+            for event in controller.order_history[features.get("order_history_offset", 0):]:
+                if event["time"] >= chosen["time"] and event["event"] in events.values():
+                    arrivals_by_leg.setdefault((event["robot"], event["event"]), event["time"])
+            results[label]["leg_arrivals_s"] = {
+                name: arrivals_by_leg[name, events[status]]
+                for name, status in features.get("active_legs", {}).items()
+                if (name, events[status]) in arrivals_by_leg
+            }
     if traces:
         common_end = max(results[label]["rack_arrival_s"] for label in traces)
         for label, (intervals, finished) in traces.items():

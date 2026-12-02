@@ -5,7 +5,7 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 from json import dumps
-from math import isfinite
+from math import inf, isfinite
 from os import environ, getpid
 from pathlib import Path
 from time import perf_counter
@@ -16,10 +16,10 @@ from ..DEVSModelCreator import create_model
 from .warehouse_dispatch_route_experiment import alternatives, free_flow_travel, predict_completion
 
 
-def build_engine(robots, orders):
-    model = create_model(robot_count=robots, order_count=orders, seed=0, full_cycle=True,
+def build_engine(robots, orders, *, seed=0):
+    model = create_model(robot_count=robots, order_count=orders, seed=seed, full_cycle=True,
                          collision_check=True, rolling_passage="allow", crossing_stops="allow")
-    engine = TESEnginBase(model, TimeIntervalAnimation=.02)
+    engine = TESEnginBase(model, TimeIntervalAnimation=inf)
     engine.bVerbose = False
     return engine
 
@@ -235,13 +235,41 @@ def worker_trial(label):
 
 
 def repeat_worker_trial(job):
-    snapshot, dispatch, label, horizon = job
+    snapshot, dispatch, label, horizon, *sampling = job
     engine, _, _, travel, audit_releases = _worker
+    if sampling:
+        engine.TimeIntervalAnimation = sampling[0]
+        snapshot = replace(snapshot, t_next_animation=snapshot.t_now + sampling[0])
     # Keep the model, but give each evaluation the same cold estimator cache.
     travel.cache_clear()
     row = evaluate(engine, bind_snapshot(snapshot, engine), dispatch,
                    travel, audit_releases, label, horizon)
     return label, getpid(), row
+
+
+def benchmark_event_only(snapshot, dispatch, args):
+    routes = tuple(dispatch[3])
+    results = {}
+    with ProcessPoolExecutor(
+        max_workers=len(routes), initializer=worker_setup,
+        initargs=(snapshot, dispatch, None, args.robots, args.orders, False, False, False),
+    ) as pool:
+        list(pool.map(repeat_worker_trial, ((snapshot, dispatch, label, 1., inf) for label in routes)))
+        for name, interval in (("sampled_0_1s", .1), ("event_only", inf)):
+            started = perf_counter()
+            rows = list(pool.map(repeat_worker_trial,
+                                 ((snapshot, dispatch, label, None, interval) for label in routes)))
+            elapsed = perf_counter() - started
+            candidates = {label: row for label, _, row in rows}
+            selected = {key: min(candidates, key=lambda label: candidates[label][key])
+                        for key in ("predicted_max_s", "predicted_top3_mean_s")}
+            results[name] = dict(wall_seconds=elapsed, selected=selected, candidates=candidates)
+            print(f"{name}: {elapsed:.3f}s, {selected}", flush=True)
+    reference = results["sampled_0_1s"]["candidates"]
+    actual = results["event_only"]["candidates"]
+    fields = ("epoch_s", "predicted_finish_s", "predicted_max_s", "predicted_top3_mean_s")
+    return results, all(actual[label][key] == reference[label][key]
+                        for label in routes for key in fields)
 
 
 def benchmark_worker_reuse(snapshot, dispatch, args):
@@ -307,6 +335,7 @@ def main():
     parser.add_argument("--robots", type=int, default=8)
     parser.add_argument("--orders", type=int, default=16)
     parser.add_argument("--parallel-only", action="store_true")
+    parser.add_argument("--compare-event-only", action="store_true")
     parser.add_argument("--worker-reuse", action="store_true",
                         help="Time one cold and two warm CPU evaluations on a shared pool.")
     parser.add_argument("--horizons", type=float, nargs="+",
@@ -339,6 +368,12 @@ def main():
     print(f"Snapshot for {name}, order {order}, {len(routes)} candidates", flush=True)
     report = dict(robots=args.robots, orders=args.orders, seed=0, robot=name, order=order,
                   goal=goal, routes=routes, snapshot_time_s=snapshot.t_now)
+    if args.compare_event_only:
+        report["results"], report["candidate_scores_match"] = benchmark_event_only(
+            snapshot, dispatch, args)
+        args.report.write_text(dumps(report, indent=2) + "\n", encoding="utf-8")
+        print(f"Candidate scores match: {report['candidate_scores_match']}")
+        return
     if args.worker_reuse:
         report["results"] = benchmark_worker_reuse(snapshot, dispatch, args)
         args.report.write_text(dumps(report, indent=2) + "\n", encoding="utf-8")
