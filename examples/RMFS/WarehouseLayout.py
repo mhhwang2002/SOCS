@@ -5,7 +5,11 @@ from math import dist,inf
 from pathlib import Path
 
 
-def load_layout(*, home_capacity=10, south_expansion=False):
+def load_layout(*, home_capacity=10, south_expansion=False, workdesks=12, buffer_lines=2):
+    if type(workdesks) is not int or not 1 <= workdesks <= 12:
+        raise ValueError('Workdesks per side must be a whole number from 1 to 12.')
+    if type(buffer_lines) is not int or not 0 <= buffer_lines <= 4:
+        raise ValueError('Buffer lines per side must be a whole number from 0 to 4.')
     data=json.loads(Path(__file__).with_name('warehouse_layout.json').read_text())
     segments=tuple((tuple(a),tuple(b)) for a,b in data['segments'])
     # Keep the original ten-home layout unchanged for the existing experiments.
@@ -28,7 +32,7 @@ def load_layout(*, home_capacity=10, south_expansion=False):
     racks={tuple(r['cell']):tuple(r['position']) for r in data['racks']}
     stations={r['name']:tuple(r['position']) for r in data['workstations']}
     if south_expansion:
-        segments, homes = expand_south(segments, stations)
+        segments, homes = expand_south(segments, stations, workdesks=workdesks, buffer_lines=buffer_lines)
     else:
         homes = None
     points=sorted({p for edge in segments for p in edge})
@@ -57,7 +61,7 @@ def split_aisle(segments, junction):
     raise ValueError(f'No aisle at {junction}')
 
 
-def expand_south(base_segments, stations):
+def expand_south(base_segments, stations, *, workdesks=12, buffer_lines=2):
     """Add mirrored north/south picking bays and east/west parking."""
     original_stations = set(stations.values())
     segments = [(a, b) for a, b in base_segments if min(a[1], b[1]) > -19.5
@@ -83,21 +87,29 @@ def expand_south(base_segments, stations):
 
     # Both picking areas use the same x coordinates, mirrored around y = -0.5.
     connections = (0., 2., 7.725, 9.925, 15.725, 17.925, 23.725, 25.925, 31.725, 33.925, 40., 42.)
+    center_out = sorted(connections, key=lambda x: (abs(x - 21.), x))
     for first, boundary, direction in ((1, 15., 1), (13, -16., -1)):
-        inner_y = boundary + 2.5 * direction
-        outer_y = boundary + 5. * direction
-        station_y = boundary + 8.5 * direction
-        inner_lane = [(x, inner_y) for x in connections]
-        outer_lane = [(x, outer_y) for x in connections]
-        segments.extend(zip(inner_lane, inner_lane[1:]))
-        segments.extend(zip(outer_lane, outer_lane[1:]))
-        for x in connections:
-            split_aisle(segments, (x, boundary))
-            segments.extend((((x, boundary), (x, inner_y)), ((x, inner_y), (x, outer_y))))
-        for index, x in enumerate(connections, start=first):
+        # The existing boundary aisle is the first buffer line.
+        rows = [boundary + 2.5 * direction * row for row in range(buffer_lines)]
+        station_y = boundary + (max(2, buffer_lines) * 2.5 + 3.5) * direction
+        if rows:
+            for y in rows[1:]:
+                lane = [(x, y) for x in connections]
+                segments.extend(zip(lane, lane[1:]))
+            for x in connections:
+                split_aisle(segments, (x, boundary))
+                aisle = [(x, y) for y in rows]
+                segments.extend(zip(aisle, aisle[1:]))
+            approach_y = rows[-1]
+        else:
+            segments = [(a, b) for a, b in segments if boundary not in (a[1], b[1])]
+            approach_y = boundary - 2. * direction
+        for index, x in enumerate(center_out[:workdesks], start=first):
             station = (x, station_y)
             stations[f'W{index:02}'] = station
-            segments.append(((x, outer_y), station))
+            approach = (x, approach_y)
+            split_aisle(segments, approach)
+            segments.append((approach, station))
     homes = [home for pair in zip(*sides, strict=True) for home in pair]
     return tuple(segments), homes
 

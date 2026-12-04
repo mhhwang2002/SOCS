@@ -1,24 +1,18 @@
-"""Immutable path data and swept regions; no DEVS or viewer dependencies.
+"""RMFS geometry for axis-aligned motion with rectangular footprints."""
 
-Vertices are n-dimensional floating-point vectors. The supplied sweep backend
-handles 2D axis-aligned translation of a fixed rectangular footprint. Other
-backends can provide Region implementations without changing Sweep or TuplePath.
-"""
-
-from functools import cached_property, lru_cache
 from dataclasses import dataclass
+from functools import lru_cache
 from math import isfinite
-from typing import Protocol
 
-
-Vector = tuple[float, ...]
-
-
-def _vector(values):
-    result = tuple(float(value) for value in values)
-    if not result or not all(isfinite(value) for value in result):
-        raise ValueError("A vector must be nonempty and finite.")
-    return result
+from socs.path_geometry import (
+    AABB as AABB,
+    Path as Path,
+    PathPosition as PathPosition,
+    Region as Region,
+    Subpath as Subpath,
+    Sweep as Sweep,
+)
+from socs.path_geometry._vector import Vector as Vector
 
 
 @dataclass(frozen=True)
@@ -36,41 +30,6 @@ class GeometryPolicy:
         if any(not isfinite(v) or v < 0 for v in
                (self.tolerance, self.safety_margin)):
             raise ValueError("Tolerance and safety margin must be finite and nonnegative.")
-
-
-class Region(Protocol):
-    @property
-    def dimension(self) -> int: ...
-
-    def intersects(self, other: "Region", tolerance: float = 0.0) -> bool: ...
-
-
-@dataclass(frozen=True)
-class AABB:
-    lower: Vector
-    upper: Vector
-
-    def __post_init__(self):
-        object.__setattr__(self, "lower", _vector(self.lower))
-        object.__setattr__(self, "upper", _vector(self.upper))
-        if len(self.lower) != len(self.upper) or any(
-                a > b for a, b in zip(self.lower, self.upper)):
-            raise ValueError("Invalid box bounds.")
-
-    @property
-    def dimension(self):
-        return len(self.lower)
-
-    def intersects(self, other, tolerance=0.0):
-        if not isinstance(other, AABB):
-            raise TypeError("AABB intersection requires another AABB backend region.")
-        if self.dimension != other.dimension:
-            raise ValueError("Region dimensions differ.")
-        if not isfinite(tolerance) or tolerance < 0:
-            raise ValueError("Invalid tolerance.")
-        return all(a <= d + tolerance and c <= b + tolerance
-                   for a, b, c, d in zip(self.lower, self.upper,
-                                         other.lower, other.upper))
 
 
 def include_path_points(coordinates, points, tolerance=1e-9):
@@ -101,119 +60,6 @@ def include_path_points(coordinates, points, tolerance=1e-9):
         result.extend(point for _,point in sorted(interior))
         result.append(b)
     return tuple(result)
-
-
-@dataclass(frozen=True, order=True)
-class PathPosition:
-    """Canonical progress: vertex k is (k, 0); interior is (k, ratio)."""
-
-    segment: int
-    ratio: float = 0.0
-
-    def __post_init__(self):
-        if not isinstance(self.segment, int) or self.segment < 0:
-            raise ValueError("Segment index must be a nonnegative integer.")
-        if not isfinite(self.ratio) or not 0 <= self.ratio <= 1:
-            raise ValueError("Ratio must be in [0, 1].")
-        if self.ratio == 1:
-            object.__setattr__(self, "segment", self.segment + 1)
-            object.__setattr__(self, "ratio", 0.0)
-
-
-@dataclass(frozen=True)
-class Path:
-    name: str
-    vertices: tuple[Vector, ...]
-
-    def __post_init__(self):
-        vertices = tuple(_vector(p) for p in self.vertices)
-        if not vertices or any(len(p) != len(vertices[0]) for p in vertices):
-            raise ValueError("A path needs vertices of one common dimension.")
-        object.__setattr__(self, "vertices", vertices)
-
-    @property
-    def dimension(self):
-        return len(self.vertices[0])
-
-    def at(self, position):
-        k, ratio = position.segment, position.ratio
-        if k >= len(self.vertices) or (ratio and k == len(self.vertices) - 1):
-            raise ValueError("Position is outside this path.")
-        if not ratio:
-            return self.vertices[k]
-        return tuple(a + ratio * (b - a)
-                     for a, b in zip(self.vertices[k], self.vertices[k + 1]))
-
-    def point(self, index):
-        return Subpath(self, PathPosition(index), PathPosition(index))
-
-    def constituents(self):
-        """Original word: p0, e01, p1, e12, ..., pm. No merging."""
-        result = []
-        for k in range(len(self.vertices)):
-            if k:
-                result.append(Subpath(self, PathPosition(k - 1), PathPosition(k)))
-            result.append(self.point(k))
-        return tuple(result)
-
-
-@dataclass(frozen=True)
-class Subpath:
-    path: Path
-    start: PathPosition
-    end: PathPosition
-
-    def __post_init__(self):
-        self.path.at(self.start)
-        self.path.at(self.end)
-        if self.start > self.end:
-            raise ValueError("A subpath must preserve original progress order.")
-
-    @property
-    def is_point(self):
-        return self.start == self.end
-
-    def coordinates(self):
-        interior = tuple(self.path.vertices[k] for k in range(
-            self.start.segment + 1, self.end.segment + 1)
-            if PathPosition(k) < self.end)
-        return (self.path.at(self.start), *interior, self.path.at(self.end))
-
-
-@dataclass(frozen=True)
-class Sweep:
-    dimension: int
-    regions: tuple[Region, ...]
-
-    def __post_init__(self):
-        object.__setattr__(self, "regions", tuple(self.regions))
-        if self.dimension < 1 or any(r.dimension != self.dimension for r in self.regions):
-            raise ValueError("Sweep region dimensions must agree.")
-
-    @cached_property
-    def rectangles_2d(self):
-        if self.dimension != 2 or not self.regions or any(type(r) is not AABB for r in self.regions):
-            return None
-        boxes = tuple((*r.lower, *r.upper) for r in self.regions)
-        return (min(b[0] for b in boxes), min(b[1] for b in boxes),
-                max(b[2] for b in boxes), max(b[3] for b in boxes)), boxes
-
-    def intersects(self, other, tolerance=0.0):
-        if self.dimension != other.dimension:
-            raise ValueError("Sweep dimensions differ.")
-        first, second = self.rectangles_2d, other.rectangles_2d
-        if first is not None and second is not None and isfinite(tolerance) and tolerance >= 0:
-            (ax, ay, bx, by), left = first
-            (cx, cy, dx, dy), right = second
-            if ax > dx + tolerance or cx > bx + tolerance or ay > dy + tolerance or cy > by + tolerance:
-                return False
-            for ax, ay, bx, by in left:
-                for cx, cy, dx, dy in right:
-                    if (ax <= dx + tolerance and cx <= bx + tolerance
-                            and ay <= dy + tolerance and cy <= by + tolerance):
-                        return True
-            return False
-        return any(a.intersects(b, tolerance) for a in self.regions for b in other.regions)
 
 
 @dataclass(frozen=True)

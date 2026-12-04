@@ -173,6 +173,8 @@ class RMFSController(DEVSph):
             self.station_available = dict.fromkeys(self.workstations, 0.)
             self.station_waiting = {}
             self.dispatch_pending = False
+            self._station_route_context = None
+            self._station_routes = {}
 
     def receive_orders(self, orders):
         """Initial batch only; later lifecycle/rolling dispatch is not implemented."""
@@ -462,10 +464,28 @@ class RMFSController(DEVSph):
                           key=lambda s: (self.station_available[s], s))
         distance_only = self.dispatch['criterion'] == 'distance'
         costs = []
+        if waiting and stations:
+            # A station reservation does not move a robot or change its path.
+            # Cache route feasibility, including failures, for an unchanged roadmap.
+            context = (
+                self.departure_policy, distance_only, self.roadmap.policy,
+                tuple((name, path, self.roadmap.robots[name]['released_progress'],
+                       tuple(self.roadmap.robots[name]['reported_position']),
+                       self.roadmap.footprints[name])
+                      for name, path in self.roadmap.paths.items()),
+            )
+            if context != self._station_route_context:
+                self._station_route_context = context
+                self._station_routes.clear()
         for name in waiting:
+            heading = self.roadmap.robots[name].get('heading_deg')
             for rank, station in enumerate(stations):
-                route = self._plan_leg(name, self.workstations[station], loaded=True,
-                                       distance_only=distance_only)
+                goal = tuple(self.workstations[station])
+                key = name, goal, heading
+                if key not in self._station_routes:
+                    self._station_routes[key] = self._plan_leg(name, goal, loaded=True,
+                                                               distance_only=distance_only)
+                route = self._station_routes[key]
                 if route is not None:
                     costs.append((name, station, self._route_cost(name, route, loaded=True, fifo_rank=rank)))
         if self.dispatch['station_matching'] == 'multiple':
