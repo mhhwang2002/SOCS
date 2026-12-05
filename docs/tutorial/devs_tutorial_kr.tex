@@ -3,6 +3,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=22mm]{geometry}
 \usepackage{fontspec}
+\usepackage{amssymb}
 \setmainfont{Malgun Gothic}
 \XeTeXlinebreaklocale "ko"
 \XeTeXlinebreakskip=0pt plus 0.5pt
@@ -48,12 +49,33 @@ SOCS가 인식하는 Windows 기본 경로에 설치되어 있어야 합니다.
   \item $Y$는 출력 이벤트의 집합입니다.
   \item $S$는 상태의 집합입니다.
   \item $s_0 \in S$는 초기 상태입니다.
-  \item $\delta_x\colon Q\times X\to S\times\{\mathrm{false},\mathrm{true}\}$는 외부 천이 함수입니다. $Q=\{(s,e):s\in S,\ 0\le e\le\tau(s)\}$에서 $e$는 경과 시간입니다. $\delta_x(s,e,x)=(s',r)$는 외부 입력 $x$를 적용한 새 상태 $s'$와 재예약 여부 $r$을 정합니다.
+  \item $\Delta_x\colon S\times T\times(X\cup\{\phi\})\to S$는 시간 진행 및 입력 처리 함수입니다. 상태를 시각 $t\in T=[0,\infty)$까지 진행시키고 외부 입력이 있으면 적용합니다. $x=\phi$이면 시간만 진행합니다. $\phi\notin X\cup Y$는 이벤트가 없음을 나타냅니다.
   \item $\Delta_y\colon S\times T\to S\times (Y\cup\{\phi\})$는 예약 시각에 새 상태와 출력 이벤트를 정하는 내부 천이 함수입니다. 출력이 없으면 $\phi$를 반환합니다.
 \end{itemize}
 
 \newpage
+Figure~\ref{fig:tes-simulation}는 Timed Event System(TES)의 동작과
+시뮬레이션 방법을 보여 줍니다. TES의 상태는 연속적으로 변하거나
+이벤트 발생 시 급격하게 바뀔 수 있습니다. 이벤트는 외부 입력
+$x\in X$에 의해 발생하거나 내부적으로 발생하며 출력 $y\in Y$를
+만들 수 있습니다. 연속 상태가 변하는 동안 시뮬레이터는 정해진
+간격으로 상태를 계산합니다. 연속 샘플링 간격은 연속 상태의 갱신
+주기를, 애니메이션 샘플링 간격은 상태를 화면에 표시하는 주기를 정합니다.
+
+\begin{center}
+\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{images/SimulationOfTimedEventSystem.png}\par
+\figurelabel{Simulation of Timed Event System}
+\label{fig:tes-simulation}
+\end{center}
+TES 시뮬레이터인 \api{TESEngin}은 \api{TES.Delta\_x(x, t)}를
+호출하며, $t\in[0,\infty)$입니다. 연속 상태 또는 애니메이션
+샘플링 시각에는 \api{x=None}을 전달하고, 외부 입력이 발생하면
+$x\in X$를 전달합니다. 또한 예약된 내부 이벤트 시각에는
+\api{TES.Delta\_y(t)}를 호출해 상태를 갱신하고 필요한 출력을 생성합니다.
+\newpage
 \chaptermark{Chapter 2 \enspace DEVS}
+DEVS의 형식적 기초와 계층적 모델링 및 시뮬레이션 원리는 Zeigler 등의 교재~\cite{zeigler2018}를 참고할 수 있습니다.
+
 \begin{center}
 \includegraphics[width=.94\linewidth,height=10cm,keepaspectratio]{images/DEVS.jpg}\par
 \figurelabel{DEVS}
@@ -68,9 +90,97 @@ DEVS=(X, Y, S, s_0, \delta_x, \delta_y, \tau)
   \item $Y$는 출력 이벤트의 집합입니다.
   \item $S$는 상태의 집합입니다.
   \item $s_0 \in S$는 초기 상태입니다.
-  \item $\delta_x\colon Q\times X\to S\times\{\mathrm{false},\mathrm{true}\}$는 외부 천이 함수입니다. $Q=\{(s,e):s\in S,\ 0\le e\le\tau(s)\}$에서 $e$는 경과 시간입니다. $\delta_x(s,e,x)=(s',r)$는 외부 입력 $x$를 적용한 새 상태 $s'$와 재예약 여부 $r$을 정합니다.
+  \item $\delta_x\colon S\times X\to S\times\{\mathrm{false},\mathrm{true}\}$는 외부 천이 함수입니다. $\delta_x(s,x)=(s',r)$는 입력을 적용한 새 상태와 재예약 여부를 정합니다. Python에서는 상태를 직접 갱신하고 불리언 $r$을 반환합니다.
   \item 내부 천이 및 출력 함수 $\delta_y\colon S\to S\times (Y\cup\{\phi\})$는 예약된 내부 이벤트가 발생할 때 다음 상태 $s'$와 출력 $y$를 정합니다. 이를 $\delta_y(s)=(s',y)$로 쓰며, 출력이 없으면 $y=\phi$입니다.
+  \item $\tau\colon S\to[0,\infty]$는 재예약할 때 사용하는 내부 이벤트 지연입니다.
 \end{itemize}
+
+\newpage
+\topic{Timed Event System으로서의 DEVS}
+DEVS는 특성함수 $\delta_x,\delta_y,\tau$로 TES의 시간 진행 및
+입력 처리 함수 $\Delta_x$와 내부 천이 및 출력 함수 $\Delta_y$를
+구성할 수 있으므로 TES의 일종입니다.
+
+$t_{\mathrm{Next}}$는 다음 내부 천이의 예약 시각이고,
+$\sigma\in[0,\infty]$는 현재 시각에서 그 내부 천이까지 남은 시간입니다.
+\[
+\sigma=t_{\mathrm{Next}}-t_{\mathrm{Now}}.
+\]
+
+먼저 $t_{\mathrm{Now}}$를 현재 시뮬레이션 시각,
+$t_{\mathrm{Last}}$를 마지막 상태 갱신 시각이라고 두겠습니다.
+경과 시간 $e$는 갱신 전의 $t_{\mathrm{Last}}$로 계산합니다.
+\[
+e=t_{\mathrm{Now}}-t_{\mathrm{Last}}.
+\]
+내부 천이가 예약되지 않았으면 $\sigma=\infty$입니다.
+모델 상태 $s$와 남은 시간 $\sigma$로 전체 상태와 초기 전체 상태를 정의합니다.
+
+\begin{equation}\label{eq:devs-total-state}
+q=(s,\sigma),\qquad q_0=(s_0,\tau(s_0)).
+\end{equation}
+
+외부 입력 $x\in X$가 시각 $t_{\mathrm{Now}}$에 도착했다고 하겠습니다.
+순수 이산 모델에서는 외부 천이 함수가 새 모델 상태와 재예약 여부를 정합니다.
+\[
+\delta_x(s,x)=(s',r).
+\]
+$r$이 참이면 새 상태의 $\tau(s')$를 남은 시간으로 설정합니다.
+거짓이면 기존 예약을 유지하도록 남은 시간에서 경과 시간 $e$를 뺍니다.
+
+\begin{equation}\label{eq:devs-tes-x}
+\Delta_x(q,t_{\mathrm{Now}},x)=q',
+\qquad q'=
+\begin{cases}
+(s',\tau(s')), & r=\mathrm{true},\\
+(s',\sigma-e), & r=\mathrm{false}.
+\end{cases}
+\end{equation}
+
+입력 없이 시간만 진행하는 경우에는 모델 상태를 유지하고 남은 시간을 줄입니다.
+
+\begin{equation}\label{eq:devs-tes-no-input}
+\Delta_x(q,t_{\mathrm{Now}},\phi)=q',
+\qquad q'=(s,\sigma-e).
+\end{equation}
+
+식~\eqref{eq:devs-tes-x}와 \eqref{eq:devs-tes-no-input}의 입력 상태
+$q$는 이번 시간 진행을 적용하기 전의 상태입니다.
+따라서 $\sigma$ 역시 그 상태가 기준으로 하는 시각의 남은 시간이며,
+$0\le e\le\sigma$입니다. 유한한 $e$에 대해 $\infty-e=\infty$로 둡니다.
+
+시간 진행 후 남은 시간이 0이면 내부 천이를 실행합니다.
+내부 천이 및 출력 함수는 다음 모델 상태와 출력 이벤트를 정합니다.
+\[
+\delta_y(s)=(s',y).
+\]
+다음 내부 천이까지의 시간을 $\tau(s')$로 설정하므로,
+
+\begin{equation}\label{eq:devs-tes-y}
+\Delta_y((s,0),t_{\mathrm{Now}})=(q',y),
+\qquad q'=(s',\tau(s')).
+\end{equation}
+
+출력이 없으면 $y=\phi$입니다. 마지막 상태 갱신 시각은
+$\Delta_x$나 $\Delta_y$의 처리를 마친 뒤 다음과 같이 갱신됩니다.
+
+\[
+t_{\mathrm{Last}}= t_{\mathrm{Now}}.
+\]
+
+내부 천이 직후 또는 외부 입력이 재예약을 요청한 경우, 구현의 절대 예약 시각은 다음과 같습니다.
+
+\[
+t_{\mathrm{Next}}=t_{\mathrm{Now}}+\tau(s').
+\]
+
+외부 입력이 재예약을 요청하지 않으면 기존 $t_{\mathrm{Next}}$를 유지합니다.
+
+DEVS의 특성함수는 상태 변화, 출력, 예약 지연을 정합니다.
+\api{Delta\_x}와 \api{Delta\_y}는 시간 진행과 시계 갱신을 결합해
+TES 인터페이스를 구현합니다. 연속 상태를 가진 모델에서는
+$\Delta_x$가 외부 입력을 적용하기 전에 모델 상태를 현재 시각까지
+진행시키며, 이 과정은 3장에서 설명합니다.
 
 \newpage
 \chaptermark{2.1 \enspace DEVS}
@@ -238,47 +348,32 @@ t=0.6  !pong
 
 \newpage
 \chaptermark{2.2 \enspace DEVSph}
-\begin{equation}\label{eq:devsph}
-D_{\mathrm{ph}}=(X,Y,G,q_0,V,v_0),
-\qquad G=(Q,E_x\sqcup E_y,\tau),
-\qquad S=Q\times V,\quad s_0=(q_0,v_0).
-\end{equation}
-\begin{equation}\label{eq:devsph-edges}
-e_x:\ q\xrightarrow{(i,m,g,a,r)}q'\quad(e_x\in E_x),
-\qquad
-e_y:\ q\xrightarrow{(g,a,o)}q'\quad(e_y\in E_y).
-\end{equation}
+DEVSph는 모델의 동작을 phase와 화살표로 선언하는 DEVS입니다.
+먼저 아래 토스터 그림을 보겠습니다. Idle과 Toasting은 모델이
+현재 어떤 일을 하는지를 나타내는 phase입니다.
+초기 화살표는 Idle을 가리킵니다.
 
-$G$는 속성이 있는 방향 그래프입니다. 정점 집합 $Q$의 각 정점은
-phase이며, 초기 정점은 $q_0$입니다. 정점 $q$는 시간 전진 함수
-$\tau_q$를 가지며, 같은 두 정점 사이에 여러 간선이 있을 수 있습니다.
-$X$와 $Y$는 입출력 이벤트 집합이고, $V$는 모델 변수의 값 공간,
-$v_0$는 초기 변수 값입니다.
+\begin{center}
+\includegraphics[width=.92\linewidth,height=6.7cm,keepaspectratio]{images/toaster.jpg}\par
+\figurelabel{Toaster의 기본 입력 대상. Value는 비우고 Apply를 누릅니다.}
+\end{center}
 
-현재 정점 $q$의 외부 간선은 입력 $x=(i_x,u)$의 포트가 간선의
-포트 $i$와 같고, 값 일치 조건 $m(u)$와 가드 $g(s,x)$가 참일 때
-활성화됩니다. 액션 $a$를 실행한 뒤 $q'$로 이동합니다. 재예약 여부
-$r$은 상수 또는 갱신된 상태와 입력으로 계산하는 불리언입니다.
-예약 시각에는 현재 정점의 내부 간선 중 $g(s)$가 참인 간선을 택해,
-원래 상태에서 출력 $o(s)$를 계산한 뒤 액션을 실행하고 $q'$로 이동합니다.
-SOCS에서는 외부 이벤트에 활성 간선이 최대 하나, 내부 이벤트에
-정확히 하나 있어야 합니다. 생략된 가드와 값 일치 조건은 참입니다.
+Idle에서 \api{?push} 입력을 받으면 Toasting으로 이동합니다.
+Toasting에서 기본 10초를 기다린 뒤 \api{!pop}을 출력하고
+Idle로 돌아옵니다. Toasting 중에 다시 누르면 처음 예약한
+완료 시각을 유지합니다.
 
-\begin{alignat}{2}
-\delta_x(s,x) &= (s',r(s',x)), &\qquad s' &= (q',a(s,x))
-  \label{eq:devsph-delta-x}\\
-\delta_y(s)   &= \bigl((q',a(s)),o(s)\bigr)
-  \label{eq:devsph-delta-y}\\
-\tau(s)       &= \tau_q(v), &\qquad s &= (q,v).
-  \label{eq:devsph-tau}
-\end{alignat}
-식~\eqref{eq:devsph-delta-x}에서 활성 간선이 없으면 $\delta_x(s,x)=(s,\mathrm{false})$입니다. 식~\eqref{eq:devsph-delta-y}의 출력 $o(s)$는 액션 실행 전의 상태에서 계산합니다. 식~\eqref{eq:devsph-tau}에서 토스터의 기본 시간 전진 값은 $\tau_{\mathrm{Idle}}=\infty$, $\tau_{\mathrm{Toasting}}=10$초입니다. Python의 \api{delta\_x()}와 \api{delta\_y()}는 모델 상태를 직접 갱신하고 각각 재예약 여부와 출력 이벤트를 반환합니다.
+\api{add\_phase()}는 phase와 그곳에서 기다릴 시간을 선언합니다.
+\api{add\_external\_transition()}은 입력에 따른 화살표를,
+\api{add\_internal\_transition()}은 예약된 시각의 화살표를 만듭니다.
+SOCS는 같은 그래프를 실행하고 화면에도 그립니다.
+모델마다 그림의 좌표를 지정할 필요 없이 Graphviz가 배치합니다.
+본문에서는 예제를 따라 이 세 함수를 익힙니다.
+정확한 그래프 정의와 실행 규칙은 부록~\ref{app:devsph}를 참고하세요.
 
-DEVSph와 cDEVSph 예제는 기본으로 라이브 창을 엽니다. \api{--live}로 명시해도 같고, 텍스트 실행은 \api{--console}을 사용합니다.
-
-\api{DEVSph}에서는 phase 그래프를 선언합니다. 정점에는 phase 이름과 \api{tau}가,
-방향 간선에는 내부 또는 외부 천이가 들어갑니다. SOCS는 선언된 \api{AGraph}에서
-실행할 천이를 고르고, 라이브 화면은 같은 그래프를 읽어 천이도를 그립니다.
+DEVSph 예제는 기본으로 라이브 창을 엽니다.
+\api{--live}를 명시해도 같으며, 텍스트 실행에는
+\api{--console}을 사용합니다.
 
 \topic{2.2.1 \enspace DEVSphToaster}
 \begin{Code}
@@ -310,10 +405,7 @@ self.add_internal_transition("Toasting", "Idle", output="!pop")
 \api{reschedule=False}인 외부 천이는 점선입니다. 점선 자기 루프는
 phase와 예약 시각을 유지하면서 모델 데이터를 갱신하는 천이를 나타낼 수 있습니다.
 
-\begin{center}
-\includegraphics[width=.92\linewidth,height=6.7cm,keepaspectratio]{images/toaster.jpg}\par
-\figurelabel{Toaster의 기본 입력 대상. Value는 비우고 Apply를 누릅니다.}
-\end{center}
+
 
 \newpage
 \chaptermark{2.2 \enspace DEVSph (계속)}
@@ -432,6 +524,299 @@ def increment(model, event):
 
 \newpage
 \chaptermark{2.3 \enspace DEVSPetriNet}
+Colored Petri Net의 토큰, 바인딩, 가드 및 계층적 모델링은 Jensen과 Kristensen의 교재~\cite{jensen2009}에서 자세히 설명합니다.
+
+
+DEVSPetriNet은 장소(Place)에 들어 있는 토큰으로 모델의 상태를
+표현하는 DEVS입니다. 아래 자판기에서 원은 Place, 각진 사각형은
+Transition입니다. 원 안의 숫자는 현재 토큰 개수입니다.
+\begin{center}
+\includegraphics[width=.94\linewidth]{images/DEVSPetriNetVendingMachine.png}\par
+\figurelabel{Basic vending machine immediately after a purchase}
+\end{center}
+
+처음에는 Stock에 Coke 토큰 다섯 개가 있습니다.
+Insert \$1을 누를 때마다 Credit에 동전 토큰이 하나씩 쌓입니다.
+동전 두 개를 넣고 Coke를 누르면 StartSale이 동전 두 개와
+재고 한 개를 소비하고 Pending에 Coke 토큰을 넣습니다.
+그림은 이 직후이며 재고는 네 개, 대기 Coke는 한 개입니다.
+Pending 안의 남은 시간이 0이 되면 Deliver가 발화하고
+Coke가 출력됩니다. 배출 지연은 3초입니다.
+
+\topic{그림의 장소와 연결 선언하기}
+다음은 기본 예제의 생성자에서 사용하는 선언입니다.
+Credit과 Pending은 비어 있고 Stock만 초기 토큰을 가집니다.
+Credit에서 StartSale로 가는 입력 아크 두 개는 동전 두 개를
+요구합니다. 화면에서는 겹치는 두 아크가 한 선처럼 보입니다.
+\begin{Code}
+self.add_input_ports("?1USD", "?Coke")
+self.add_output_ports("!Coke")
+self.add_place("Credit")
+self.add_place("Stock", ["Coke"] * 5)
+self.add_place("Pending")
+self.add_transition("StartSale")
+for _ in range(2):
+    self.add_input_arc("Credit", "StartSale", "coin")
+self.add_input_arc("Stock", "StartSale", "drink")
+self.add_output_arc("StartSale", "Pending", "drink")
+self.add_transition("Deliver")
+self.add_input_arc("Pending", "Deliver", "drink")
+self.connect_input_port("?1USD", "Credit", tokens=lambda _: [1])
+\end{Code}
+
+\api{"coin"}과 \api{"drink"}는 입력 토큰 값을 참조할 이름입니다.
+StartSale의 출력 아크는 선택한 \api{"drink"} 값을 Pending에 넣습니다.
+동전 토큰은 모두 값이 1이므로 같은 이름의 입력 아크 두 개를 만족합니다.
+입력 포트와 Credit을 연결하는 콜백은 입력값에 관계없이
+동전 값 1을 담은 목록을 만듭니다.
+
+\topic{버튼 입력과 3초 지연 실행하기}
+선언한 네트를 언제 실행할지는 다음 DEVS 특성함수가 정합니다.
+\api{receive\_tokens()}는 입력 포트의 연결을 적용하고,
+\api{enabled\_bindings()}는 발화 가능한 토큰 조합을 조회하며,
+\api{fire()}는 선택한 전이의 토큰을 실제로 옮깁니다.
+\newpage
+\chaptermark{2.3 \enspace DEVSPetriNet}
+\begin{Code}
+def tau(self):
+    return 3 if self.tokens("Pending") else inf
+
+def delta_x(self, event):
+    if event.port == "?1USD":
+        self.receive_tokens(event)
+        return False
+    if event.port == "?Coke" and not self.tokens("Pending"):
+        if next(self.enabled_bindings("StartSale"), None) is not None:
+            self.fire("StartSale")
+            return True
+    return False
+
+def delta_y(self):
+    self.fire("Deliver")
+    return PortValue("!Coke")
+\end{Code}
+
+Coke 버튼의 \api{?Coke}는 \api{delta\_x()}에서 StartSale의
+발화를 요청합니다. 출력 \api{!Coke}는 \api{delta\_y()}가 직접 만듭니다.
+그림의 입출력 화살표에는 이 Python 처리 경로도 포함됩니다.
+이 예제는 \api{connect\_output\_port()}를 사용하지 않습니다.
+그 API는 전이의 바인딩에서 출력 포트와 값을 결정할 때 쓸 수 있습니다.
+
+\topic{직접 실행하기}
+\begin{Code}
+python -m examples.DEVS_Simple.DEVSPetriNetVendingMachine
+python -m examples.DEVS_Simple.DEVSPetriNetVendingMachineRefund
+\end{Code}
+
+기본 예제는 Insert \$1, Coke, Reset 버튼을 제공합니다.
+동전을 하나만 넣고 Coke를 누르면 상태가 유지됩니다.
+두 개를 넣으면 구매가 시작되고, 배출 중에 추가한 동전은
+기존 배출 예약을 바꾸지 않습니다. 환불 버전은 Return change
+버튼과 Refund 전이를 추가해 남은 동전을 반환합니다.
+마킹, 바인딩, 발화 및 DEVS 함수의 수학적 정의는
+부록~\ref{app:devspetri}를 참고하세요.
+
+\newpage
+\partmark{Part 2 \enspace 연속 및 이산 이벤트 시스템}
+\chaptermark{Chapter 3 \enspace 연속 및 이산 이벤트 시스템}
+\begin{center}
+\includegraphics[width=.94\linewidth,height=10cm,keepaspectratio]{images/CDEVS.jpg}\par
+\figurelabel{연속 및 이산 이벤트 시스템}
+\end{center}
+
+\newpage
+\chaptermark{DEVS의 연속 상태 처리}
+
+DEVS는 이산 이벤트 사이의 연속 상태도 계산할 수 있습니다.
+엘리베이터의 위치와 속도는 이동 중에 연속적으로 변하고,
+가속에서 정속으로 바뀌거나 목적 층에 도착하는 일은 이산 이벤트입니다.
+엔진은 연속 갱신이나 애니메이션을 위해 선택한 시각에도 모델을
+진행시킵니다. 모델은 각 시각에서 운동 법칙을 계산하고,
+예약된 내부 이벤트는 운동 구간을 전환하거나 도착 출력을 만듭니다.
+
+연속 상태도 DEVS의 시간 진행 및 입력 처리 경로를 사용합니다.
+엔진은 새 시각 $t$에서 \api{Delta\_x(None,}\allowbreak\ \api{t)}를 호출합니다.
+현재 연속 모델에서는 \api{delta\_x(None)}이
+\api{delta\_cont(elapsed)}를 호출합니다. 실제 입력은 이어서 처리합니다.
+\api{tLast}는 마지막 상태 갱신 시각이며 \api{Delta\_x} 처리 후
+항상 $t$로 갱신됩니다. 재예약 요청이 있으면
+\api{tNext}는 $t+\tau(s')$가 되고, 그 외에는 유지됩니다.
+같은 시각의 후속 이벤트에서 시간 진행량은 0입니다.
+유한 종료 시각에서도 모델을 그 시각까지 진행합니다.
+기존 예제 이름의 \api{cDEVSph}는 호환 클래스 이름입니다.
+
+\topic{cDEVSphElevator}
+\begin{Code}
+python -m examples.DEVS_Simple.cDEVSphElevator --live
+\end{Code}
+승강기는 1층에서 시작합니다. 모델 \api{Elevator}, 입력 포트 \api{?floor},
+JSON 값 \api{2}를 선택하고 Apply를 누르면 2층으로 올라갑니다.
+도착 후 값 \api{1}을 보내면 내려옵니다. 층 번호는 따옴표 없이 입력합니다.
+\api{--console}에서는 왕복을 실행하고 각 phase 경계의 상태를 출력합니다.
+
+\begin{equation}
+ \mathrm{Idle}\ \longrightarrow\ \mathrm{Accelerating}\
+ \longrightarrow\ \mathrm{Cruising}\ \longrightarrow\
+ \mathrm{Braking}\ \longrightarrow\ \mathrm{Idle}
+\label{eq:elevator-phases}
+\end{equation}
+\begin{center}
+\vspace{4mm}
+\input{images/elevator_velocity_profile.tex}\par
+\figurelabel{1층에서 2층으로 이동할 때의 속도 프로파일. 0.5초 가속, 1.5초 정속, 0.5초 감속으로 총 3 m를 이동합니다.}
+\label{fig:elevator-velocity}
+\end{center}
+
+층간 거리는 3 m입니다. 0.5초 동안 가속하고, 1.5 m/s로 1.5초 동안
+등속 이동한 뒤 0.5초 동안 감속합니다. 첫 이동의 phase 경계는
+\(t=0.5,\ 2.0,\ 2.5\)초입니다. 마지막 내부 천이는 목표 층 번호를
+\api{!arrived}로 출력합니다.
+
+\begin{Code}
+self.add_phase("Idle", tau=inf, initial=True)
+self.add_phase("Accelerating", tau=self.RAMP_TIME)
+self.add_phase("Cruising", tau=self.FLOOR_HEIGHT / self.TOP_SPEED
+               - self.RAMP_TIME)
+self.add_phase("Braking", tau=self.RAMP_TIME)
+self.add_external_transition(
+    "Idle", "Accelerating", input_port="?floor", reschedule=True,
+    match=lambda floor: type(floor) is int and floor in (1, 2),
+    guard=self.is_different_floor, action=self.set_target,
+)
+self.add_internal_transition("Accelerating", "Cruising")
+self.add_internal_transition("Cruising", "Braking")
+self.add_internal_transition(
+    "Braking", "Idle", action=self.finish_trip,
+    output=lambda model: PortValue("!arrived", model._variable.target),
+)
+\end{Code}
+
+층 번호 검사 후 guard는 현재 층과 목표 층이 다른지 확인합니다. 첫 action은 목표 층을 저장하고, 도착 action은 현재 층, 위치, 속도를 갱신합니다.
+\begin{Code}
+@staticmethod
+def is_different_floor(model, event):
+    return event.value != model._variable.floor
+
+@staticmethod
+def set_target(model, event):
+    model._variable.target = event.value
+    model._variable.motion_started_at = model.tNow
+
+@staticmethod
+def finish_trip(model, event):
+    target = model._variable.target
+    model._variable.update(
+        floor=target, position=(target - 1) * model.FLOOR_HEIGHT,
+        velocity=0.0,
+    )
+\end{Code}
+
+\newpage
+\chaptermark{DEVS의 연속 상태 처리 (계속)}
+\topic{phase 안에서 변하는 위치와 속도}
+\api{tNow}는 현재 평가 시각이고, \api{tLast}는 직전 상태 갱신 시각입니다.
+예를 들어 0.10초와 0.20초에 갱신하면 각 처리 후 \api{tLast}도
+0.10초, 0.20초가 됩니다. 연속 콜백에 전달하는 경과 시간은
+갱신 전의 $t_{\mathrm{Now}}-t_{\mathrm{Last}}$입니다.
+Elevator는 별도로 \api{motion\_started\_at}에 운행 시작 시각을
+저장하고 전체 운행 프로파일을 계산합니다.
+아래 식의 $\Delta t$는 해당 운동 구간의 시작 이후 시간이며,
+$x_L,v_L$은 그 구간의 시작 위치와 속도입니다.
+\begin{equation}
+ x(t) = x_L+v_L\Delta t+\tfrac12 a(\Delta t)^2,\qquad
+ v(t) = v_L+a\Delta t .
+\label{eq:elevator-motion}
+\end{equation}
+이동 방향에 따라 속도와 가속도의 부호가 달라집니다. 도착하면 목표 층에 위치하고
+속도는 0이 됩니다.
+
+\begin{Code}
+def delta_x(self, event):
+    if event is None:
+        return self.delta_cont(self._continuous_elapsed) is True
+    return super().delta_x(event)
+
+def delta_cont(self, elapsed):
+    """Evaluate the current motion profile from the trip start."""
+    if self.phase == "Idle":
+        return
+    state = self._variable
+    elapsed = self.tNow - state.motion_started_at
+    direction = state.target - state.floor
+    start = (state.floor - 1) * self.FLOOR_HEIGHT
+    ramp_distance = self.TOP_SPEED * self.RAMP_TIME / 2
+    acceleration = self.TOP_SPEED / self.RAMP_TIME
+    if self.phase == "Accelerating":
+        distance = acceleration * elapsed**2 / 2
+        speed = acceleration * elapsed
+    elif self.phase == "Cruising":
+        elapsed -= self.RAMP_TIME
+        distance = ramp_distance + self.TOP_SPEED * elapsed
+        speed = self.TOP_SPEED
+    else:
+        elapsed -= self.FLOOR_HEIGHT / self.TOP_SPEED
+        distance = self.FLOOR_HEIGHT - ramp_distance + self.TOP_SPEED * elapsed
+        distance -= acceleration * elapsed**2 / 2
+        speed = self.TOP_SPEED - acceleration * elapsed
+    state.position = start + direction * distance
+    state.velocity = direction * speed
+\end{Code}
+같은 phase에서 화면이 여러 번 갱신돼도 같은 시작점을 기준으로 계산합니다.
+phase 전환과 \api{!arrived} 출력은 이산 천이가 처리합니다.
+\topic{같은 시뮬레이션을 보는 두 화면}
+천이도는 현재 phase와 남은 시간을 보여 줍니다. 승강로는 같은 모델의 위치를
+미터에서 픽셀로 변환해 그립니다. 화면 코드는 \api{\_elevator\_view.py}에 있습니다.
+
+\begin{center}
+\includegraphics[width=.92\linewidth,height=5.4cm,keepaspectratio]{images/elevator.jpg}\par
+\figurelabel{1층에서 대기 중인 승강기. 입력값 2를 보내면 가속 phase로 이동합니다.}
+\end{center}
+
+\newpage
+\chaptermark{부록 A \enspace DEVSph의 수학적 정의}
+\makeatletter\def\@currentlabel{A}\makeatother
+\label{app:devsph}
+\begin{equation}\label{eq:devsph}
+D_{\mathrm{ph}}=(X,Y,G,q_0,V,v_0),
+\qquad G=(Q,E_x\sqcup E_y,\tau),
+\qquad S=Q\times V,\quad s_0=(q_0,v_0).
+\end{equation}
+\begin{equation}\label{eq:devsph-edges}
+e_x:\ q\xrightarrow{(i,m,g,a,r)}q'\quad(e_x\in E_x),
+\qquad
+e_y:\ q\xrightarrow{(g,a,o)}q'\quad(e_y\in E_y).
+\end{equation}
+
+$G$는 속성이 있는 방향 그래프입니다. 정점 집합 $Q$의 각 정점은
+phase이며, 초기 정점은 $q_0$입니다. 정점 $q$는 시간 전진 함수
+$\tau_q$를 가지며, 같은 두 정점 사이에 여러 간선이 있을 수 있습니다.
+$X$와 $Y$는 입출력 이벤트 집합이고, $V$는 모델 변수의 값 공간,
+$v_0$는 초기 변수 값입니다.
+
+현재 정점 $q$의 외부 간선은 입력 $x=(i_x,u)$의 포트가 간선의
+포트 $i$와 같고, 값 일치 조건 $m(u)$와 가드 $g(s,x)$가 참일 때
+활성화됩니다. 액션 $a$를 실행한 뒤 $q'$로 이동합니다. 재예약 여부
+$r$은 상수 또는 갱신된 상태와 입력으로 계산하는 불리언입니다.
+예약 시각에는 현재 정점의 내부 간선 중 $g(s)$가 참인 간선을 택해,
+원래 상태에서 출력 $o(s)$를 계산한 뒤 액션을 실행하고 $q'$로 이동합니다.
+SOCS에서는 외부 이벤트에 활성 간선이 최대 하나, 내부 이벤트에
+정확히 하나 있어야 합니다. 생략된 가드와 값 일치 조건은 참입니다.
+
+\begin{alignat}{2}
+\delta_x(s,x) &= (s',r(s',x)), &\qquad s' &= (q',a(s,x))
+  \label{eq:devsph-delta-x}\\
+\delta_y(s)   &= \bigl((q',a(s)),o(s)\bigr)
+  \label{eq:devsph-delta-y}\\
+\tau(s)       &= \tau_q(v), &\qquad s &= (q,v).
+  \label{eq:devsph-tau}
+\end{alignat}
+식~\eqref{eq:devsph-delta-x}에서 활성 간선이 없으면 $\delta_x(s,x)=(s,\mathrm{false})$입니다. 식~\eqref{eq:devsph-delta-y}의 출력 $o(s)$는 액션 실행 전의 상태에서 계산합니다. 식~\eqref{eq:devsph-tau}에서 토스터의 기본 시간 전진 값은 $\tau_{\mathrm{Idle}}=\infty$, $\tau_{\mathrm{Toasting}}=10$초입니다. Python의 \api{delta\_x()}와 \api{delta\_y()}는 모델 상태를 직접 갱신하고 각각 재예약 여부와 출력 이벤트를 반환합니다.
+
+
+\newpage
+\chaptermark{부록 B \enspace DEVSPetriNet의 수학적 정의}
+\makeatletter\def\@currentlabel{B}\makeatother
+\label{app:devspetri}
 \begin{equation}\label{eq:devs-petri}
 N=(P,T,A^-,A^+,G,M_0),\qquad
 S=\mathcal M(N),\qquad s_0=M_0.
@@ -512,140 +897,22 @@ Coke 토큰을 넣습니다. 조건을 만족하지 않으면 구매 요청을 �
 \delta_y(M)=\bigl(F_{\mathrm{Deliver}}(M),[\texttt{!Coke}]\bigr),
 \qquad S_{\mathrm{int}}=\{M\in S: M(\mathrm{Pending})\ne []\}.
 \end{equation}
-\begin{center}
-\includegraphics[width=.94\linewidth]{images/DEVSPetriNetVendingMachine.png}\par
-\figurelabel{구매 직후의 기본 자판기}
-\end{center}
-그림은 동전 두 개를 넣고 \textbf{Coke}를 누른 직후입니다. $\delta_x$가 동전과 재고를 소비해 \api{Credit}은 0, \api{Stock}은 4, \api{Pending}은 1입니다. $\tau(M)$로 예약한 3초가 지나면 $\delta_y$가 대기 토큰을 소비하고 \api{!Coke}를 출력합니다.
-
+\renewcommand{\refname}{참고문헌}
 \newpage
-\partmark{Part 2 \enspace 연속 및 이산 이벤트 시스템}
-\chaptermark{Chapter 3 \enspace 연속 및 이산 이벤트 시스템}
-\begin{center}
-\includegraphics[width=.94\linewidth,height=10cm,keepaspectratio]{images/CDEVS.jpg}\par
-\figurelabel{연속 및 이산 이벤트 시스템}
-\end{center}
+\begin{thebibliography}{9}
+\bibitem{zeigler2018}
+Bernard P. Zeigler, Alexandre Muzy, and Ernesto Kofman.
+\emph{Theory of Modeling and Simulation:
+Discrete Event \& Iterative System Computational Foundations}.
+3rd ed., Academic Press, 2018.
+\href{https://doi.org/10.1016/C2016-0-03987-6}{doi:10.1016/C2016-0-03987-6}.
 
-\newpage
-\chaptermark{cDEVS and cDEVSph}
-
-\api{cDEVS}는 모델에 \api{delta\_cont(elapsed)}를 추가합니다.
-\api{cDEVSph}는 여기에 phase 그래프를 결합합니다.
-엔진은 새 시뮬레이션 시각에 도착하면 이벤트를 처리하기 전에
-\api{Delta\_null(t)}을 호출합니다. 연속 모델은 현재 phase의 운동 규칙을
-경과 시간에 적용합니다. 같은 시각에 여러 이벤트가 있어도 시간 갱신은 한 번
-이루어집니다. 유한 종료 시각에도 모델을 해당 시각까지 전진시킵니다.
-
-\topic{cDEVSphElevator}
-\begin{Code}
-python -m examples.DEVS_Simple.cDEVSphElevator --live
-\end{Code}
-승강기는 1층에서 시작합니다. 모델 \api{Elevator}, 입력 포트 \api{?floor},
-JSON 값 \api{2}를 선택하고 Apply를 누르면 2층으로 올라갑니다.
-도착 후 값 \api{1}을 보내면 내려옵니다. 층 번호는 따옴표 없이 입력합니다.
-\api{--console}에서는 왕복을 실행하고 각 phase 경계의 상태를 출력합니다.
-
-\begin{equation}
- \mathrm{Idle}\ \longrightarrow\ \mathrm{Accelerating}\
- \longrightarrow\ \mathrm{Cruising}\ \longrightarrow\
- \mathrm{Braking}\ \longrightarrow\ \mathrm{Idle}
-\label{eq:elevator-phases}
-\end{equation}
-층간 거리는 3 m입니다. 0.5초 동안 가속하고, 1.5 m/s로 1.5초 동안
-등속 이동한 뒤 0.5초 동안 감속합니다. 첫 이동의 phase 경계는
-\(t=0.5,\ 2.0,\ 2.5\)초입니다. 마지막 내부 천이는 목표 층 번호를
-\api{!arrived}로 출력합니다.
-
-\begin{Code}
-self.add_phase("Idle", tau=inf, initial=True)
-self.add_phase("Accelerating", tau=self.RAMP_TIME)
-self.add_phase("Cruising", tau=self.FLOOR_HEIGHT / self.TOP_SPEED
-               - self.RAMP_TIME)
-self.add_phase("Braking", tau=self.RAMP_TIME)
-self.add_external_transition(
-    "Idle", "Accelerating", input_port="?floor", reschedule=True,
-    match=lambda floor: type(floor) is int and floor in (1, 2),
-    guard=self.is_different_floor, action=self.set_target,
-)
-self.add_internal_transition("Accelerating", "Cruising")
-self.add_internal_transition("Cruising", "Braking")
-self.add_internal_transition(
-    "Braking", "Idle", action=self.finish_trip,
-    output=lambda model: PortValue("!arrived", model._variable.target),
-)
-\end{Code}
-
-층 번호 검사 후 guard는 현재 층과 목표 층이 다른지 확인합니다. 첫 action은 목표 층을 저장하고, 도착 action은 현재 층, 위치, 속도를 갱신합니다.
-\begin{Code}
-@staticmethod
-def is_different_floor(model, event):
-    return event.value != model._variable.floor
-
-@staticmethod
-def set_target(model, event):
-    model._variable.target = event.value
-
-@staticmethod
-def finish_trip(model, event):
-    target = model._variable.target
-    model._variable.update(
-        floor=target, position=(target - 1) * model.FLOOR_HEIGHT,
-        velocity=0.0,
-    )
-\end{Code}
-
-\newpage
-\chaptermark{cDEVS and cDEVSph (계속)}
-\topic{phase 안에서 변하는 위치와 속도}
-\api{tNow}는 상태를 계산할 현재 시뮬레이션 시각입니다.
-\api{tLast}는 모델의 예약 기준 시각이며, 이 엘리베이터에서는 현재 phase의 시작 시각입니다.
-\(t=0\)에 가속을 시작했다면 \(t=0.10\)의 화면 갱신에서 \api{tNow}는 0.10이고
-\api{tLast}는 여전히 0입니다. 따라서 경과 시간은
-\(\Delta t=\api{tNow}-\api{tLast}=0.10\)초입니다.
-
-가속도 \(a\)가 일정할 때 \api{delta\_cont()}는 phase 시작 위치 \(x_L\)과
-속도 \(v_L\)을 기준으로 현재 위치와 속도를 계산합니다.
-\begin{equation}
- x(t) = x_L+v_L\Delta t+\tfrac12 a(\Delta t)^2,\qquad
- v(t) = v_L+a\Delta t .
-\label{eq:elevator-motion}
-\end{equation}
-이동 방향에 따라 속도와 가속도의 부호가 달라집니다. 도착하면 목표 층에 위치하고
-속도는 0이 됩니다.
-
-\begin{Code}
-def delta_cont(self, elapsed):
-    """Evaluate motion at elapsed seconds after the current phase began."""
-    if self.phase == "Idle":
-        return
-    state = self._variable
-    direction = state.target - state.floor
-    start = (state.floor - 1) * self.FLOOR_HEIGHT
-    ramp_distance = self.TOP_SPEED * self.RAMP_TIME / 2
-    acceleration = self.TOP_SPEED / self.RAMP_TIME
-    if self.phase == "Accelerating":
-        distance = acceleration * elapsed**2 / 2
-        speed = acceleration * elapsed
-    elif self.phase == "Cruising":
-        distance = ramp_distance + self.TOP_SPEED * elapsed
-        speed = self.TOP_SPEED
-    else:
-        distance = (self.FLOOR_HEIGHT - ramp_distance
-                    + self.TOP_SPEED * elapsed)
-        distance -= acceleration * elapsed**2 / 2
-        speed = self.TOP_SPEED - acceleration * elapsed
-    state.position = start + direction * distance
-    state.velocity = direction * speed
-\end{Code}
-같은 phase에서 화면이 여러 번 갱신돼도 같은 시작점을 기준으로 계산합니다.
-phase 전환과 \api{!arrived} 출력은 이산 천이가 처리합니다.
-\topic{같은 시뮬레이션을 보는 두 화면}
-천이도는 현재 phase와 남은 시간을 보여 줍니다. 승강로는 같은 모델의 위치를
-미터에서 픽셀로 변환해 그립니다. 화면 코드는 \api{\_elevator\_view.py}에 있습니다.
-
-\begin{center}
-\includegraphics[width=.92\linewidth,height=5.4cm,keepaspectratio]{images/elevator.jpg}\par
-\figurelabel{1층에서 대기 중인 승강기. 입력값 2를 보내면 가속 phase로 이동합니다.}
-\end{center}
+\bibitem{jensen2009}
+Kurt Jensen and Lars M. Kristensen.
+\emph{Coloured Petri Nets:
+Modelling and Validation of Concurrent Systems}.
+Springer, 2009.
+\href{https://doi.org/10.1007/b95112}{doi:10.1007/b95112}.
+\end{thebibliography}
 
 \end{document}

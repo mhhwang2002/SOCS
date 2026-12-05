@@ -14,6 +14,7 @@ class Panda3DViewer:
             from panda3d.core import (
                 AmbientLight,
                 DirectionalLight,
+                GraphicsWindow,
                 WindowProperties,
             )
         except ImportError as exc:
@@ -27,7 +28,7 @@ class Panda3DViewer:
         self._nodes = {}
         self._overlay_texts = {}
         self._revision = -1
-        if self._base.win is not None:
+        if isinstance(self._base.win, GraphicsWindow):
             properties = WindowProperties()
             properties.setTitle(title)
             self._base.win.requestProperties(properties)
