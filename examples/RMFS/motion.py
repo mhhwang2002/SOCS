@@ -174,3 +174,31 @@ class ExtendedProfile:
     def time_at_distance(self, distance):
         return (self.original.time_at_distance(distance) if distance <= self.offset else
                 self.switch_time+self.tail.time_at_distance(distance-self.offset))
+
+def motion_boundaries(profile):
+    """Return times where a profile's constant acceleration changes."""
+    if isinstance(profile, ExtendedProfile):
+        prefix = [t for t in motion_boundaries(profile.original) if t < profile.switch_time]
+        tail = [profile.switch_time + t for t in motion_boundaries(profile.tail)]
+        return sorted(set(prefix + [profile.switch_time] + tail))
+    acceleration_time = (
+        profile.peak / profile.acceleration
+        if isinstance(profile, StraightProfile) else profile.acceleration_time
+    )
+    return [acceleration_time, profile.brake_start, profile.duration]
+
+
+def advance_profile(profile, velocity, start, elapsed):
+    """Integrate from the previous speed, splitting at acceleration changes."""
+    end = min(start + elapsed, profile.duration)
+    start = max(0.0, start)
+    times = [start] + [t for t in motion_boundaries(profile) if start < t < end] + [end]
+    distance = 0.0
+    for left, right in zip(times, times[1:]):
+        dt = right - left
+        if dt <= 0:
+            continue
+        acceleration = (profile.velocity_at(right) - profile.velocity_at(left)) / dt
+        distance += velocity * dt + 0.5 * acceleration * dt**2
+        velocity += acceleration * dt
+    return distance, velocity

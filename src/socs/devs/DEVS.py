@@ -74,11 +74,7 @@ class DEVS(TES, ABC):
         self.tNow = t
         reschedule = False
         if t > previous_time and type(self).delta_cont is not DEVS.delta_cont:
-            self._continuous_elapsed = t - previous_time
-            try:
-                reschedule = self.delta_x(None)
-            finally:
-                del self._continuous_elapsed
+            reschedule = self.delta_x(None)
             if not isinstance(reschedule, bool):
                 raise TypeError("delta_x() must return a bool.")
 

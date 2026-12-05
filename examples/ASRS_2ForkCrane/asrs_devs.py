@@ -8,9 +8,9 @@ from math import sqrt
 from socs.devs.CoupledDEVS import CoupledDEVS
 from socs.devs.TESBase import PortValue
 from socs.devs.DEVS import DEVS
-from socs.devs.cDEVS import cDEVS
 
 from examples.ASRS.asrs_devs import (
+    advance_motion,
     AISLE_Y,
     BOX_COLORS,
     CELL_WIDTH,
@@ -288,7 +288,7 @@ class ForkState:
         self.reach, self.lift, self.has_load, self.box_id, self.box_color = state
 
 
-class TwoForkCrane(cDEVS):
+class TwoForkCrane(DEVS):
     """One X/Z carriage with two independently extending fork mechanisms."""
 
     def __init__(self):
@@ -334,7 +334,7 @@ class TwoForkCrane(cDEVS):
 
     def delta_x(self, event):
         if event is None:
-            return self.delta_cont(self._continuous_elapsed) is True
+            return self.delta_cont(self.time_elapsed()) is True
 
         if not isinstance(event, PortValue):
             return False
@@ -434,35 +434,9 @@ class TwoForkCrane(cDEVS):
         return None
 
     def delta_cont(self, elapsed):
-        if not self._profiles:
-            return False
-        elapsed = max(0.0, self.tNow - self._move_start_time)
         for axis, profile in self._profiles.items():
-            move_time = min(elapsed, profile["total_time"])
-            acceleration_time = profile["acceleration_time"]
-            cruise_time = profile["cruise_time"]
-            if move_time <= acceleration_time:
-                distance = 0.5 * profile["acceleration"] * move_time**2
-            elif move_time <= acceleration_time + cruise_time:
-                distance = profile["acceleration_distance"] + profile["peak_speed"] * (
-                    move_time - acceleration_time
-                )
-            else:
-                decel_elapsed = min(
-                    move_time - acceleration_time - cruise_time,
-                    profile["deceleration_time"],
-                )
-                distance = (
-                    profile["acceleration_distance"]
-                    + profile["cruise_distance"]
-                    + profile["peak_speed"] * decel_elapsed
-                    - 0.5 * profile["deceleration"] * decel_elapsed**2
-                )
-            distance = min(distance, profile["distance"])
-            self._set_axis(
-                axis,
-                profile["start"] + profile["direction"] * distance,
-            )
+            position = advance_motion(profile, self._get_axis(axis), elapsed)
+            self._set_axis(axis, position)
         return False
 
     def _start_retrieval(self, command, now):

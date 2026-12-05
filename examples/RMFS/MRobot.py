@@ -6,7 +6,7 @@ from socs.devs import DEVSph
 from socs.devs.TESBase import PortValue
 
 from .GridPath import CONTROL_POINTS
-from .motion import EMPTY, LOADED, StraightProfile, ExtendedProfile
+from .motion import EMPTY, LOADED, StraightProfile, ExtendedProfile, advance_profile
 
 
 # Simulation calibration for 90-degree rest-to-rest turns of 2 s empty and 3 s loaded.
@@ -37,6 +37,8 @@ class MRobot(DEVSph):
             "operation_rack": None,
             "path": (), "current_segment_index": 0,
             "current_position": self.control_points[initial_point],
+            "motion_position": self.control_points[initial_point], "velocity": 0.0,
+            "turn_distance": 0.0, "angular_velocity": 0.0,
             "current_dir": (cos(angle), sin(angle)), "profile": None, "start_time": 0.0,
             "direction_initialized": initial_heading_deg is not None,
             "path_entry_turn": False,
@@ -201,6 +203,8 @@ class MRobot(DEVSph):
         v.path_entry_turn = False
 
     def delta_x(self, event):
+        if event is None:
+            return self.delta_cont(self.time_elapsed())
         if event is not None and event.port == '?extend_motion':
             return self.receive_extension(event.value)
         if event is not None and event.port == "?collision":
@@ -211,9 +215,24 @@ class MRobot(DEVSph):
         elif self.phase != "Collided":
             self._variable.collision_active = False
             self._variable.collision_partners = ()
-        if event is None:
-            return False
         return super().delta_x(event)
+
+    def delta_cont(self, elapsed):
+        v = self._variable
+        if self.phase == "MoveTo":
+            distance, v.velocity = advance_profile(
+                v.profile, v.velocity, self.tLast - v.start_time, elapsed,
+            )
+            v.motion_position = tuple(
+                p + distance * d for p, d in zip(v.motion_position, v.current_dir)
+            )
+        elif self.phase == "RotateTo" and v.turn_profile is not None:
+            angle, v.angular_velocity = advance_profile(
+                v.turn_profile, v.angular_velocity,
+                self.tLast - v.turn_start_time, elapsed,
+            )
+            v.turn_distance += angle
+        return False
 
     def next_motion_time(self):
         if self._variable.motion_plan_pending:
@@ -297,6 +316,8 @@ class MRobot(DEVSph):
             end += 1
         v.run_end_index = end
         v.start_time = self.tNow
+        v.motion_position = v.current_position
+        v.velocity = 0.0
         limits = self.motion_limits
         v.profile = StraightProfile(
             dist(v.path[v.run_start_index], v.path[end]), acceleration=limits.acceleration,
@@ -341,6 +362,8 @@ class MRobot(DEVSph):
     def set_rotation(self, direction):
         v = self._variable
         v.turn_start_time = self.tNow
+        v.turn_distance = 0.0
+        v.angular_velocity = 0.0
         v.turn_start_heading = degrees(atan2(v.current_dir[1], v.current_dir[0]))
         target = degrees(atan2(direction[1], direction[0]))
         v.turn_angle = (target-v.turn_start_heading+180) % 360-180
@@ -352,6 +375,7 @@ class MRobot(DEVSph):
 
     def finish_rotation(self, event):
         v = self._variable
+        v.angular_velocity = 0.0
         if v.path_entry_turn:
             v.path_entry_turn = False
         else:
@@ -371,7 +395,9 @@ class MRobot(DEVSph):
             return v.current_dir
         angle = radians(v.turn_start_heading)
         if v.turn_profile is not None:
-            offset = v.turn_profile.distance_at(time-v.turn_start_time)
+            offset = (v.turn_distance
+                      + v.turn_profile.distance_at(time-v.turn_start_time)
+                      - v.turn_profile.distance_at(self.tNow-v.turn_start_time))
             angle += -offset if v.turn_angle < 0 else offset
         return cos(angle), sin(angle)
 
@@ -380,6 +406,7 @@ class MRobot(DEVSph):
         self._variable.current_segment_index += 1
 
     def finish(self, event):
+        self._variable.velocity = 0.0
         self._variable.current_position = self._variable.path[-1]
 
     def report_arrival(self):
@@ -389,10 +416,13 @@ class MRobot(DEVSph):
         v = self._variable
         if self.phase != "MoveTo":
             return v.current_position
-        distance = v.profile.distance_at(time-v.start_time)
-        return tuple(p + distance*d for p, d in zip(v.path[v.run_start_index], v.current_dir))
+        distance = (v.profile.distance_at(time-v.start_time)
+                    - v.profile.distance_at(self.tNow-v.start_time))
+        return tuple(p + distance*d for p, d in zip(v.motion_position, v.current_dir))
 
     def stop(self, event):
         self._variable.current_position = self.position_at(self.tNow)
         self._variable.current_dir = self.direction_at(self.tNow)
+        self._variable.velocity = 0.0
+        self._variable.angular_velocity = 0.0
 

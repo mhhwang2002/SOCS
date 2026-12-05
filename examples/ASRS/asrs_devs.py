@@ -8,7 +8,6 @@ from math import sqrt
 from socs.devs.CoupledDEVS import CoupledDEVS
 from socs.devs.TESBase import PortValue
 from socs.devs.DEVS import DEVS
-from socs.devs.cDEVS import cDEVS
 
 
 CELL_WIDTH = 1.0
@@ -546,6 +545,22 @@ def motion_position(profile, elapsed):
     return profile["start"] + profile["direction"] * distance
 
 
+def advance_motion(profile, position, elapsed):
+    """Integrate one axis within its currently scheduled motion interval."""
+    index = profile["segment_index"]
+    cruise = profile.get("cruise_time", 0.0) > 1e-12
+    if index == 0:
+        acceleration = profile["direction"] * profile["acceleration"]
+    elif cruise and index == 1:
+        acceleration = 0.0
+    else:
+        acceleration = -profile["direction"] * profile["deceleration"]
+    velocity = profile.get("velocity", 0.0)
+    position += velocity * elapsed + 0.5 * acceleration * elapsed**2
+    profile["velocity"] = velocity + acceleration * elapsed
+    return position
+
+
 def motion_profile(start, target, acceleration, deceleration, max_speed):
     """Build an axis profile, including short moves with no cruise phase."""
     distance = abs(target - start)
@@ -593,7 +608,7 @@ def motion_profile(start, target, acceleration, deceleration, max_speed):
     }
 
 
-class Crane(cDEVS):
+class Crane(DEVS):
     """Single-mast crane with X/Z positioning and a Y-axis telescopic fork."""
 
     x_max_speed = 2.0
@@ -685,7 +700,7 @@ class Crane(cDEVS):
 
     def delta_x(self, event):
         if event is None:
-            return self.delta_cont(self._continuous_elapsed) is True
+            return self.delta_cont(self.time_elapsed()) is True
 
         if not isinstance(event, PortValue):
             return False
@@ -797,11 +812,9 @@ class Crane(cDEVS):
         return None
 
     def delta_cont(self, elapsed):
-        if not self._profiles:
-            return False
-        elapsed = max(0.0, self.tNow - self._move_start_time)
         for axis, profile in self._profiles.items():
-            self._set_axis(axis, motion_position(profile, elapsed))
+            position = advance_motion(profile, self._get_axis(axis), elapsed)
+            self._set_axis(axis, position)
         return False
 
     def _begin_next_move(self, t):

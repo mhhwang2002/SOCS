@@ -14,7 +14,7 @@ def run_live(engine):
     engine.TimeIntervalAnimation = 0.05
     engine.execute_animation(engine.tNow, engine.tNow)
     root = tk.Tk()
-    root.title("cDEVSph Elevator")
+    root.title("DEVSph Elevator")
     views = ttk.Frame(root)
     views.pack()
     canvas = tk.Canvas(views, width=275, height=275, background="white", highlightthickness=0)

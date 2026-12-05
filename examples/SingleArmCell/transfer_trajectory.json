@@ -1,0 +1,42 @@
+{
+  "joint_names": [
+    "base_yaw",
+    "shoulder_pitch",
+    "elbow_pitch"
+  ],
+  "points": [
+    {
+      "positions": [
+        -2.3207483499,
+        0.9033396101,
+        -1.0440405701
+      ],
+      "time_from_start": {
+        "sec": 0,
+        "nanosec": 0
+      }
+    },
+    {
+      "positions": [
+        -1.5707963268,
+        1.3361056121,
+        -1.6696826945
+      ],
+      "time_from_start": {
+        "sec": 1,
+        "nanosec": 0
+      }
+    },
+    {
+      "positions": [
+        -0.8208443037,
+        0.9033396101,
+        -1.0440405701
+      ],
+      "time_from_start": {
+        "sec": 2,
+        "nanosec": 0
+      }
+    }
+  ]
+}

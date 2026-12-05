@@ -36,10 +36,14 @@ Graphviz location recognized by SOCS.
 \chaptermark{Chapter 1 \enspace Timed Event System}
 A \emph{Timed Event System} (TES) provides a general abstraction of timed event systems and is defined by the 6-tuple in \eqref{eq:tes}.
 
+\par\noindent
+\begin{minipage}{\linewidth}
 \begin{center}
 \includegraphics[width=.94\linewidth,height=10cm,keepaspectratio]{images/TimedEventSystem.jpg}\par
 \figurelabel{Timed Event System}
 \end{center}
+\end{minipage}
+\par
 \begin{equation}
 \mathrm{TES}=(X,Y,S,s_0,\Delta_x,\Delta_y)
 \label{eq:tes}
@@ -64,11 +68,15 @@ sampling interval determines how often the continuous state is updated,
 while the animation sampling interval determines how often the state is
 displayed.
 
+\par\noindent
+\begin{minipage}{\linewidth}
 \begin{center}
 \includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{images/SimulationOfTimedEventSystem.png}\par
 \figurelabel{Simulation of Timed Event System}
 \label{fig:tes-simulation}
 \end{center}
+\end{minipage}
+\par
 The TES simulator, called \api{TESEngin}, calls
 \api{TES.Delta\_x(x, t)}, where $t\in[0,\infty)$.
 It passes \api{x=None} at continuous-state or animation sampling times,
@@ -79,10 +87,14 @@ and generate an output, if any.
 \chaptermark{Chapter 2 \enspace DEVS (Discrete Event System Specification)}
 For the formal foundations of DEVS, hierarchical modeling, and simulation, see Zeigler et al.~\cite{zeigler2018}.
 
+\par\noindent
+\begin{minipage}{\linewidth}
 \begin{center}
 \includegraphics[width=.94\linewidth,height=10cm,keepaspectratio]{images/DEVS.jpg}\par
 \figurelabel{DEVS}
 \end{center}
+\end{minipage}
+\par
 
 \begin{equation}
 DEVS=(X, Y, S, s_0, \delta_x, \delta_y, \tau)
@@ -368,10 +380,14 @@ DEVSph is a DEVS whose behavior is declared with phases and arrows.
 Start with the toaster below. Idle and Toasting are phases describing
 what the model is currently doing. The entry arrow points to Idle.
 
+\par\noindent
+\begin{minipage}{\linewidth}
 \begin{center}
 \includegraphics[width=.92\linewidth,height=6.7cm,keepaspectratio]{images/toaster.jpg}\par
 \figurelabel{Toaster input panel. Leave Value blank and click Apply.}
 \end{center}
+\end{minipage}
+\par
 
 An input \api{?push} moves the toaster from Idle to Toasting.
 After the default ten-second delay, it emits \api{!pop} and returns
@@ -447,10 +463,14 @@ self.add_external_transition(
 self.add_internal_transition("Sending", "Waiting", output="!s")
 \end{Code}
 To inject a ball receipt, select \api{PingPong.B} and \api{?r}, leave Value blank, and press Apply. Only Waiting has a receive transition. Leave the input panel untouched when comparing the regular rally times.
+\par\noindent
+\begin{minipage}{\linewidth}
 \begin{center}
 \includegraphics[width=.92\linewidth,height=8.3cm,keepaspectratio]{images/pingpong.jpg}\par
 \figurelabel{Both players, execution mode, coupling control, and external-event input.}
 \end{center}
+\end{minipage}
+\par
 
 \newpage
 \chaptermark{2.2 \enspace DEVSph, continued}
@@ -481,10 +501,14 @@ self.add_internal_transition(
     "Count(0, 0)", "Count(1, 1)", output=PortValue("!c", 0),
 )
 \end{Code}
+\par\noindent
+\begin{minipage}{\linewidth}
 \begin{center}
 \includegraphics[width=.92\linewidth,height=7.5cm,keepaspectratio]{images/counter_basic.jpg}\par
 \figurelabel{The view follows the active node. Use the horizontal scrollbar to see the earlier nodes.}
 \end{center}
+\end{minipage}
+\par
 
 \newpage
 \chaptermark{2.2 \enspace DEVSph, continued}
@@ -536,10 +560,14 @@ the sum to 6. Try both counter examples in DEVS Only mode and compare
 the output sequence and event times with Section 2.1.1.
 
 Neither counter has an external input port. Use Play/Pause, Step, Mode, and Reset to control execution.
+\par\noindent
+\begin{minipage}{\linewidth}
 \begin{center}
 \includegraphics[width=.92\linewidth,height=5.1cm,keepaspectratio]{images/counter.jpg}\par
 \figurelabel{The two Count edges are labeled with their guard and action names.}
 \end{center}
+\end{minipage}
+\par
 
 \newpage
 \chaptermark{2.3 \enspace DEVSPetriNet}
@@ -549,10 +577,14 @@ For colored tokens, bindings, guards, and hierarchical modeling with Coloured Pe
 DEVSPetriNet is a DEVS whose state is represented by tokens in places.
 In the vending machine below, circles are places and rectangular boxes
 are transitions. The number inside each place is its current token count.
+\par\noindent
+\begin{minipage}{\linewidth}
 \begin{center}
 \includegraphics[width=.94\linewidth]{images/DEVSPetriNetVendingMachine.png}\par
 \figurelabel{Basic vending machine immediately after a purchase}
 \end{center}
+\end{minipage}
+\par
 
 Initially, Stock holds five Coke tokens. Each press of Insert \$1
 adds a coin token to Credit. After two coins, pressing Coke fires
@@ -639,10 +671,14 @@ the DEVS functions, see Appendix~\ref{app:devspetri}.
 \newpage
 \partmark{Part 2 \enspace Continuous and Discrete Event System}
 \chaptermark{Chapter 3 \enspace Continuous and Discrete Event System}
+\par\noindent
+\begin{minipage}{\linewidth}
 \begin{center}
 \includegraphics[width=.94\linewidth,height=10cm,keepaspectratio]{images/CDEVS.jpg}\par
 \figurelabel{Continuous and Discrete Event System}
 \end{center}
+\end{minipage}
+\par
 
 \newpage
 \chaptermark{Continuous state evolution in DEVS}
@@ -663,11 +699,10 @@ $t$ after every \api{Delta\_x} call. A reschedule request sets
 \api{tNext} to $t+\tau(s')$; otherwise the scheduled time is preserved.
 Subsequent events at the same time have zero elapsed time.
 A finite simulation bound also advances the model to that time.
-The example retains \api{cDEVSph} as a compatibility class name.
 
-\topic{cDEVSphElevator}
+\topic{DEVSphElevator}
 \begin{Code}
-python -m examples.DEVS_Simple.cDEVSphElevator --live
+python -m examples.DEVS_Simple.DEVSphElevator --live
 \end{Code}
 The car starts at floor 1. Apply \api{Elevator}, \api{?floor},
 and JSON value \api{2} to send it upstairs. At arrival, send
@@ -680,12 +715,16 @@ With \api{--console}, the example runs a round trip and prints the phase boundar
  \mathrm{Braking}\ \longrightarrow\ \mathrm{Idle}
 \label{eq:elevator-phases}
 \end{equation}
+\par\noindent
+\begin{minipage}{\linewidth}
 \begin{center}
 \vspace{4mm}
 \input{images/elevator_velocity_profile.tex}\par
 \figurelabel{Elevator velocity from floor 1 to floor 2. Acceleration lasts 0.5 s, cruising 1.5 s, and braking 0.5 s, covering 3 m.}
 \label{fig:elevator-velocity}
 \end{center}
+\end{minipage}
+\par
 
 The floors are 3 m apart. A trip accelerates for 0.5 s, cruises at
 1.5 m/s for 1.5 s, and brakes for 0.5 s. The phase edges switch
@@ -720,7 +759,6 @@ def is_different_floor(model, event):
 @staticmethod
 def set_target(model, event):
     model._variable.target = event.value
-    model._variable.motion_started_at = model.tNow
 
 @staticmethod
 def finish_trip(model, event):
@@ -734,102 +772,107 @@ def finish_trip(model, event):
 \newpage
 \chaptermark{Continuous state evolution in DEVS, continued}
 \topic{The motion inside a phase}
-\api{tNow} is the time being evaluated and \api{tLast} is the previous
-state update time. Updates at 0.10 and 0.20 seconds set \api{tLast}
-to 0.10 and 0.20, respectively, after each call.
-The continuous callback receives elapsed time measured from the
-previous \api{tLast}. The elevator separately stores the trip start in
-\api{motion\_started\_at} and evaluates its motion profile from that origin.
-In the following equation, $\Delta t$ is time since the start of the
-motion interval, and $x_L,v_L$ are its starting position and velocity.
+
+Acceleration is constant within each motion interval in
+Figure~\ref{fig:elevator-velocity}. Each update can therefore advance
+the position and velocity from their previous values.
+Here $\Delta t=t_{\mathrm{Now}}-t_{\mathrm{Last}}$ is the time since
+the previous state update, obtained with \api{time\_elapsed()}.
+The values $p_{\mathrm{Last}},v_{\mathrm{Last}}$ are the position and velocity at the previous
+$t_{\mathrm{Last}}$, before the update.
+\[
+p_{\mathrm{Last}}=p(t_{\mathrm{Last}}),\qquad v_{\mathrm{Last}}=v(t_{\mathrm{Last}}).
+\]
 \begin{equation}
- x(t) = x_L+v_L\Delta t+\tfrac12 a(\Delta t)^2,\qquad
- v(t) = v_L+a\Delta t .
+\Delta t=t_{\mathrm{Now}}-t_{\mathrm{Last}},\qquad
+\begin{aligned}
+p(t_{\mathrm{Now}})&=p_{\mathrm{Last}}+v_{\mathrm{Last}}\Delta t+\tfrac12 a(\Delta t)^2,\\
+v(t_{\mathrm{Now}})&=v_{\mathrm{Last}}+a\Delta t.
+\end{aligned}
 \label{eq:elevator-motion}
 \end{equation}
-The signs of velocity and acceleration account for travel direction.
-The model finishes each trip at the target floor with zero velocity.
+
+The direction and phase determine the sign of acceleration $a$.
+The engine advances continuous state to each phase boundary before
+executing the discrete phase transition. DEVS Only evaluates each
+interval in one step, while Animation divides it into smaller steps.
+The arrival action sets the position and velocity to their target values.
 
 \begin{Code}
 def delta_x(self, event):
     if event is None:
-        return self.delta_cont(self._continuous_elapsed) is True
+        return self.delta_cont(self.time_elapsed())
     return super().delta_x(event)
 
 def delta_cont(self, elapsed):
-    """Evaluate the current motion profile from the trip start."""
+    """Advance motion from the previous state update."""
     if self.phase == "Idle":
-        return
+        return False
     state = self._variable
-    elapsed = self.tNow - state.motion_started_at
     direction = state.target - state.floor
-    start = (state.floor - 1) * self.FLOOR_HEIGHT
-    ramp_distance = self.TOP_SPEED * self.RAMP_TIME / 2
     acceleration = self.TOP_SPEED / self.RAMP_TIME
     if self.phase == "Accelerating":
-        distance = acceleration * elapsed**2 / 2
-        speed = acceleration * elapsed
-    elif self.phase == "Cruising":
-        elapsed -= self.RAMP_TIME
-        distance = ramp_distance + self.TOP_SPEED * elapsed
-        speed = self.TOP_SPEED
+        a = direction * acceleration
+    elif self.phase == "Braking":
+        a = -direction * acceleration
     else:
-        elapsed -= self.FLOOR_HEIGHT / self.TOP_SPEED
-        distance = self.FLOOR_HEIGHT - ramp_distance + self.TOP_SPEED * elapsed
-        distance -= acceleration * elapsed**2 / 2
-        speed = self.TOP_SPEED - acceleration * elapsed
-    state.position = start + direction * distance
-    state.velocity = direction * speed
+        a = 0.0
+    state.position += state.velocity * elapsed + 0.5 * a * elapsed**2
+    state.velocity += a * elapsed
+    return False
 \end{Code}
-Each animation tick evaluates motion from the same origin. Scheduled
-discrete transitions switch phases and emit \api{!arrived}.
+Each update advances the previous position and velocity. Scheduled discrete transitions switch phases and emit \api{!arrived}.
 \topic{Two views of one simulation}
 The phase diagram shows the current phase and remaining time.
 The shaft view maps the same model's position from meters to pixels.
 The drawing code is in \api{\_elevator\_view.py}.
 
+\par\noindent
+\begin{minipage}{\linewidth}
 \begin{center}
 \includegraphics[width=.92\linewidth,height=5.4cm,keepaspectratio]{images/elevator.jpg}\par
 \figurelabel{The elevator at floor 1. Apply the prefilled value 2 to start accelerating.}
 \end{center}
+\end{minipage}
+\par
 
 \newpage
 \chaptermark{Appendix A \enspace Mathematical definition of DEVSph}
 \makeatletter\def\@currentlabel{A}\makeatother
 \label{app:devsph}
 \begin{equation}\label{eq:devsph}
-D_{\mathrm{ph}}=(X,Y,G,q_0,V,v_0),
-\qquad G=(Q,E_x\sqcup E_y,\tau),
-\qquad S=Q\times V,\quad s_0=(q_0,v_0).
+D_{\mathrm{ph}}=(X,Y,G,p_0,V,v_0),
+\qquad G=(P,E_x\sqcup E_y,\tau),
+\qquad S=P\times V,\quad s_0=(p_0,v_0).
 \end{equation}
 \begin{equation}\label{eq:devsph-edges}
-e_x:\ q\xrightarrow{(i,m,g,a,r)}q'\quad(e_x\in E_x),
+e_x:\ p\xrightarrow{(i,m,g,a,r)}p'\quad(e_x\in E_x),
 \qquad
-e_y:\ q\xrightarrow{(g,a,o)}q'\quad(e_y\in E_y).
+e_y:\ p\xrightarrow{(g,a,o)}p'\quad(e_y\in E_y).
 \end{equation}
 
 $G$ is a directed graph with attributes and may have parallel edges.
-Each vertex $q\in Q$ is a phase and carries a time advance $\tau_q$.
-The initial vertex is $q_0$. The sets $X$ and $Y$ contain input and
+Each vertex $p\in P$ is a phase and carries a time advance $\tau_p$.
+The initial vertex is $p_0$. The sets $X$ and $Y$ contain input and
 output events, and $V$ is the space of model variable values with initial
 value $v_0$.
 
-From the current vertex $q$, an external edge is enabled for an incoming
+From the current vertex $p$, an external edge is enabled for an incoming
 event $x=(i_x,u)$ if $i_x=i$, the value predicate $m(u)$ is true, and
-the guard $g(s,x)$ is true. The model runs action $a$ and moves to $q'$.
+the guard $g(s,x)$ is true. The model runs action $a$ and moves to $p'$.
 The reschedule flag $r$ is fixed or computed from the updated state and
 input. At a scheduled event, the model takes an outgoing internal edge
 whose guard $g(s)$ is true. It computes output $o(s)$ in the source
-state, runs the action, and moves to $q'$. SOCS allows at most one enabled
+state, runs the action, and moves to $p'$. SOCS allows at most one enabled
 edge for an external event and requires exactly one for an internal event.
 Omitted guards and value predicates default to true.
 
 \begin{alignat}{3}
-\delta_x(s,x) &= (s',r(s',x)), &\qquad\text{where}\quad & s' &= (q',a(s,x))
+\delta_x(s,x) &= (s',r(s',x)), &\qquad\text{where}\quad & s' &= (p',a(s,x))
   \label{eq:devsph-delta-x}\\
-\delta_y(s)   &= \bigl((q',a(s)),o(s)\bigr)
+\delta_y(s)   &= \bigl((p',a(s)),o(s)\bigr)
   \label{eq:devsph-delta-y}\\
-\tau(s)       &= \tau_q(v), &\qquad\text{where}\quad & s &= (q,v).
+\tau(s)       &= \tau_p(v), &\qquad\text{where}\quad & s &= (p,v).
   \label{eq:devsph-tau}
 \end{alignat}
 In \eqref{eq:devsph-delta-x}, if no edge is enabled, $\delta_x(s,x)=(s,\mathrm{false})$. The output $o(s)$ in \eqref{eq:devsph-delta-y} is evaluated before the action. In \eqref{eq:devsph-tau}, the toaster has $\tau_{\mathrm{Idle}}=\infty$ and $\tau_{\mathrm{Toasting}}=10$ seconds by default. The Python methods \api{delta\_x()} and \api{delta\_y()} update the model in place and return the reschedule flag and output event, respectively.

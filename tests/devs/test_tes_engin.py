@@ -24,7 +24,7 @@ def test_engine_updates_time_once_before_due_events(
     class Model(PeriodicModel):
         def delta_x(self, event):
             if event is None:
-                return self.delta_cont(self._continuous_elapsed)
+                return self.delta_cont(self.time_elapsed())
             return super().delta_x(event)
 
         def delta_cont(self, elapsed):
@@ -57,7 +57,7 @@ def test_same_time_inputs_and_zero_delay_event_share_update_after_restore():
     class Model(SinkModel):
         def delta_x(self, event):
             if event is None:
-                return self.delta_cont(self._continuous_elapsed)
+                return self.delta_cont(self.time_elapsed())
             return super().delta_x(event)
 
         def delta_cont(self, elapsed):
@@ -86,7 +86,7 @@ def test_coupled_null_reschedule_invalidates_previously_selected_event():
     class Model(PeriodicModel):
         def delta_x(self, event):
             if event is None:
-                return self.delta_cont(self._continuous_elapsed)
+                return self.delta_cont(self.time_elapsed())
             return super().delta_x(event)
 
         def delta_cont(self, elapsed):
@@ -117,7 +117,7 @@ def test_finite_time_bound_updates_model_once_without_executing_due_transition()
     class Model(PeriodicModel):
         def delta_x(self, event):
             if event is None:
-                return self.delta_cont(self._continuous_elapsed)
+                return self.delta_cont(self.time_elapsed())
             return super().delta_x(event)
 
         def delta_cont(self, elapsed):

@@ -1,6 +1,6 @@
 import pytest
 
-from examples.DEVS_Simple.cDEVSphElevator import Elevator, request_floor
+from examples.DEVS_Simple.DEVSphElevator import Elevator, request_floor
 from socs.devs.TESEngin import ExecutionResult, TESEnginBase
 
 
@@ -43,7 +43,7 @@ def test_elevator_advances_to_finite_bound_and_restores_continuous_state():
     assert model._variable.position == pytest.approx(0.375)
 
 
-def test_elevator_uses_trip_origin_while_last_update_time_advances():
+def test_elevator_integrates_from_previous_state_update():
     model = Elevator()
     engine = TESEnginBase(model, TimeIntervalAnimation=0.1)
     engine.bVerbose = False

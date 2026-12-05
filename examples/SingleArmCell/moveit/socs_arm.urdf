@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<robot name="socs_arm">
+  <link name="cell"/>
+  <link name="yaw_frame"/>
+  <joint name="base_yaw" type="revolute">
+    <parent link="cell"/><child link="yaw_frame"/>
+    <origin xyz="0 0.40 1.17"/><axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="100" velocity="1.5"/>
+  </joint>
+  <link name="upper_arm">
+    <collision><geometry><box size="0.15 0.15 0.15"/></geometry></collision>
+    <collision><origin xyz="0.31 0 0"/><geometry><box size="0.62 0.11 0.11"/></geometry></collision>
+  </link>
+  <joint name="shoulder_pitch" type="revolute">
+    <parent link="yaw_frame"/><child link="upper_arm"/><axis xyz="0 -1 0"/>
+    <limit lower="-1.57" upper="2.2" effort="100" velocity="1.5"/>
+  </joint>
+  <link name="forearm">
+    <collision><geometry><box size="0.14 0.14 0.14"/></geometry></collision>
+    <collision><origin xyz="0.31 0 0"/><geometry><box size="0.62 0.085 0.085"/></geometry></collision>
+  </link>
+  <joint name="elbow_pitch" type="revolute">
+    <parent link="upper_arm"/><child link="forearm"/>
+    <origin xyz="0.62 0 0"/><axis xyz="0 -1 0"/>
+    <limit lower="-2.65" upper="0" effort="100" velocity="1.5"/>
+  </joint>
+  <!-- The schematic SOCS arm keeps its tool aligned with the cell axes. -->
+  <link name="elbow_level_frame"/>
+  <joint name="cancel_elbow" type="revolute">
+    <parent link="forearm"/><child link="elbow_level_frame"/>
+    <origin xyz="0.62 0 0"/><axis xyz="0 -1 0"/>
+    <limit lower="0" upper="2.65" effort="100" velocity="1.5"/>
+    <mimic joint="elbow_pitch" multiplier="-1"/>
+  </joint>
+  <link name="shoulder_level_frame"/>
+  <joint name="cancel_shoulder" type="revolute">
+    <parent link="elbow_level_frame"/><child link="shoulder_level_frame"/><axis xyz="0 -1 0"/>
+    <limit lower="-2.2" upper="1.57" effort="100" velocity="1.5"/>
+    <mimic joint="shoulder_pitch" multiplier="-1"/>
+  </joint>
+  <link name="tool">
+    <collision><geometry><box size="0.096 0.096 0.096"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.049"/><geometry><box size="0.064 0.064 0.10"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.098"/><geometry><box size="0.18 0.085 0.036"/></geometry></collision>
+    <collision><origin xyz="-0.082 0 -0.135"/><geometry><box size="0.022 0.042 0.064"/></geometry></collision>
+    <collision><origin xyz="0.082 0 -0.135"/><geometry><box size="0.022 0.042 0.064"/></geometry></collision>
+    <!-- Payload is fixed to the gripper for this transfer-only planning problem. -->
+    <collision><origin xyz="0 0 -0.176"/><geometry><box size="0.14 0.11 0.072"/></geometry></collision>
+  </link>
+  <joint name="cancel_yaw" type="revolute">
+    <parent link="shoulder_level_frame"/><child link="tool"/><axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="100" velocity="1.5"/>
+    <mimic joint="base_yaw" multiplier="-1"/>
+  </joint>
+</robot>

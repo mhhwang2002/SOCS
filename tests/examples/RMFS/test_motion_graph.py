@@ -77,3 +77,22 @@ def test_macro_edge_keeps_intermediate_clearance_reports(capsys):
     assert "?rotation_started" not in text
     assert robot._variable.profile.duration == pytest.approx(edge["travel_time_s"]["loaded"])
     assert robot.phase == "Wait" and sensor.phase == "Idle"
+
+
+@pytest.mark.parametrize("step", [float("inf"), 0.07])
+def test_incremental_profile_crosses_acceleration_and_extension_boundaries(step):
+    from examples.RMFS.motion import ExtendedProfile, advance_profile
+
+    original = StraightProfile(12)
+    profile = ExtendedProfile(
+        original, original.brake_start + 0.2, 20,
+        original.acceleration, original.deceleration, original.speed,
+    )
+    time, position, velocity = 0.0, 0.0, 0.0
+    while time < profile.duration:
+        elapsed = min(step, profile.duration - time)
+        distance, velocity = advance_profile(profile, velocity, time, elapsed)
+        time += elapsed
+        position += distance
+        assert position == pytest.approx(profile.distance_at(time), abs=1e-9)
+        assert velocity == pytest.approx(profile.velocity_at(time), abs=1e-9)
