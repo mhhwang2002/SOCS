@@ -24,7 +24,7 @@ from socs.devs.TESEngin import TESEnginBase
 from socs.devs.TESBase import PortValue
 from ..controlled import create_controlled_model
 from ..GridPath import make_grid
-from ..path_geometry import PathPosition
+from socs.spatial import PathPosition
 from ..RMFSController import RMFSController
 from ..wait_duplication import WaitDuplicationSolver
 from .run_priority_lookahead import ordered_witness

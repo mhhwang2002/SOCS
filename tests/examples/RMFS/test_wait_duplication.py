@@ -7,9 +7,10 @@ from math import isfinite
 
 import pytest
 
-from examples.RMFS.path_geometry import (
-    AABB, GeometryPolicy, InterferenceSet, Path, PathPosition, ProgressInterval,
-    RectangularFootprint, Subpath, Sweep, interference_2d, sweep_2d,
+from socs.spatial import AABB, Path, PathPosition, Subpath, Sweep
+from examples.RMFS.planar_geometry import (
+    GeometryPolicy, InterferenceSet, ProgressInterval, RectangularFootprint, interference_2d,
+    sweep_2d,
 )
 from examples.RMFS.wait_duplication import WaitDuplicationSolver, completion_after_approval
 from socs.devs.TESEngin import TESEnginBase

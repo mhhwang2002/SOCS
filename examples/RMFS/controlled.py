@@ -6,7 +6,8 @@ from .PSensor import PSensor
 from .RMFSController import RMFSController
 from .TrafficManager import TrafficManager
 from .model import RMFS
-from .path_geometry import Path, RectangularFootprint, TuplePath
+from socs.spatial import Path
+from .planar_geometry import RectangularFootprint, TuplePath
 from .wait_duplication import WaitDuplicationSolver
 
 

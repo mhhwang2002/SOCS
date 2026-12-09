@@ -162,8 +162,8 @@ def test_metric_commands_do_not_depend_on_roadmap_ids():
 
 
 def test_five_frogs_all_interfere_satisfy_theorem_and_complete():
-    from examples.RMFS.path_geometry import (Path, PathPosition, RectangularFootprint,
-                                           Subpath, interference_2d, sweep_2d)
+    from socs.spatial import Path, PathPosition, Subpath
+    from examples.RMFS.planar_geometry import RectangularFootprint, interference_2d, sweep_2d
     example = "05_01_RobotPath_TheoremSafeEndpoints"
     source = import_module("examples.RMFS.Tests." + example)
     paths = {name: Path(name, tuple(CONTROL_POINTS[p] for p in route))
@@ -195,8 +195,8 @@ def test_five_frogs_all_interfere_satisfy_theorem_and_complete():
 
 
 def test_eight_frogs_reach_capacity_with_safe_endpoints():
-    from examples.RMFS.path_geometry import (Path, PathPosition, RectangularFootprint,
-                                           interference_2d)
+    from socs.spatial import Path, PathPosition
+    from examples.RMFS.planar_geometry import RectangularFootprint, interference_2d
     example = "08_01_RobotPath_TheoremCapacity"
     source = import_module("examples.RMFS.Tests." + example)
     paths = {name: Path(name, tuple(CONTROL_POINTS[p] for p in route))

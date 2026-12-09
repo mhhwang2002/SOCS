@@ -9,8 +9,8 @@ from dataclasses import dataclass
 from itertools import combinations
 from time import perf_counter
 
-from .path_geometry import (GeometryPolicy, Path, PathPosition, RectangularFootprint,
-                            Subpath, TuplePath, sweep_2d)
+from socs.spatial import Path, PathPosition, Subpath
+from .planar_geometry import GeometryPolicy, RectangularFootprint, TuplePath, sweep_2d
 
 
 @dataclass(frozen=True)

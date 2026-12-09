@@ -58,15 +58,17 @@ def add_mesh(parent, data):
     positions = GeomVertexWriter(vertices, "vertex")
     normals = GeomVertexWriter(vertices, "normal")
     triangles = GeomTriangles(Geom.UH_static)
-    for triangle in data["triangles"]:
+    corner_normals = data.get("corner_normals")
+    for face_index, triangle in enumerate(data["triangles"]):
         a, b, c = (Vec3(*data["vertices"][i]) for i in triangle)
         normal = (b - a).cross(c - a)
         if not normal.normalize():
             continue
         start = positions.get_write_row()
-        for vertex in (a, b, c):
+        face_normals = corner_normals[face_index] if corner_normals is not None else (normal,) * 3
+        for vertex, vertex_normal in zip((a, b, c), face_normals, strict=True):
             positions.add_data3(vertex)
-            normals.add_data3(normal)
+            normals.add_data3(vertex_normal)
         triangles.add_vertices(start, start + 1, start + 2)
     geom = Geom(vertices)
     geom.add_primitive(triangles)

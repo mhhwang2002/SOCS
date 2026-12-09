@@ -11,7 +11,8 @@ import json
 from pathlib import Path as FilePath
 
 from ..GridPath import CONTROL_POINTS
-from ..path_geometry import Path, PathPosition, RectangularFootprint, interference_2d
+from socs.spatial import Path, PathPosition
+from ..planar_geometry import RectangularFootprint, interference_2d
 from ..wait_duplication import WaitDuplicationSolver
 
 

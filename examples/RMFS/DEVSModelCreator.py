@@ -10,7 +10,8 @@ from .MRobot import MRobot
 from .PSensor import PSensor
 from .RMFSController import RMFSController
 from .OrderGenerator import OrderGenerator
-from .path_geometry import Path, TuplePath, RectangularFootprint
+from socs.spatial import Path
+from .planar_geometry import TuplePath, RectangularFootprint
 from .motion_graph import compile_motion_graph, load_motion_graph, save_motion_graph
 
 

@@ -4,7 +4,8 @@ from pathlib import Path
 
 from examples.RMFS.Tests.run_generated_policy import factory
 from examples.RMFS.Tests import run_unified_policy as unified
-from examples.RMFS.path_geometry import Subpath,sweep_2d
+from socs.spatial import Subpath
+from examples.RMFS.planar_geometry import sweep_2d
 from socs.devs.TESEngin import TESEnginBase
 
 

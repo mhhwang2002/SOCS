@@ -1,7 +1,7 @@
 """Execute fixed paths while preserving a sweep-safe completion witness."""
 
 from .TrafficManager import TrafficManager
-from .path_geometry import PathPosition, Subpath
+from socs.spatial import PathPosition, Subpath
 from .wait_duplication import completion_after_approval
 
 

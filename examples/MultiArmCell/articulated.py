@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from socs.path_geometry import OBB, Sweep
+from socs.spatial import OBB, Sweep
 
 from examples.SingleArmCell.cell_geometry import ARM_OFFSETS
 from examples.SingleArmCell.swept_arm import segment_subsweeps, segment_sweep, waypoint_sweeps

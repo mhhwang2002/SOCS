@@ -4,7 +4,7 @@ import argparse
 from math import ceil
 from pathlib import Path
 
-from socs.path_geometry import AABB, Sweep
+from socs.spatial import AABB, Sweep
 from socs.visual3D.panda_viewer import Panda3DViewer
 from socs.visualization.state import VisualStateBuffer
 

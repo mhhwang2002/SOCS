@@ -2,7 +2,8 @@
 
 from math import dist
 
-from .path_geometry import GeometryPolicy, PathPosition, RectangularFootprint, Subpath, sweep_2d
+from socs.spatial import PathPosition, Subpath
+from .planar_geometry import GeometryPolicy, RectangularFootprint, sweep_2d
 from .snapshot_state import copy_state
 
 

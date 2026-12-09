@@ -2,7 +2,7 @@ from os import environ
 
 import pytest
 
-from examples.RMFS.path_geometry import AABB, Sweep
+from socs.spatial import AABB, Sweep
 from examples.RMFS.sweep_backend import SweepBackend
 
 

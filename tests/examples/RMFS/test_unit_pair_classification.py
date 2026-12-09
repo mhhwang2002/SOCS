@@ -2,7 +2,8 @@
 from itertools import combinations
 import pytest
 from examples.RMFS.GridPath import CONTROL_POINTS
-from examples.RMFS.path_geometry import Path, PathPosition, RectangularFootprint, interference_2d
+from socs.spatial import Path, PathPosition
+from examples.RMFS.planar_geometry import RectangularFootprint, interference_2d
 from examples.RMFS.wait_duplication import WaitDuplicationSolver
 from examples.RMFS.Tests.run_unit_pair_classification import safe_order
 

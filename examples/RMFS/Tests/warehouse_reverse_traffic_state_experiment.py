@@ -3,7 +3,7 @@
 from itertools import pairwise
 from math import dist, nan
 
-from ..path_geometry import Subpath
+from socs.spatial import Subpath
 from . import warehouse_image_model_experiment as pilot
 from .crossed_candidate_screening import route_timing
 from .warehouse_image_grid_experiment import compare, replay

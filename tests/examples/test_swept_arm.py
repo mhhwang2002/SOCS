@@ -3,7 +3,7 @@ from math import pi, sqrt
 from examples.SingleArmCell.motion import forward_kinematics
 from examples.SingleArmCell.swept_arm import segment_sweep, waypoint_sweeps
 from examples.SingleArmCell.trajectory import JointTrajectory
-from socs.path_geometry import AABB, OBB
+from socs.spatial import AABB, OBB
 
 
 def test_rotated_box_and_axis_aligned_box_compare_symmetrically():

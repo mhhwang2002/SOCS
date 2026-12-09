@@ -14,7 +14,7 @@ from ..TrafficManager import TrafficManager
 from ..WarehouseLayout import load_layout, shortest_route
 from ..motion import EMPTY, StraightProfile
 from ..motion_graph import compile_motion_graph
-from ..path_geometry import Path, PathPosition, Subpath
+from socs.spatial import Path, PathPosition, Subpath
 from .grid_route_planning import create_model, evaluate
 from .incremental_routing import dag_witness
 

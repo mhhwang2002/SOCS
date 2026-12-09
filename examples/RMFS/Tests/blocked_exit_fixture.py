@@ -5,7 +5,7 @@ from math import inf
 from socs.devs import DEVSph
 from socs.devs.TESBase import PortValue
 
-from ..path_geometry import TuplePath
+from ..planar_geometry import TuplePath
 from ..wait_duplication import SearchResult
 
 

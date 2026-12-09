@@ -19,7 +19,8 @@ from time import perf_counter
 
 from socs.devs.TESEngin import TESEnginBase
 from ..controlled import create_controlled_model
-from ..path_geometry import TuplePath, sweep_2d, PathPosition, Subpath
+from socs.spatial import PathPosition, Subpath
+from ..planar_geometry import TuplePath, sweep_2d
 from ..TrafficManager import TrafficManager
 from ..wait_duplication import WaitDuplicationSolver
 from ..sweep_operations import compact_tuple

@@ -4,15 +4,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from math import isfinite
 
-from socs.path_geometry import (
-    AABB as AABB,
-    Path as Path,
-    PathPosition as PathPosition,
-    Region as Region,
-    Subpath as Subpath,
-    Sweep as Sweep,
-)
-from socs.path_geometry._vector import Vector as Vector
+from socs.spatial import AABB, Path, PathPosition, Subpath, Sweep
 
 
 @dataclass(frozen=True)

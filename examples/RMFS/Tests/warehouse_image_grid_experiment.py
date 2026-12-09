@@ -10,7 +10,7 @@ from time import perf_counter
 import numpy as np
 from PIL import Image, ImageDraw
 
-from ..path_geometry import Subpath
+from socs.spatial import Subpath
 from . import warehouse_image_model_experiment as pilot
 
 

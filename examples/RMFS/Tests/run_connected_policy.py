@@ -17,7 +17,8 @@ from types import MethodType
 
 from ..controlled import create_controlled_model
 from ..GridPath import make_grid
-from ..path_geometry import PathPosition,Subpath,sweep_2d
+from socs.spatial import PathPosition, Subpath
+from ..planar_geometry import sweep_2d
 from ..wait_duplication import WaitDuplicationSolver
 from .run_priority_lookahead import ordered_witness
 from . import run_unified_policy as unified

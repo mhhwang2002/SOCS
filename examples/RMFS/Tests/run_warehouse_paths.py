@@ -9,7 +9,8 @@ from types import MethodType
 
 from ..WarehouseLayout import load_layout,shortest_route
 from ..controlled import create_controlled_model
-from ..path_geometry import Path as MotionPath,PathPosition,Subpath,RectangularFootprint,GeometryPolicy,sweep_2d
+from socs.spatial import Path as MotionPath, PathPosition, Subpath
+from ..planar_geometry import RectangularFootprint, GeometryPolicy, sweep_2d
 from ..wait_duplication import WaitDuplicationSolver
 from .generate_path_data import append_requirements,measure
 from .incremental_routing import dag_witness

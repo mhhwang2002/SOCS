@@ -3,7 +3,8 @@
 from collections import deque
 from copy import deepcopy
 
-from .path_geometry import AABB, Path, PathPosition, Subpath, TuplePath
+from socs.spatial import AABB, Path, PathPosition, Subpath
+from .planar_geometry import TuplePath
 
 
 _IMMUTABLE_TYPES = {type(None), bool, int, float, str, bytes,

@@ -4,7 +4,7 @@ from heapq import heappop, heappush
 from itertools import count, pairwise
 from math import dist, inf
 
-from .path_geometry import sweep_2d
+from .planar_geometry import sweep_2d
 
 
 def _key(value):

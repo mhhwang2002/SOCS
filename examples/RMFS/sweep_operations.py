@@ -1,6 +1,7 @@
 """Experimental merge/split operations; original path vertices are retained."""
 
-from .path_geometry import PathPosition, Subpath, TuplePath, RectangularFootprint, GeometryPolicy, sweep_2d
+from socs.spatial import PathPosition, Subpath
+from .planar_geometry import TuplePath, RectangularFootprint, GeometryPolicy, sweep_2d
 
 
 def split_at_vertex(part, index):

@@ -22,7 +22,7 @@ from .waiting_choice import attach,commit
 from .run_lookahead_comparison import make_candidates
 from ..wait_duplication import WaitDuplicationSolver
 from ..wait_duplication import SearchResult
-from ..path_geometry import TuplePath
+from ..planar_geometry import TuplePath
 from ..GridPath import make_grid
 
 

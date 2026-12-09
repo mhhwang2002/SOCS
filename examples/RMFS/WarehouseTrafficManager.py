@@ -1,7 +1,8 @@
 """Crossing admission policies for dynamically assigned warehouse orders."""
 
 from .TrafficManager import TrafficManager
-from .path_geometry import PathPosition, Subpath, sweep_2d
+from socs.spatial import PathPosition, Subpath
+from .planar_geometry import sweep_2d
 
 
 class WarehouseTrafficManager(TrafficManager):

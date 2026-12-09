@@ -6,7 +6,8 @@ import pytest
 from examples.RMFS.WarehouseLayout import load_layout
 from examples.RMFS.Tests.run_warehouse_paths import DATA,generate_case
 from examples.RMFS.Tests.generate_path_data import measure
-from examples.RMFS.path_geometry import Path as MotionPath,GeometryPolicy,RectangularFootprint
+from socs.spatial import Path as MotionPath
+from examples.RMFS.planar_geometry import GeometryPolicy, RectangularFootprint
 
 
 def test_archived_layout_geometry_is_self_contained():

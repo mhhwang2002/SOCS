@@ -3,7 +3,7 @@
 import pytest
 
 from examples.RMFS.Tests.run_priority_lookahead import experiment, ordered_witness
-from examples.RMFS.path_geometry import Path
+from socs.spatial import Path
 from examples.RMFS.wait_duplication import WaitDuplicationSolver
 
 

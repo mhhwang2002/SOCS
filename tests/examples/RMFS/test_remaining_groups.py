@@ -5,7 +5,8 @@ import pytest
 
 from socs.devs.TESEngin import TESEnginBase
 from examples.RMFS.RoadMap import RoadMap
-from examples.RMFS.path_geometry import Path, PathPosition, Subpath, RectangularFootprint
+from socs.spatial import Path, PathPosition, Subpath
+from examples.RMFS.planar_geometry import RectangularFootprint
 from examples.RMFS.Tests.incremental_routing import create_experiment_model
 
 

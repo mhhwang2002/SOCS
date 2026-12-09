@@ -17,7 +17,7 @@ from itertools import product
 from pathlib import Path as FilePath
 
 from ..GridPath import ADJACENCY, CONTROL_POINTS, SEGMENTS
-from ..path_geometry import Path
+from socs.spatial import Path
 from ..wait_duplication import WaitDuplicationSolver
 
 

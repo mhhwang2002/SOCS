@@ -8,7 +8,7 @@ from math import atan2, degrees
 
 from .GridPath import make_grid
 from .controlled import create_controlled_model
-from .path_geometry import TuplePath
+from .planar_geometry import TuplePath
 from .wait_duplication import SearchResult
 
 

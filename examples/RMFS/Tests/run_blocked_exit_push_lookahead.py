@@ -15,7 +15,8 @@ from ..MotionEnergyCollector import attach_motion_collector
 from ..RMFSController import RMFSController
 from ..TrafficManager import TrafficManager
 from ..motion import Limits
-from ..path_geometry import Subpath, TuplePath, sweep_2d
+from socs.spatial import Subpath
+from ..planar_geometry import TuplePath, sweep_2d
 from . import crossing_stop_comparison as comparison
 from .blocked_exit_fixture import hold_departure, serial_legs_witness
 from .run_crossing_energy_comparison import CASES, DEFAULT_CONFIG, cumulative_energy

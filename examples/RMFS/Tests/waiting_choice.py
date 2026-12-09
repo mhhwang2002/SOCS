@@ -14,7 +14,8 @@ from types import MethodType
 from socs.devs.TESBase import PortValue
 from ..TrafficManager import TrafficManager
 from ..RMFSController import RMFSController
-from ..path_geometry import Subpath, sweep_2d, GeometryPolicy, RectangularFootprint
+from socs.spatial import Subpath
+from ..planar_geometry import sweep_2d, GeometryPolicy, RectangularFootprint
 
 
 class WaitingChoiceManager(TrafficManager):

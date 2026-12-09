@@ -5,7 +5,8 @@ import pytest
 from socs.devs.TESEngin import TESEnginBase
 from examples.RMFS.TrafficManager import TrafficManager
 from examples.RMFS.RoadMap import RoadMap
-from examples.RMFS.path_geometry import Path, TuplePath
+from socs.spatial import Path
+from examples.RMFS.planar_geometry import TuplePath
 from examples.RMFS.DEVSModelCreator import create_model
 from examples.RMFS.GridPath import make_grid
 

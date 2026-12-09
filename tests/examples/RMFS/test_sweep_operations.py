@@ -3,7 +3,8 @@ from math import isfinite
 import pytest
 
 from socs.devs.TESEngin import TESEnginBase
-from examples.RMFS.path_geometry import Path, PathPosition, Subpath, TuplePath
+from socs.spatial import Path, PathPosition, Subpath
+from examples.RMFS.planar_geometry import TuplePath
 from examples.RMFS.sweep_operations import compact_tuple, merge_parts, split_at_vertex
 from examples.RMFS.Tests.incremental_routing import create_experiment_model
 

@@ -12,7 +12,7 @@ from socs.devs.TESEngin import TESEnginBase
 from ..controlled import create_controlled_model
 from ..MotionEnergyCollector import attach_motion_collector
 from ..motion import Limits
-from ..path_geometry import sweep_2d
+from ..planar_geometry import sweep_2d
 from .incremental_routing import dag_witness
 from .run_crossing_energy_comparison import DEFAULT_CONFIG, fleet_energy
 from .run_warehouse_paths import DATA, load_layout

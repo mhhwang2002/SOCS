@@ -5,7 +5,7 @@ import pytest
 
 from socs.devs.TESEngin import TESEnginBase
 from examples.RMFS.convoy import create_convoy_model, make_convoy
-from examples.RMFS.path_geometry import sweep_2d
+from examples.RMFS.planar_geometry import sweep_2d
 
 
 @pytest.mark.parametrize("size,count", ((4,6),(10,18),(20,38)))
@@ -17,7 +17,7 @@ def test_convoy_simple_interfering_routes_and_actual_plant(size,count):
     model,robots,sensors=create_convoy_model(size)
     # Every full route overlaps at least one other full route.
     plan=model.plan_result.tuple_path
-    from examples.RMFS.path_geometry import Subpath,PathPosition
+    from socs.spatial import Subpath, PathPosition
     paths={name:next(row[i].path for row in plan.stages)
            for i,name in enumerate(plan.object_names)}
     sweeps={name:sweep_2d(Subpath(p,PathPosition(0),PathPosition(5))) for name,p in paths.items()}

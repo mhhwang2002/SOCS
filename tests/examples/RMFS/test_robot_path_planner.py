@@ -2,7 +2,7 @@ from examples.RMFS.GridPath import make_grid
 from examples.RMFS.RoadMap import RoadMap
 from examples.RMFS.RobotPathPlanner import RobotPathPlanner
 from examples.RMFS.motion_graph import compile_motion_graph
-from examples.RMFS.path_geometry import Path, PathPosition
+from socs.spatial import Path, PathPosition
 
 
 def test_route_avoids_remaining_traffic_when_detour_costs_less():

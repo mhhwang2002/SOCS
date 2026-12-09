@@ -14,7 +14,8 @@ from time import perf_counter
 
 from ..GridPath import make_grid
 from ..controlled import create_controlled_model
-from ..path_geometry import Path, PathPosition, Subpath, TuplePath, sweep_2d
+from socs.spatial import Path, PathPosition, Subpath
+from ..planar_geometry import TuplePath, sweep_2d
 from ..wait_duplication import SearchResult
 
 

@@ -12,7 +12,8 @@ from ..MotionEnergyCollector import attach_motion_collector
 from ..RoadMap import RoadMap
 from ..RobotPathPlanner import RobotPathPlanner
 from ..motion_graph import compile_motion_graph
-from ..path_geometry import Path, PathPosition, Subpath, sweep_2d
+from socs.spatial import Path, PathPosition, Subpath
+from ..planar_geometry import sweep_2d
 from .crossing_stop_comparison import create_model as create_crossing_model
 from .run_crossing_energy_comparison import DEFAULT_CONFIG, fleet_energy
 

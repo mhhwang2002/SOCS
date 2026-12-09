@@ -9,7 +9,7 @@ from examples.RMFS.MRobot import MRobot
 from examples.RMFS.PSensor import PSensor
 from examples.RMFS.model import RMFS
 from examples.RMFS.motion import StraightProfile, ExtendedProfile
-from examples.RMFS.path_geometry import include_path_points
+from examples.RMFS.planar_geometry import include_path_points
 
 
 @pytest.mark.parametrize('switch',[1.,6.,9.])

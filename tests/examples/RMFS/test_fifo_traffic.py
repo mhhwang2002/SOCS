@@ -1,6 +1,7 @@
 from examples.RMFS.TrafficManager import TrafficManager
 from examples.RMFS.RoadMap import RoadMap
-from examples.RMFS.path_geometry import Path,PathPosition,Subpath,TuplePath
+from socs.spatial import Path, PathPosition, Subpath
+from examples.RMFS.planar_geometry import TuplePath
 
 
 class DeferredManager(TrafficManager):

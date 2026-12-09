@@ -6,7 +6,10 @@ from socs.visual3D.panda_viewer import Panda3DViewer
 from socs.visualization.state import VisualStateBuffer
 
 
-COLORS = {"A": (0.94, 0.49, 0.14, 1), "B": (0.14, 0.58, 0.88, 1)}
+COLORS = {
+    "A": (0.94, 0.49, 0.14, 1), "B": (0.14, 0.58, 0.88, 1),
+    "C": (0.20, 0.68, 0.36, 1), "D": (0.63, 0.39, 0.82, 1),
+}
 
 
 def arm_pose(route, events, seconds):
@@ -55,7 +58,8 @@ def create_scene(viewer, routes, trace, release):
     return draw
 
 
-def create_articulated_scene(viewer, trace, release, profile_reports=False, trajectories=None):
+def create_articulated_scene(viewer, trace, release, profile_reports=False, trajectories=None,
+                             *, coupled_plan=False):
     from panda3d.core import Point3
 
     from examples.SingleArmCell.motion import LINK_LENGTH, PART_HEIGHT, TOOL_OFFSET, forward_kinematics
@@ -67,12 +71,19 @@ def create_articulated_scene(viewer, trace, release, profile_reports=False, traj
 
     box = viewer.add_box
     steel = (0.24, 0.30, 0.35, 1)
-    for name, center, size in DUAL_OBSTACLES:
+    obstacles = DUAL_OBSTACLES
+    if coupled_plan:
+        from .coupled_rrt import workcell_obstacles
+
+        obstacles = workcell_obstacles({name: offset for name, (_, offset) in trajectories.items()})
+    for name, center, size in obstacles:
         if name == "worktable":
             box(name, center, size, (0.64, 0.72, 0.78, 1))
         elif trajectories is not None:
             box(name, center, size, (0.78, 0.27, 0.22, 1))
-    if not profile_reports:
+    if coupled_plan:
+        groups = dict.fromkeys(trajectories, ())
+    elif not profile_reports:
         sweeps, _ = arm_reservations(trajectories)
         groups = {name: tuple((sweep,) for sweep in route) for name, route in sweeps.items()}
     else:
@@ -108,15 +119,22 @@ def create_articulated_scene(viewer, trace, release, profile_reports=False, traj
         times = tuple(event[0] for event in events)
         arms[name] = (trajectory, offset, elbow, links, tool, reservations, events, ticks, times, reports)
 
-    viewer.set_camera((1.0, -4.5, 2.75), (-0.65, 0.0, 1.1), 46)
+    if len(arms) == 4:
+        viewer.set_camera((-0.45, -7.10, 3.50), (-1.95, 0.0, 1.1), 49)
+    else:
+        viewer.set_camera((1.0, -4.5, 2.75), (-0.65, 0.0, 1.1), 46)
     policy = "Waypoint release" if release else "Whole-route reservation"
-    if profile_reports:
+    if coupled_plan:
+        policy = "Coupled RRT-Connect"
+    elif profile_reports:
         policy = "PSensor profile release"
     viewer.add_overlay_text("policy", policy, (-1.36, 0.87), 0.065)
     viewer.add_overlay_text("state", "", (-1.36, 0.76), 0.048)
-    viewer.add_overlay_text("legend", "Wireframes: approved swept volumes", (-1.36, 0.67), 0.040)
-    viewer.add_overlay_text("reserved", "", (-1.36, 0.59), 0.040)
-    if profile_reports:
+    legend = "Both arms share the same segment progress" if coupled_plan else "Wireframes: approved swept volumes"
+    viewer.add_overlay_text("legend", legend, (-1.36, 0.67), 0.040)
+    if not coupled_plan:
+        viewer.add_overlay_text("reserved", "", (-1.36, 0.59), 0.040)
+    if profile_reports and not coupled_plan:
         viewer.add_overlay_text("report", "", (-1.36, 0.51), 0.040)
     viewer.add_overlay_text("controls", "Space  Pause / play     R  Replay", (-1.36, -0.90), 0.042)
 
@@ -132,10 +150,11 @@ def create_articulated_scene(viewer, trace, release, profile_reports=False, traj
                 fraction = PROFILE.distance_at((seconds - start) * PROFILE.duration / (end - start))
                 first, last = trajectory.nanoseconds[progress:progress + 2]
                 position = first + fraction * (last - first)
-                confirmed = next((reported for time, _, _, reported in reversed(reports)
-                                  if start <= time <= seconds), 0.0)
-                count = len(reservations[progress])
-                piece = bisect_right(range(count), confirmed, key=lambda step: step / count) - 1
+                if not coupled_plan:
+                    confirmed = next((reported for time, _, _, reported in reversed(reports)
+                                      if start <= time <= seconds), 0.0)
+                    count = len(reservations[progress])
+                    piece = bisect_right(range(count), confirmed, key=lambda step: step / count) - 1
             local_seconds = position / 1_000_000_000
             joints = forward_kinematics(*trajectory.at(local_seconds))
             shoulder, elbow_position, wrist = (Point3(x + offset, y, z) for x, y, z in joints)
@@ -161,8 +180,9 @@ def create_articulated_scene(viewer, trace, release, profile_reports=False, traj
         viewer.set_overlay_text(
             "state", f"{seconds:4.1f} s    " + "    ".join(f"{name}: {status}" for name, status in states.items())
         )
-        viewer.set_overlay_text("reserved", "Reserved: " + (", ".join(reserved) or "none"))
-        if profile_reports:
+        if not coupled_plan:
+            viewer.set_overlay_text("reserved", "Reserved: " + (", ".join(reserved) or "none"))
+        if profile_reports and not coupled_plan:
             last_report = next((event for event in reversed(trace)
                                 if event[0] <= seconds and event[1] in ("phase", "clearance", "passed")), None)
             if last_report:
@@ -174,7 +194,8 @@ def create_articulated_scene(viewer, trace, release, profile_reports=False, traj
     return draw
 
 
-def play(routes, trace, release, *, articulated=False, profile_reports=False, arms=None):
+def play(routes, trace, release, *, articulated=False, profile_reports=False, arms=None,
+         coupled_plan=False):
     from panda3d.core import ClockObject, loadPrcFileData
 
     loadPrcFileData("", "win-size 1180 760")
@@ -182,7 +203,8 @@ def play(routes, trace, release, *, articulated=False, profile_reports=False, ar
     base = viewer._base
     base.setBackgroundColor(0.90, 0.93, 0.95, 1)
     try:
-        draw = (create_articulated_scene(viewer, trace, release, profile_reports, arms) if articulated
+        draw = (create_articulated_scene(viewer, trace, release, profile_reports, arms,
+                                         coupled_plan=coupled_plan) if articulated
                 else create_scene(viewer, routes, trace, release))
         duration = trace[-1][0]
         clock = ClockObject.getGlobalClock()

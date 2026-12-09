@@ -1,5 +1,5 @@
 from types import SimpleNamespace
-from examples.RMFS.path_geometry import Path,PathPosition,Subpath
+from socs.spatial import Path, PathPosition, Subpath
 from examples.RMFS.Tests.run_generated_policy import ResidualPolicyManager
 
 

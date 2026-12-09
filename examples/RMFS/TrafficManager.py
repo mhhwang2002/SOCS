@@ -4,8 +4,10 @@ from collections import deque
 from itertools import chain
 from math import atan2, degrees, radians, cos, sin, dist
 
-from .path_geometry import (GeometryPolicy, RectangularFootprint, Subpath, PathPosition,
-                            TuplePath, sweep_2d, include_path_points)
+from socs.spatial import Subpath, PathPosition
+from .planar_geometry import (
+    GeometryPolicy, RectangularFootprint, TuplePath, sweep_2d, include_path_points,
+)
 from .sweep_backend import SweepBackend
 from .snapshot_state import copy_state
 

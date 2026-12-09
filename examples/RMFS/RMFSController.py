@@ -12,7 +12,8 @@ from socs.devs.TESBase import PortValue
 from .RoadMap import RoadMap
 from .TrafficManager import TrafficManager
 from .WarehouseTrafficManager import WarehouseTrafficManager
-from .path_geometry import Path, PathPosition, Subpath, TuplePath, sweep_2d, include_path_points
+from socs.spatial import Path, PathPosition, Subpath
+from .planar_geometry import TuplePath, sweep_2d, include_path_points
 from .snapshot_state import copy_state
 from .dispatch import match_layers
 

@@ -9,7 +9,7 @@ from socs.devs.CoupledDEVS import CoupledDEVS
 from socs.devs.DEVS import DEVS
 from socs.devs.TESEngin import TESEnginBase
 from socs.devs.TESBase import PortValue
-from socs.path_geometry import AABB, Sweep
+from socs.spatial import AABB, Sweep
 
 ROUTES = {
     "A": ((-1.8, 0, 1), (0.8, 0, 1), (1.8, 0, 1)),

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from ..MRobot import _EMPTY_YAW_SPEED, _LOADED_YAW_SPEED, _YAW_ACCELERATION
 from ..motion import EMPTY, LOADED, StraightProfile
-from ..path_geometry import RectangularFootprint
+from ..planar_geometry import RectangularFootprint
 
 
 def route_timing(route, *, loaded=False):

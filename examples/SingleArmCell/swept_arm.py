@@ -2,7 +2,7 @@
 
 from math import ceil, cos, sin
 
-from socs.path_geometry import OBB, Sweep
+from socs.spatial import OBB, Sweep
 
 from .motion import LINK_LENGTH, PART_HEIGHT, TOOL_OFFSET, forward_kinematics
 

@@ -1,5 +1,82 @@
 # Single-arm MoveIt 2 bridge
 
+## ABB IRB 120 DEVS replay in Panda3D
+
+From the SOCS checkout, run this in a Python environment with SOCS and Panda3D:
+
+```powershell
+python -m examples.SingleArmCell.abb_panda
+```
+
+Use **P** to pause, **R** to replay, **B** to switch between normal and braking
+runs, and **G** to open or close the gripper. **U/D** double or halve playback
+speed. At the high end, playback advances through DEVS events only.
+Left-drag pans, right-drag orbits in the isometric view, and the wheel zooms.
+The RMFS-style keyboard controls are
+**T/I** for top/isometric, **+/-** to zoom, arrows to pan, **H** to toggle the
+overlay while keeping simulation time visible, and **V** for wireframe/surface.
+The viewer starts in surface mode.
+
+Use `--brake --at 2.55 --screenshot abb.png` for an offscreen image.
+
+### Three-arm coupled cell
+
+```powershell
+python -m examples.SingleArmCell.abb_panda --triangle
+python -m examples.SingleArmCell.abb_panda --triangle --spacing 0.70
+```
+
+The dispatcher starts A, B, and C at 0, 0.35, and 0.70 seconds. The triangle
+side defaults to 1.10 m. **O** toggles the collision boxes. Overlapping link or
+gripper boxes are outlined in red. The checker compares boxes between arms at
+50 Hz and at DEVS event times. It reports sampled OBB overlaps while the
+simulation continues. Gripper openings are fixed in this test.
+
+Use `python -m examples.SingleArmCell.abb_panda --reserve` for the coupled
+reservation controller. This mode defaults to a 1.30 m triangle. The controller
+tries commands in FIFO order, reserves conservative 3D link and gripper
+envelopes including braking space, and advances the reservation on robot
+waypoint reports. The last reported pose remains occupied after a stop or
+completion. At tighter spacing the controller may leave commands waiting
+because an idle arm already occupies part of a requested sweep.
+
+Use `python -m examples.SingleArmCell.abb_panda --inspect` for the 0.78 m
+shared inspection cell. Each arm picks up its own part, presents it at the
+central station, and returns it to its tray. The displayed part follows the
+gripper from the pickup waypoint to the placement waypoint. The reservation
+covers the part envelope, finger travel and braking. Inspection is a simulated
+dwell at the station. Fixture geometry is displayed separately from the
+inter-arm collision check.
+
+Use `python -m examples.SingleArmCell.abb_panda --stack` to build and dismantle
+a shared cube stack. All three arms can prepare their cubes at the same time.
+A, B, and C stack from bottom to top, then A takes the top cube, B the middle,
+and C the bottom. Each takes the recovered cube to its own tray. The controller
+reserves the central transfers separately from the local handling commands.
+The replay depicts kinematic grasps and placement.
+
+Use `python -m examples.SingleArmCell.abb_panda --st-rrt` to generate and replay
+the staged placements with space-time RRT. Each arm starts with a cube and
+receives only its start, placement and return poses. The planner generates
+forward edges by simulating candidate commands in DEVS while previously planned
+arms follow their committed commands. The three arms place in A/B/C order and
+return empty. This demo checks arm OBBs and the central table at event times
+and 40 ms sample intervals.
+
+Use `python -m examples.SingleArmCell.abb_panda --sp-rrt` to replay the
+reference-guided variant with clearance waits. Run
+`python -m examples.SingleArmCell.abb_reference_rrt` to compare both variants
+under the same fixture layout. The energy estimate uses the ROS-Industrial
+link inertial data, a 0.25 kg gripper and 0.05 kg cube, 85% drive efficiency,
+and either 0% or 30% recovery. It estimates drive energy using rigid-body
+joint work and excludes standby electrical load.
+
+Add `--pass-through` to `--sp-rrt` to try removing A's first calculated
+approach stop. The demo checks the modified motion against the entire timed
+cell replay before playback. If the shortcut fails, it tries going through the
+original waypoint with continuous joint velocity. Both trials preserve the
+placement and return schedule.
+
 The planning example moves a carried part from above PICK to above PLACE. The
 planner receives joint targets, the worktable and the fixed fixture. It can
 choose its own intermediate states. The URDF uses the schematic SOCS arm's

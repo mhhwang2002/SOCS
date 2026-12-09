@@ -20,8 +20,10 @@ from random import Random
 from time import perf_counter
 
 from ..GridPath import make_grid
-from ..path_geometry import (Path,PathPosition,Subpath,RectangularFootprint,
-                             GeometryPolicy,TuplePath,sweep_2d,interference_2d)
+from socs.spatial import Path, PathPosition, Subpath
+from ..planar_geometry import (
+    RectangularFootprint, GeometryPolicy, TuplePath, sweep_2d, interference_2d,
+)
 from ..wait_duplication import WaitDuplicationSolver,SearchResult
 from .incremental_routing import dependency_order,dag_witness
 
