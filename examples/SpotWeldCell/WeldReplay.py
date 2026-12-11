@@ -18,7 +18,7 @@ def animate_traffic(arms, tracks, traffic, method, *, highlights=(), show_sweeps
 
     loadPrcFileData("", "win-size 1200 800\naudio-library-name null")
     title = {"sweeping": "CoupledSweepingRRT", "timed": "CoupledTimedRRT",
-             "before": "Before | No traffic control"}[method]
+             "before": "Before | No traffic control", "fifo": "FIFO traffic control"}[method]
     viewer = Panda3DViewer(VisualStateBuffer(), title=f"SpotWeldCell | {title}")
     base = viewer._base
     try:
@@ -29,6 +29,8 @@ def animate_traffic(arms, tracks, traffic, method, *, highlights=(), show_sweeps
                            BODY if name.startswith("sheet ") else STEEL)
         rigs = {}
         colors = ((.12, .57, .84, 1), (.88, .52, .10, 1))
+        if len(arms) == 4:
+            colors = (colors[0], (.39, .73, .26, 1), (.73, .37, .77, 1), colors[1])
         for arm, color in zip(arms, colors, strict=True):
             edge = arm.edge
             root, joints, _ = build_robot(viewer, geometry=geometry, color=color,

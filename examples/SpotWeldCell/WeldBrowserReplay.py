@@ -12,7 +12,7 @@ from .door_weld import ASSET, AXES, pose_boxes, scaled, transform
 
 
 METHOD_NAMES = {"sweeping": "CoupledSweepingRRT", "timed": "CoupledTimedRRT",
-                "before": "Before | No traffic control"}
+                "before": "Before | No traffic control", "fifo": "FIFO traffic control"}
 
 
 def matrix(axes, origin):

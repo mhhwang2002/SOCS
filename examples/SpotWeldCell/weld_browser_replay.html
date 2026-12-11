@@ -23,12 +23,16 @@
     <input id="progress" type="range" min="0" value="0" aria-label="Replay time">
   </div>
   <output id="status"></output>
-  <p id="units">Motion clock · Blue A · Amber D · Right drag to orbit · U / D to change speed</p>
+  <p id="units">Motion clock · Right drag to orbit · U / D to change speed</p>
 </main>
 <script>
 const replay = /* REPLAY_DATA */;
 const collisionHighlights = new Set(replay.highlights || []);
 const element = id => document.getElementById(id);
+const colors = replay.scenes.length === 4
+  ? [[.08,.57,.83],[.39,.73,.26],[.73,.37,.77],[.89,.48,.082]]
+  : [[.08,.57,.83],[.89,.48,.082]];
+const canvasColors = colors.map(color=>color.map(channel=>Math.round(channel*255)));
 let speed = 1;
 function changeSpeed(key) {
   if (key !== 'u' && key !== 'd') return false;
@@ -87,11 +91,11 @@ function startCanvasReplay() {
       }
     }
     for(const [name,m] of replay.fixtures) shape(cube,m,name.startsWith('sheet')?[87,126,151]:[66,84,98]);
-    for(const [robot,markers] of replay.markers.entries()) for(const m of markers) shape(cube,m,robot?[237,141,39]:[25,155,222]);
+    for(const [robot,markers] of replay.markers.entries()) for(const m of markers) shape(cube,m,canvasColors[robot]);
     const tick=Math.round(time/replay.interval);
     const overlapping=collisionHighlights.has(tick);
     replay.scenes.forEach((track,robot)=>track[Math.min(tick,track.length-1)].forEach((m,i)=>
-      shape(meshes[i]||cube,m,overlapping?[239,45,35]:i===0||i===6||i>=7?[67,83,94]:robot?[237,141,39]:[25,155,222])));
+      shape(meshes[i]||cube,m,overlapping?[239,45,35]:i===0||i===6||i>=7?[67,83,94]:canvasColors[robot])));
     triangles.sort((a,b)=>a[0]-b[0]);
     for(const [,a,b,c,color,light] of triangles) {
       ctx.fillStyle=`rgb(${color.map(x=>Math.round(x*light)).join(',')})`;
@@ -206,7 +210,7 @@ function start(gl) {
     return mesh(points,faces);
   })();
   const floor = [1.95,0,0,0, 0,1.5,0,0, 0,0,.04,0, 0,-.20,-.041,1];
-  const colors = [[.08,.57,.83],[.89,.48,.082]], graphite = [.29,.36,.42];
+  const graphite = [.29,.36,.42];
   const duration = Math.max(...replay.scenes.map(track=>track.length-1))*replay.interval;
   const slider = element('progress');
   slider.max = duration;

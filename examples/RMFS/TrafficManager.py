@@ -1,10 +1,10 @@
 """Execute a validated tuple path; only RMFSController emits DEVS commands."""
 
 from collections import deque
-from itertools import chain
 from math import atan2, degrees, radians, cos, sin, dist
 
 from socs.spatial import Subpath, PathPosition
+from socs.spatial.admission import sweep_admission_query
 from .planar_geometry import (
     GeometryPolicy, RectangularFootprint, TuplePath, sweep_2d, include_path_points,
 )
@@ -185,23 +185,12 @@ class TrafficManager:
             *query, self.policy.tolerance)
 
     def _start_query(self, index):
-        stage,name,_ = self.tasks[index]
-        candidate = self.task_sweeps[index]
-        # Preserve the reference plan's order for potentially interfering
-        # tasks. Earlier active tasks may release their passed prefix; future
-        # earlier tasks retain their full reservation until actually passed.
-        earlier = (() if self.flexible_crossing else
-                   ((other_index, other, part)
-                    for other_index, (other_stage, other, part) in enumerate(self.tasks)
-                    if other != name and other_stage < stage and other_index not in self.finished_tasks))
-        if not self.event_release:
-            if any(earlier):
-                return None  # original stage barrier, independent of command grouping
-            earlier = ()
-        reservations = (self._remaining_sweep(other, part)
-                        if other_index in self.issued_tasks else self.task_sweeps[other_index]
-                        for other_index, other, part in earlier)
-        return candidate, chain(reservations, self._occupied_sweeps(name))
+        return sweep_admission_query(
+            index, self.tasks, self.task_sweeps, issued=self.issued_tasks,
+            finished=self.finished_tasks, remaining_sweep=self._remaining_sweep,
+            occupied_sweeps=self._occupied_sweeps, event_release=self.event_release,
+            flexible_crossing=self.flexible_crossing,
+        )
 
     def _occupied_sweeps(self, name):
         # Physical occupancy includes idle objects and final parked bodies.

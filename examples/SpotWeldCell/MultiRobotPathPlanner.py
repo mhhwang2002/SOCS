@@ -215,7 +215,7 @@ def occupancy(arm, joints, closure):
     return Sweep(3, tuple(box for _, box in pose_boxes(arm.edge, joints, closure, arm.joints, arm.links)))
 
 
-def avoid_parked(arm, command, movement, parked):
+def avoid_parked(arm, command, parked):
     fixture = WeldPolyhedralSweeper(arm, parked=parked)
 
     def edge_free(start, end):
@@ -223,7 +223,7 @@ def avoid_parked(arm, command, movement, parked):
         return all(fixture.fixture_clear(a, b) for a, b in pairwise(samples))
 
     try:
-        detour = rrt_connect(movement[0], movement[-1], edge_free, limits=JOINT_LIMITS)
+        detour = rrt_connect(command.targets[0][0], command.targets[-1][0], edge_free, limits=JOINT_LIMITS)
     except (ValueError, RuntimeError):
         return None
     targets = tuple((joints, 0.) for joints in timed_transfer(detour))
@@ -241,12 +241,13 @@ def reference_guides(commands):
     return tuple(dict.fromkeys(guides))
 
 
-def avoid_together(arms, commands, can_resume, *, method="sweeping"):
+def avoid_together(arms, commands, can_resume, *, method="sweeping", parked=()):
     """Search several reference-guided joint detours and rank feasible rejoins."""
-    if any(command.index % 2 for command in commands):
+    welds = tuple(index for index, command in enumerate(commands) if command.label.startswith("weld "))
+    if len(welds) > 1 or (welds and (not parked or method != "sweeping")):
         return None
     width = len(JOINT_LIMITS)
-    sweepers = tuple(map(WeldPolyhedralSweeper, arms))
+    sweepers = tuple(WeldPolyhedralSweeper(arm, parked=parked) for arm in arms)
 
     def split(joints):
         return joints[:width], joints[width:]
@@ -273,6 +274,17 @@ def avoid_together(arms, commands, can_resume, *, method="sweeping"):
 
     start = commands[0].targets[0][0] + commands[1].targets[0][0]
     goal = commands[0].targets[-1][0] + commands[1].targets[-1][0]
+    if welds:
+        welder = welds[0]
+        other = 1 - welder
+        fixed = sweepers[other].segment(split(goal)[other], split(goal)[other])
+        weld = commands[welder]
+        if weld.targets[0] != weld.targets[-1]:
+            return None
+        for (a, jaw_a), (b, jaw_b) in pairwise(weld.targets):
+            if (not sweepers[welder].fixture_clear(a, b, jaw_a, jaw_b, welding=True)
+                    or sweeps_may_intersect(sweepers[welder].segment(a, b, jaw_a, jaw_b), fixed)):
+                return None
     guides = reference_guides(commands)
     candidates = []
     if method == "sweeping":
@@ -306,11 +318,17 @@ def avoid_together(arms, commands, can_resume, *, method="sweeping"):
                for a, b in pairwise(synchronized)):
             continue
         replacements = []
-        for arm, command, joints in zip(arms, commands, zip(*map(split, synchronized)), strict=True):
+        barriers = schedule.barriers
+        if welds:
+            barriers = (*barriers, len(synchronized) - 1)
+        for index, (arm, command, joints) in enumerate(zip(
+                arms, commands, zip(*map(split, synchronized)), strict=True)):
             targets = tuple((pose, 0.) for pose in joints)
+            if welds:
+                targets += (weld.targets[1:] if index == welder else (targets[-1],) * weld.duration)
             frames = tuple(occupancy(arm, pose, closure) for pose, closure in targets)
             replacements.append(replace(command, frames=frames, targets=targets,
-                                        barriers=schedule.barriers))
+                                        barriers=barriers))
         pair = tuple(replacements)
         if can_resume(pair):
             candidates.append((pair[0].duration, motion_cost(synchronized), pair))
@@ -325,11 +343,11 @@ class MultiRobotPathPlanner:
         self.method = method
 
     def single(self, command, parked):
-        if command.index % 2:
+        if command.label.startswith("weld "):
             return None  # Keep the original weld and gun motion.
-        arm, moves = self.geometry[command.robot]
-        return avoid_parked(arm, command, moves[command.index // 2], parked)
+        arm, _ = self.geometry[command.robot]
+        return avoid_parked(arm, command, parked)
 
-    def paired(self, commands, can_resume):
+    def paired(self, commands, can_resume, parked=()):
         arms = tuple(self.geometry[command.robot][0] for command in commands)
-        return avoid_together(arms, commands, can_resume, method=self.method)
+        return avoid_together(arms, commands, can_resume, method=self.method, parked=parked)

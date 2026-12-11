@@ -1,10 +1,10 @@
-"""Replay two planned weld paths through FIFO traffic admission and coupled DEVS."""
+"""Replay planned weld paths through FIFO traffic admission and coupled DEVS."""
 
 from argparse import ArgumentParser, BooleanOptionalAction
 from collections import deque
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from importlib.util import find_spec
-from itertools import pairwise, product
+from itertools import combinations, pairwise, product
 from math import inf, isfinite
 from time import perf_counter
 
@@ -13,10 +13,12 @@ from socs.devs.TESBase import PortValue
 from socs.spatial import Sweep
 from socs.spatial.sweep import any_sweep_intersection
 
-from .ClearWeldPlan import clear_plan, opening_pair, repair_transfers
+from .ClearWeldPlan import clear_plan, opening_pair, repair_transfers, transfer_samples
 from .MultiRobotPathPlanner import MultiRobotPathPlanner, occupancy, timed_transfer
-from .WeldPointPlanner import FRAME_INTERVAL, JAW_STEPS, WELD_DWELL_STEPS, sweeps_intersect
+from .WeldPointPlanner import EDGES, FRAME_INTERVAL, JAW_STEPS, WELD_DWELL_STEPS, WeldPointPlanner, sweeps_intersect
 from .WeldSweptGeometry import WeldPolyhedralSweeper
+from .abb_space_time import JOINT_LIMITS
+from ..MultiArmCell.coupled_rrt import rrt_connect
 
 
 COLLISION_SAMPLE_TICKS = .25  # A quarter of the 20 ms motion tick.
@@ -66,6 +68,8 @@ class WeldPointTrafficManager:
         self.active = {}
         self.wait = dict.fromkeys(paths, 0)
         self.completed = {}
+        self.finished_index = dict.fromkeys(paths, -1)
+        self._home_dependencies = {}
         self.log = []
         self.executed = []
         self.collision_samples = []
@@ -107,31 +111,95 @@ class WeldPointTrafficManager:
                 self.queue.append((command, ready))
                 self.log.append((tick, command.robot, command.label, "wait", blocked))
                 continue
+            if predecessors := self.home_predecessors(command):
+                self.queue.append((command, ready))
+                self.log.append((tick, command.robot, command.label, "home wait", predecessors))
+                continue
             self.admit(command, ready, tick, "start")
             yield command
-        if not self.active and self.paired_reroute is not None and len(self.queue) == len(self.paths) == 2:
-            started = perf_counter()
-            pair = self.paired_reroute(tuple(command for command, _ in self.queue), self.can_resume)
-            self.recovery_seconds += perf_counter() - started
-            if pair is not None:
+        attempted_single = set()
+        if not self.active and self.paired_reroute is not None:
+            for first, second in combinations(tuple(self.queue), 2):
+                commands = first[0], second[0]
+                if any(self.home_predecessors(command) for command in commands):
+                    continue
+                names = {command.robot for command in commands}
+                if len(self.paths) > 2 and any(
+                    other.robot not in self.blockers(ActiveCommand(command, tick))
+                    for command, other in (commands, commands[::-1])
+                ):
+                    continue
+                if len(self.paths) > 2 and self.reroute is not None and any(
+                    command.label.startswith("weld ") for command in commands
+                ):
+                    # Keep the welder in place when its blocker can yield alone.
+                    for entry in (first, second):
+                        original, _ = entry
+                        if original.label.startswith("weld ") or original.robot in attempted_single:
+                            continue
+                        attempted_single.add(original.robot)
+                        if replacement := self.try_single(entry, tick):
+                            yield replacement
+                            return
+                parked = tuple(sweep for name, sweep in self.parked.items() if name not in names)
+                started = perf_counter()
+                if len(self.paths) == 2:
+                    pair = self.paired_reroute(commands, self.can_resume)
+                else:
+                    pair = self.paired_reroute(commands, self.can_resume, parked)
+                self.recovery_seconds += perf_counter() - started
+                if pair is None:
+                    continue
                 # Commit both at the same tick before forwarding either command.
+                self.queue.remove(first)
+                self.queue.remove(second)
+                ready_ticks = {item.robot: ready for item, ready in (first, second)}
                 for command in pair:
-                    _, ready = self.queue.popleft()
-                    self.admit(command, ready, tick, "paired reroute")
+                    self.admit(command, ready_ticks[command.robot], tick, "paired reroute")
                 yield from pair
                 return
         if not self.active and self.reroute is not None:
             # Try a detour in FIFO order while every other robot stays parked.
-            for original, ready in tuple(self.queue):
-                parked = tuple(sweep for robot, sweep in self.parked.items() if robot != original.robot)
-                started = perf_counter()
-                command = self.reroute(original, parked)
-                self.recovery_seconds += perf_counter() - started
-                if command is not None and not tuple(self.blockers(ActiveCommand(command, tick))):
-                    self.queue.remove((original, ready))
-                    self.admit(command, ready, tick, "reroute")
+            for entry in tuple(self.queue):
+                original, _ = entry
+                if original.robot in attempted_single or self.home_predecessors(original):
+                    continue
+                if command := self.try_single(entry, tick):
                     yield command
                     break
+
+    def try_single(self, entry, tick):
+        original, ready = entry
+        parked = tuple(sweep for robot, sweep in self.parked.items() if robot != original.robot)
+        started = perf_counter()
+        replacement = self.reroute(original, parked)
+        self.recovery_seconds += perf_counter() - started
+        if replacement is None or any(self.blockers(ActiveCommand(replacement, tick))):
+            return None
+        self.queue.remove(entry)
+        self.admit(replacement, ready, tick, "reroute")
+        return replacement
+
+    def home_dependencies(self, robot):
+        """Find welding work that must precede permanent occupancy of this home."""
+        if robot not in self._home_dependencies:
+            home = self.paths[robot][-1].frames[-1]
+            dependencies = []
+            for other, commands in self.paths.items():
+                if other == robot:
+                    continue
+                for command in reversed(commands[:-1]):
+                    if any_sweep_intersection(product(command.frames, (home,)), intersects=sweeps_intersect):
+                        dependencies.append((other, command.index))
+                        break
+            self._home_dependencies[robot] = tuple(dependencies)
+        return self._home_dependencies[robot]
+
+    def home_predecessors(self, command):
+        if len(self.paths) <= 2 or self.reroute is None or command.index != len(self.paths[command.robot]) - 1:
+            return ()
+        return tuple(other for other, index in self.home_dependencies(command.robot)
+                     if self.finished_index[other] < index)
 
     def can_resume(self, commands):
         """Require the paired rejoin to finish both routes or permit a next command."""
@@ -141,8 +209,11 @@ class WeldPointTrafficManager:
             if following == len(self.paths[command.robot]):
                 continue
             unfinished = True
-            if not any(sweeps_intersect(frame, other.frames[-1])
-                       for frame in self.paths[command.robot][following].frames):
+            held = (other.frames[-1], *(sweep for name, sweep in self.parked.items()
+                                        if name not in (command.robot, other.robot)))
+            if not any_sweep_intersection(
+                product(self.paths[command.robot][following].frames, held), intersects=sweeps_intersect
+            ):
                 return True
         return not unfinished
 
@@ -151,6 +222,7 @@ class WeldPointTrafficManager:
         if request.command is not command or tick != request.start + command.duration:
             raise ValueError("Robot completion does not match the active command")
         del self.active[command.robot]
+        self.finished_index[command.robot] = command.index
         self.parked[command.robot] = command.frames[-1]
         self.log.append((tick, command.robot, command.label, "done", ()))
         following = command.index + 1
@@ -410,8 +482,8 @@ def replay_overlaps(arms, tracks):
     overlaps = []
     for step in range(round(last / COLLISION_SAMPLE_TICKS) + 1):
         tick = step * COLLISION_SAMPLE_TICKS
-        first, second = (occupancy(arm, *sample(tracks[arm.edge.name], tick)) for arm in arms)
-        if sweeps_intersect(first, second):
+        poses = [occupancy(arm, *sample(tracks[arm.edge.name], tick)) for arm in arms]
+        if any_sweep_intersection(combinations(poses, 2), intersects=sweeps_intersect):
             overlaps.append(tick)
     return overlaps
 
@@ -448,6 +520,67 @@ def build_experiment(method, reduction_mm=10.):
     return arms, paths, MultiRobotPathPlanner(geometry, method)
 
 
+def build_four_robot_baseline():
+    arms = tuple(map(WeldPointPlanner, EDGES))
+    paths = {}
+    geometry = {}
+    for arm in arms:
+        sweeper = WeldPolyhedralSweeper(arm)
+        excluded = frozenset(posture for layer in arm.layers for posture in layer
+                             if not sweeper.fixture_clear(posture.joints, posture.joints, 0., 0.))
+        _, candidates, _ = arm.plan(excluded=excluded)
+        if not candidates:
+            raise RuntimeError(f"{arm.edge.name}: no complete weld plan")
+        for order, _, _, path in sorted(candidates, key=lambda candidate: candidate[2]):
+            postures = tuple(posture for _, posture in path[:-1])
+            try:
+                movements, _ = repair_transfers(arm, postures)
+                paths[arm.edge.name] = command_paths(arm, order, postures, movements)
+                geometry[arm.edge.name] = arm, movements
+            except RuntimeError as error:
+                failure = error
+            else:
+                break
+        else:
+            raise RuntimeError(f"{arm.edge.name}: no continuously fixture-clear weld plan") from failure
+    return arms, paths, geometry
+
+
+def add_waiting_pose(paths, geometry):
+    """Find a clear place for C to wait between its last weld and original home."""
+    arm, _ = geometry["C"]
+    home = paths["C"][-1]
+    start, goal = home.targets[0][0], home.targets[-1][0]
+    sweeper = WeldPolyhedralSweeper(arm)
+    other_frames = tuple(dict.fromkeys(frame for name, commands in paths.items() if name != "C"
+                                      for command in commands for frame in command.frames))
+    x, y, z = arm.edge.end_home
+
+    def fixture_clear(a, b):
+        return all(sweeper.fixture_clear(p, q) for p, q in pairwise(transfer_samples(a, b, .02)))
+
+    def command_for(label, index, path):
+        targets = tuple((pose, 0.) for pose in timed_transfer(path))
+        return replace(home, index=index, label=label, targets=targets,
+                       frames=tuple(occupancy(arm, *target) for target in targets))
+
+    points = product((x + .14, x + .24, x + .34, x), (y - .16, y - .30, y - .44), (z, z - .14, z + .14))
+    for point in points:
+        for pose in arm.edge.angle_solutions(point):
+            parked = occupancy(arm, pose, 0.)
+            if not fixture_clear(pose, pose) or any(sweeps_intersect(frame, parked) for frame in other_frames):
+                continue
+            try:
+                outbound = rrt_connect(start, pose, fixture_clear, limits=JOINT_LIMITS)
+                inbound = rrt_connect(pose, goal, fixture_clear, limits=JOINT_LIMITS)
+            except (ValueError, RuntimeError):
+                continue
+            paths["C"] = (*paths["C"][:-1], command_for("move to waiting pose", home.index, outbound),
+                          command_for(home.label, home.index + 1, inbound))
+            return
+    raise RuntimeError("Robot C: no clear waiting pose found")
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -459,17 +592,28 @@ def main():
     parser.add_argument("--animate", action="store_true", help="Open a detailed 3D replay in Panda3D or the browser.")
     parser.add_argument("--show-sweeps", action="store_true",
                         help="Show remaining command occupancy in the Panda3D replay.")
-    parser.add_argument("--reduction-mm", type=float, default=10.,
+    parser.add_argument("--four-robots", action="store_true", help="Use the original A–B–C–D layout.")
+    parser.add_argument("--reduction-mm", type=float,
                         help="Reduce the opening height symmetrically by this many millimetres (default: 10).")
     parser.add_argument("--collision-check", action=BooleanOptionalAction, default=True,
                         help="Check the replay every 5 ms and highlight collisions (default: enabled).")
     args = parser.parse_args()
     if args.show_sweeps and (not args.animate or args.before or find_spec("panda3d") is None):
         parser.error("--show-sweeps requires Panda3D, --animate, and a traffic-control mode")
-    if not isfinite(args.reduction_mm) or not 0 <= args.reduction_mm < 620:
+    if args.reduction_mm is not None and (not isfinite(args.reduction_mm) or not 0 <= args.reduction_mm < 620):
         parser.error("--reduction-mm must be finite and in [0, 620)")
     method = "timed" if args.timed_rrt else "sweeping"
-    arms, paths, planner = build_experiment(method, args.reduction_mm)
+    if args.four_robots:
+        if args.reduction_mm is not None or args.timed_rrt:
+            parser.error("--four-robots uses the original opening and supports swept detours")
+        arms, paths, geometry = build_four_robot_baseline()
+        planner = MultiRobotPathPlanner(geometry, method)
+        if args.fifo_only:
+            method = "fifo"
+        elif not args.before:
+            add_waiting_pose(paths, geometry)
+    else:
+        arms, paths, planner = build_experiment(method, 10. if args.reduction_mm is None else args.reduction_mm)
     if args.before:
         replay = uncontrolled_replay(paths)
         tracks = replay_commands(paths, replay.executed)
@@ -485,6 +629,8 @@ def main():
     for tick, robot, label, event, blockers in traffic.log:
         if event == "wait":
             print(f"{tick * FRAME_INTERVAL:6.2f} s  {robot} waits: {label} (blocked by {', '.join(blockers)})")
+        elif event == "home wait":
+            print(f"{tick * FRAME_INTERVAL:6.2f} s  {robot} holds home return for {', '.join(blockers)}")
         elif event in ("reroute", "paired reroute"):
             names = {"sweeping": "CoupledSweepingRRT", "timed": "CoupledTimedRRT"}
             name = names[method] if event == "paired reroute" else "single-arm RRT"
@@ -492,14 +638,18 @@ def main():
     for robot in paths:
         done = traffic.completed.get(robot)
         status = "blocked" if done is None else f"home at {done * FRAME_INTERVAL:.2f} s"
+        if args.four_robots:
+            welds = [command for command in paths[robot] if command.label.startswith("weld ")]
+            finished = sum(command.index <= traffic.finished_index[robot] for command in welds)
+            status = f"{finished}/{len(welds)} welds, {status}"
         print(f"{robot}: {status}, queue wait {traffic.wait[robot] * FRAME_INTERVAL:.2f} s")
     if len(traffic.completed) != len(paths):
         print("Deadlock: no further command can be admitted.")
         if not args.fifo_only:
             print("No detour was found under the configured recovery limits.")
-        if args.show_sweeps:
+        if args.show_sweeps or (args.four_robots and args.animate):
             show_replay(arms, replay_commands(paths, traffic.executed), traffic, method,
-                        traffic.collision_samples, show_sweeps=True)
+                        traffic.collision_samples, show_sweeps=args.show_sweeps)
         return 1
     tracks = replay_commands(paths, traffic.executed)
     collisions = traffic.collision_samples
