@@ -2,32 +2,20 @@
 
 from math import inf
 
-from socs.devs import CoupledDEVS, DEVSph
-from socs.devs.TESBase import PortValue
+from socs.devs import CollisionCheckingCoupledDEVS, DEVSph
 
 from .MRobot import MRobot
 from .PSensor import PSensor
 
 
-class RMFS(CoupledDEVS):
+class RMFS(CollisionCheckingCoupledDEVS):
     def __init__(self, name="RMFS", *, collision_check=False):
-        super().__init__(name)
-        self.collision_check = collision_check
+        super().__init__(name, collision_check=collision_check)
         self.aabbs = {}
-        self.active_contacts = set()
-        self.collision_history = []
 
     def set_init_total_state(self, t):
         super().set_init_total_state(t)
         self.aabbs = {}
-        self.active_contacts = set()
-        self.collision_history = []
-
-    def Delta_x(self, x, t):
-        rescheduled = super().Delta_x(x, t)
-        if not self.collision_check:
-            return rescheduled
-        return self.check_collision(t) or bool(rescheduled)
 
     def Delta_y(self, t):
         # A reserved extension must be delivered by the controller's zero-time
@@ -48,7 +36,7 @@ class RMFS(CoupledDEVS):
             self.IMM = {selected}
         return super().Delta_y(t)
 
-    def check_collision(self, t):
+    def collision_pairs(self, t):
         """Refresh fixed rack footprints and sweep along X to find contact pairs."""
         robots = {model.name: model for model in self.M if isinstance(model, MRobot)}
         self.aabbs = {}
@@ -57,53 +45,29 @@ class RMFS(CoupledDEVS):
             half_x, half_y = (side/2 for side in robot.rack_size)
             self.aabbs[name] = ((x-half_x,y-half_y), (x+half_x,y+half_y))
         boxes = sorted(self.aabbs.items(), key=lambda item: item[1][0][0])
-        contacts = set()
         for index, (name, (lower,upper)) in enumerate(boxes):
             for other, (other_lower,other_upper) in boxes[index+1:]:
                 if other_lower[0] > upper[0]:
                     break
                 if lower[1] <= other_upper[1] and other_lower[1] <= upper[1]:
-                    contacts.add(tuple(sorted((name,other))))
-        previous_contacts = self.active_contacts
-        new_contacts = contacts-previous_contacts
-        self.active_contacts = contacts
-        affected = {name for pair in contacts | previous_contacts for name in pair}
-        for pair in sorted(new_contacts):
-            self.collision_history.append((t,pair))
-            print(f"Collision {pair} at={t}")
-        rescheduled = False
-        for name in sorted(affected):
-            robot = robots[name]
-            partners = tuple(sorted(
-                other for pair in contacts if name in pair
-                for other in pair if other != name
-            ))
-            event = PortValue("?collision", partners) if partners else None
-            # super().Delta_x has already advanced each child's clock to t.
-            # The atomic hook must explicitly receive None on clearance:
-            # the framework's Delta_x(None, t) does not call delta_x(None).
-            if event is None:
-                rescheduled = robot.delta_x(None) or rescheduled
-            elif robot.phase != "Collided":
-                rescheduled = robot.Delta_x(event,t) or rescheduled
-            for sensor, port in self.Z.get((robot,"!motion_plan"), ()):
-                if isinstance(sensor,PSensor):
-                    if event is None:
-                        rescheduled = sensor.delta_x(None) or rescheduled
-                    elif sensor.phase != "Collided":
-                        rescheduled = sensor.Delta_x(event,t) or rescheduled
-        self.update_tn()
-        return rescheduled
+                    yield robots[name], robots[other]
 
-    def get_snapshot(self):
-        return {
-            "active_contacts": tuple(sorted(self.active_contacts)),
-            "collision_history": tuple(self.collision_history),
-        }
+    def collision_targets(self, robot):
+        yield robot
+        yield from (sensor for sensor, _ in self.Z.get((robot, "!motion_plan"), ()) if isinstance(sensor, PSensor))
+
+    def notify_collision(self, target, partners, t):
+        if not partners:
+            return target.delta_x(None)
+        if target.phase == "Collided":
+            return False
+        return super().notify_collision(target, partners, t)
+
+    def on_new_contact(self, pair, t):
+        print(f"Collision {pair} at={t}")
 
     def set_snapshot(self, snapshot):
-        self.active_contacts = set(snapshot["active_contacts"])
-        self.collision_history = list(snapshot["collision_history"])
+        super().set_snapshot(snapshot)
         self.aabbs = {}
 
 

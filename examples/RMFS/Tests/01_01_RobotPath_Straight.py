@@ -6,6 +6,8 @@ from math import atan2, cos, degrees, floor, isfinite, pi, sin
 from time import perf_counter
 
 from socs.devs.TESEngin import ExecutionType, TESEnginBase
+from socs.spatial import AABB, Sweep
+from socs.visual3D.panda_sweep import draw_sweep
 
 from ..GridPath import CONTROL_POINTS, POINTS_PER_AXIS, SEGMENTS, SPACING_M
 from ..MRobot import MRobot
@@ -232,29 +234,12 @@ def main(path=PATH, *, name="01_01_RobotPath_Straight", no_rack=False,
         ClockObject, LineSegs, OrthographicLens, TextNode, loadPrcFileData,
         Geom, GeomNode, GeomTriangles, GeomVertexData, GeomVertexFormat,
         GeomVertexWriter,
-        TransparencyAttrib,
     )
 
-    def draw_sweep(parent, points, rack_size, color, *, height=.022, opacity=.23):
-        data = GeomVertexData("path sweep", GeomVertexFormat.getV3(), Geom.UHStatic)
-        writer = GeomVertexWriter(data,"vertex")
-        triangles = GeomTriangles(Geom.UHStatic)
-        for index,(left,bottom,right,top) in enumerate(path_sweep_rectangles(points,rack_size)):
-            for x,y in ((left,bottom),(right,bottom),(right,top),(left,top)):
-                writer.addData3(x,y,height)
-            first = index*4
-            triangles.addVertices(first,first+1,first+2)
-            triangles.addVertices(first,first+2,first+3)
-        geom = Geom(data)
-        geom.addPrimitive(triangles)
-        node = GeomNode("path sweep")
-        node.addGeom(geom)
-        result = parent.attachNewNode(node)
-        result.setColor(*color[:3],opacity)
-        result.setTransparency(TransparencyAttrib.MAlpha)
-        result.setDepthWrite(False)
-        result.setTwoSided(True)
-        return result
+    def draw_path_sweep(parent, points, rack_size, color, *, height=.022):
+        regions = tuple(AABB((left, bottom), (right, top)) for left, bottom, right, top
+                        in path_sweep_rectangles(points, rack_size))
+        return draw_sweep(parent, Sweep(2, regions), color, height=height)
 
     def box(parent, center, size, color):
         data = GeomVertexData("box", GeomVertexFormat.getV3(), Geom.UHStatic)
@@ -501,7 +486,7 @@ def main(path=PATH, *, name="01_01_RobotPath_Straight", no_rack=False,
             for index,(robot_name,route_path) in enumerate(self.routes.items()):
                 if not self.show_sweeps:
                     continue
-                self.sweeps[robot_name] = draw_sweep(
+                self.sweeps[robot_name] = draw_path_sweep(
                     self.render, tuple(control_points[p] for p in route_path),
                     robots_by_name[robot_name].rack_size,
                     route_colors[index % len(route_colors)],
@@ -625,7 +610,7 @@ def main(path=PATH, *, name="01_01_RobotPath_Straight", no_rack=False,
                     coordinates = (roadmap.remaining_subpath(robot.name).coordinates()
                                    if roadmap is not None else
                                    tuple(control_points[p] for p in self.routes[robot.name]))
-                    self.sweeps[robot.name] = draw_sweep(
+                    self.sweeps[robot.name] = draw_path_sweep(
                         self.render, coordinates, robot.rack_size, self.route_colors[robot.name])
             self.draw(self.display_time)
 
@@ -655,7 +640,7 @@ def main(path=PATH, *, name="01_01_RobotPath_Straight", no_rack=False,
             footprint = roadmap.footprints[name]
             margin = 2 * roadmap.policy.safety_margin
             color = self.route_colors[name]
-            node = draw_sweep(
+            node = draw_path_sweep(
                 self.render, points, (footprint.width + margin, footprint.depth + margin),
                 color, height=.028)
             x, y = points[-1]
@@ -757,7 +742,7 @@ def main(path=PATH, *, name="01_01_RobotPath_Straight", no_rack=False,
                     coordinates = roadmap.remaining_subpath(name).coordinates()
                     if self.show_sweeps:
                         self.sweeps[name].removeNode()
-                        self.sweeps[name] = draw_sweep(self.render,coordinates,robot.rack_size,
+                        self.sweeps[name] = draw_path_sweep(self.render,coordinates,robot.rack_size,
                                                        self.route_colors[name])
                     self.route_lines[name].removeNode()
                     line = LineSegs()

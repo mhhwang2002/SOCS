@@ -3,13 +3,13 @@ from json import loads
 
 import pytest
 
-from examples.SingleArmCell.abb_irb120_demo import SIM_ACCELERATION_LIMITS
-from examples.SingleArmCell.abb_inspection import inspection_path, tray_center
-from examples.SingleArmCell.abb_stacking import stack_height, stack_jobs
-from examples.SingleArmCell.abb_triangle import (
+from examples.SpotWeldCell.abb_irb120_demo import SIM_ACCELERATION_LIMITS
+from examples.SpotWeldCell.abb_inspection import inspection_path, tray_center
+from examples.SpotWeldCell.abb_stacking import stack_height, stack_jobs
+from examples.SpotWeldCell.abb_triangle import (
     ASSET, SPEED_LIMITS, arm_path, bases, local_link_boxes, motion_sweeps, replay, robot_boxes,
 )
-from examples.SingleArmCell.joint_profile import brake_axis, plan_profiles
+from examples.SpotWeldCell.joint_profile import brake_axis, plan_profiles
 
 
 def test_braking_boxes_stay_inside_the_preapproved_abb_sweep():

@@ -5,6 +5,13 @@ from math import isfinite
 from .regions import AABB, Region
 
 
+def any_sweep_intersection(pairs, *, intersects=None, tolerance=0.0):
+    """Test occupancy pairs in caller order and stop on the first overlap."""
+    if intersects is None:
+        return any(left.intersects(right, tolerance) for left, right in pairs)
+    return any(intersects(left, right) for left, right in pairs)
+
+
 @dataclass(frozen=True)
 class Sweep:
     dimension: int

@@ -4,15 +4,15 @@ from xml.etree import ElementTree
 
 import pytest
 
-from examples.SingleArmCell.motion import PICK, PLACE, TOOL_OFFSET, forward_kinematics
-from examples.SingleArmCell.moveit_bridge import (
+from examples.SpotWeldCell.motion import PICK, PLACE, TOOL_OFFSET, forward_kinematics
+from examples.SpotWeldCell.moveit_bridge import (
     JOINT_NAMES, TRANSFER_HEIGHT, planning_cell, trajectory_document, transfer_endpoints,
 )
-from examples.SingleArmCell.trajectory import parse_trajectory
+from examples.SpotWeldCell.trajectory import parse_trajectory
 
 
 def test_planning_robot_and_export_use_the_socs_joint_names():
-    model = Path(__file__).resolve().parents[2] / "examples/SingleArmCell/moveit/socs_arm.urdf"
+    model = Path(__file__).resolve().parents[2] / "examples/SpotWeldCell/moveit/socs_arm.urdf"
     robot = ElementTree.parse(model)
     active = [joint.attrib["name"] for joint in robot.findall("joint") if joint.find("mimic") is None]
     assert active == list(JOINT_NAMES)

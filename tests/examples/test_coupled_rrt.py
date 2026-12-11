@@ -5,7 +5,7 @@ import pytest
 from examples.MultiArmCell.coupled_rrt import (
     ARM_OFFSETS, FOUR_ARM_OFFSETS, CellCollision, joint_trajectories, plan_facing, replay, rrt_connect,
 )
-from examples.SingleArmCell.moveit_bridge import transfer_endpoints
+from examples.SpotWeldCell.moveit_bridge import transfer_endpoints
 
 
 @pytest.mark.parametrize("offsets", (ARM_OFFSETS, FOUR_ARM_OFFSETS), ids=("two-arms", "four-arms"))

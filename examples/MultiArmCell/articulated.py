@@ -4,15 +4,15 @@ from pathlib import Path
 
 from socs.spatial import OBB, Sweep
 
-from examples.SingleArmCell.cell_geometry import ARM_OFFSETS
-from examples.SingleArmCell.swept_arm import segment_subsweeps, segment_sweep, waypoint_sweeps
-from examples.SingleArmCell.trajectory import JointTrajectory, load_trajectory
+from examples.SpotWeldCell.cell_geometry import ARM_OFFSETS
+from examples.SpotWeldCell.swept_arm import segment_subsweeps, segment_sweep, waypoint_sweeps
+from examples.SpotWeldCell.trajectory import JointTrajectory, load_trajectory
 
 
 def arm_trajectories(paths=None):
     if paths is not None:
         return {name: (load_trajectory(path), ARM_OFFSETS[name]) for name, path in paths.items()}
-    source = Path(__file__).resolve().parents[1] / "SingleArmCell" / "transfer_trajectory.json"
+    source = Path(__file__).resolve().parents[1] / "SpotWeldCell" / "transfer_trajectory.json"
     arm_a = load_trajectory(source)
     arm_b = JointTrajectory((0, arm_a.nanoseconds[-1]), (arm_a.positions[0], arm_a.positions[-1]))
     # B's final approach crosses the space A occupies on its first leg.

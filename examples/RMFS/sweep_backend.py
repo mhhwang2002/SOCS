@@ -6,6 +6,8 @@ from os import environ
 from pathlib import Path
 from weakref import finalize
 
+from socs.spatial.sweep import any_sweep_intersection
+
 
 class SweepBackend:
     def __init__(self):
@@ -145,7 +147,7 @@ class SweepBackend:
     def intersects_any(self, candidate, occupied, tolerance):
         """Check the candidate against an iterable of 2D rectangular sweeps."""
         if self.library is None:
-            return any(candidate.intersects(sweep, tolerance) for sweep in occupied)
+            return any_sweep_intersection(((candidate, sweep) for sweep in occupied), tolerance=tolerance)
         if self.arena:
             return self._intersects_resident([(candidate, occupied)], tolerance)[0]
         first = candidate.regions

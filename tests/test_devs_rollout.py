@@ -1,7 +1,7 @@
 import pytest
 
-from examples.SingleArmCell.abb_rollout import make_rollout
-from examples.SingleArmCell.robot_devs import JointRobot
+from examples.SpotWeldCell.abb_rollout import make_rollout
+from examples.SpotWeldCell.robot_devs import JointRobot
 from socs.devs.TESEngin import TESEnginBase
 from socs.devs.TESBase import PortValue
 from socs.planning import DevsRollout

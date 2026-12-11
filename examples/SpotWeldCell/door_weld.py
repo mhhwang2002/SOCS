@@ -330,10 +330,11 @@ def baseline(interval=.02):
 
 
 class DoorCamera:
-    def __init__(self, base):
+    def __init__(self, base, floor=None):
         from panda3d.core import MouseButton
 
         self.base = base
+        self.floor = floor
         self.buttons = {"pan": MouseButton.one(), "orbit": MouseButton.three()}
         self.drag = None
         self.pointer = None
@@ -366,6 +367,11 @@ class DoorCamera:
             camera.setHpr(0, -90, 0)
         else:
             camera.lookAt(*self.target)
+        if self.floor is not None:
+            if self.elevation < 0:
+                self.floor.hide()
+            else:
+                self.floor.show()
         lens = self.base.camLens
         lens.setFov(43)
         width, height = lens.getFilmSize()
@@ -392,7 +398,7 @@ class DoorCamera:
                              for position, delta in zip(self.pan, (dx, dy)))
         else:
             self.azimuth -= 2.3 * dx
-            self.elevation = min(1.55, max(.10, self.elevation - 1.6 * dy))
+            self.elevation = min(1.55, max(-1.55, self.elevation - 1.6 * dy))
         self.apply()
 
     def poll_drag(self, task):
@@ -430,7 +436,7 @@ def animate(start, screenshot=None, *, top=False, planned=None):
             selected, order, cost, frame_interval, frames = planned
             duration = (len(frames) - 1) * frame_interval
         obstacles = fixture_obstacles()
-        viewer.add_box("floor", (0, -.18, -.023), (1.85, 1.32, .04), STEEL)
+        floor = viewer.add_box("floor", (0, -.18, -.023), (1.85, 1.32, .04), STEEL)
         for name, obstacle in obstacles:
             viewer.add_box(name, obstacle.center, scaled(obstacle.half_sizes, 2),
                            BODY if name.startswith("sheet ") else STEEL)
@@ -456,7 +462,7 @@ def animate(start, screenshot=None, *, top=False, planned=None):
             label_x = x - .18 if edge.ceiling else x
             viewer.add_world_text(edge.name, (label_x, y - .145, label_z), scale=.056)
 
-        camera = DoorCamera(base)
+        camera = DoorCamera(base, floor)
         viewer.bind_key("i", camera.reset)
         viewer.bind_key("t", lambda: camera.reset(top=True))
         if top:
@@ -469,7 +475,7 @@ def animate(start, screenshot=None, *, top=False, planned=None):
         viewer.add_overlay_text("overlap", "", position=(-1.43, .70),
                                 scale=.047, color=(1, .55, .42, 1))
         viewer.add_overlay_text("keys", "Wheel  Zoom     Left drag  Pan     Right drag  Orbit"
-                                "     R  Replay     T / I  Views",
+                                "     R  Replay     U / D  Speed     T / I  Views",
                                 position=(-1.43, -.91), scale=.040)
         if planned is not None:
             route = " > ".join(str(point + 1) for point in order)
@@ -531,16 +537,33 @@ def animate(start, screenshot=None, *, top=False, planned=None):
                 raise RuntimeError(f"Could not save {screenshot}")
             return
 
+        time = min(start, duration)
+        speed = 1.
+        previous = 0.
+        viewer.add_overlay_text("speed", "Speed 1x", position=(-1.43, -.83), scale=.037)
+
         def play(task):
-            time = min(task.time + start, duration)
+            nonlocal time, previous
+            time = min(time + (task.time - previous) * speed, duration)
+            previous = task.time
             update(time)
             return task.done if time >= duration else task.cont
 
         def replay():
+            nonlocal time, previous
+            time, previous = min(start, duration), 0.
+            update(time)
             base.taskMgr.remove("door-weld-play")
             base.taskMgr.add(play, "door-weld-play")
 
+        def change_speed(factor):
+            nonlocal speed
+            speed = min(4., max(.25, speed * factor))
+            viewer.set_overlay_text("speed", f"Speed {speed:g}x")
+
         viewer.bind_key("r", replay)
+        viewer.bind_key("u", lambda: change_speed(2.))
+        viewer.bind_key("d", lambda: change_speed(.5))
         replay()
         viewer.run()
     finally:

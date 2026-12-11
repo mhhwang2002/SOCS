@@ -1,9 +1,9 @@
 import pytest
 
-from examples.SingleArmCell.abb_energy import work
-from examples.SingleArmCell.abb_reference_rrt import metrics, plan_reference_cell
-from examples.SingleArmCell.abb_pass_through import approve_a_junction
-from examples.SingleArmCell.abb_space_time import plan_cell
+from examples.SpotWeldCell.abb_energy import work
+from examples.SpotWeldCell.abb_reference_rrt import metrics, plan_reference_cell
+from examples.SpotWeldCell.abb_pass_through import approve_a_junction
+from examples.SpotWeldCell.abb_space_time import plan_cell
 
 
 def test_same_scene_comparison_measures_waiting_and_estimated_drive_energy():

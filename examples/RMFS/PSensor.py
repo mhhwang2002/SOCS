@@ -13,7 +13,7 @@ class PSensor(DEVSph):
             "run_key": None, "reported_clearances": set(),
         })
         self.stop_on_collision = stop_on_collision
-        self.add_input_ports("?motion_plan", "?collision")
+        self.add_input_ports("?motion_plan", "?collision", "?collided")
         self.add_output_ports("!sense", "!Collision")
         self.add_phase("Idle", inf, initial=True)
         self.add_phase("Sensing", lambda m: max(
@@ -41,6 +41,8 @@ class PSensor(DEVSph):
     def delta_x(self, event):
         if event is None:
             return False
+        if event.port == "?collided":
+            event = PortValue("?collision", event.value)
         if event.port == "?collision" and not self.stop_on_collision:
             return False
         return super().delta_x(event)

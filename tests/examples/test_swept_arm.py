@@ -1,8 +1,8 @@
 from math import pi, sqrt
 
-from examples.SingleArmCell.motion import forward_kinematics
-from examples.SingleArmCell.swept_arm import segment_sweep, waypoint_sweeps
-from examples.SingleArmCell.trajectory import JointTrajectory
+from examples.SpotWeldCell.motion import forward_kinematics
+from examples.SpotWeldCell.swept_arm import segment_sweep, waypoint_sweeps
+from examples.SpotWeldCell.trajectory import JointTrajectory
 from socs.spatial import AABB, OBB
 
 

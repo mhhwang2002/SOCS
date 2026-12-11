@@ -62,9 +62,9 @@ def create_articulated_scene(viewer, trace, release, profile_reports=False, traj
                              *, coupled_plan=False):
     from panda3d.core import Point3
 
-    from examples.SingleArmCell.motion import LINK_LENGTH, PART_HEIGHT, TOOL_OFFSET, forward_kinematics
-    from examples.SingleArmCell.cell_geometry import DUAL_OBSTACLES
-    from examples.SingleArmCell.sweep_view import sweep_wireframe
+    from examples.SpotWeldCell.motion import LINK_LENGTH, PART_HEIGHT, TOOL_OFFSET, forward_kinematics
+    from examples.SpotWeldCell.cell_geometry import DUAL_OBSTACLES
+    from examples.SpotWeldCell.sweep_view import sweep_wireframe
 
     from .articulated import arm_reservations, arm_subsweeps, arm_trajectories
     from .profile_sensor import PROFILE

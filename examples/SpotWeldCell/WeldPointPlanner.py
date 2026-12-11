@@ -1,6 +1,7 @@
 """Search one robot's weld postures on the opening fixture."""
 
 from argparse import ArgumentParser
+from bisect import bisect_right
 from dataclasses import dataclass
 from functools import cache, cached_property
 from graphlib import CycleError, TopologicalSorter
@@ -225,8 +226,25 @@ def sweep_bounds(sweep):
 
 
 def sweeps_intersect(left, right):
-    return any(a.intersects(b) and p.intersects(q)
-               for a, p in sweep_bounds(left) for b, q in sweep_bounds(right))
+    starts, boxes = sweep_x_index(right)
+    for bounds, box in sweep_bounds(left):
+        x0, y0, z0 = bounds.lower
+        x1, y1, z1 = bounds.upper
+        limit = bisect_right(starts, x1)
+        for i in range(limit):
+            x_high, y_low, y_high, z_low, z_high, other = boxes[i]
+            if x0 <= x_high and y0 <= y_high and y_low <= y1 and z0 <= z_high and z_low <= z1:
+                if box.intersects(other):
+                    return True
+    return False
+
+
+@cache
+def sweep_x_index(sweep):
+    ordered = sorted(sweep_bounds(sweep), key=lambda item: item[0].lower[0])
+    return (tuple(bounds.lower[0] for bounds, _ in ordered),
+            tuple((bounds.upper[0], bounds.lower[1], bounds.upper[1],
+                   bounds.lower[2], bounds.upper[2], box) for bounds, box in ordered))
 
 
 def intersecting_welds(a, b):

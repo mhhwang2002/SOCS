@@ -6,6 +6,7 @@ from .DEVSph import DEVSph
 from .DEVSphPetriNet import DEVSphPetriNet
 from .DEVSPetriNet import DEVSPetriNet
 from .CoupledDEVS import CoupledDEVS
+from .CollisionCheckingCoupledDEVS import CollisionCheckingCoupledDEVS
 
 __all__ = [
     "NamedObj",
@@ -16,4 +17,5 @@ __all__ = [
     "DEVSphPetriNet",
     "DEVSPetriNet",
     "CoupledDEVS",
+    "CollisionCheckingCoupledDEVS",
 ]

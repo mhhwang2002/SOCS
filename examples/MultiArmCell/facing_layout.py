@@ -7,7 +7,7 @@ from pathlib import Path
 from socs.visual3D.panda_viewer import Panda3DViewer
 from socs.visualization.state import VisualStateBuffer
 
-from examples.SingleArmCell.motion import LINK_LENGTH, PART_HEIGHT, TOOL_OFFSET, arm_joints, forward_kinematics
+from examples.SpotWeldCell.motion import LINK_LENGTH, PART_HEIGHT, TOOL_OFFSET, arm_joints, forward_kinematics
 
 from .viewer import COLORS
 

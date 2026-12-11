@@ -1,6 +1,6 @@
 import pytest
 
-from examples.SingleArmCell.abb_space_time import SPACING, plan_cell, scene
+from examples.SpotWeldCell.abb_space_time import SPACING, plan_cell, scene
 
 
 def test_abb_space_time_search_replays_three_placements_and_empty_returns():

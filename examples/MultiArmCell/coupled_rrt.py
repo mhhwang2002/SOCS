@@ -11,10 +11,10 @@ from socs.devs.TESEngin import TESEnginBase
 from socs.devs.TESBase import PortValue
 from socs.spatial import AABB, OBB
 
-from examples.SingleArmCell.cell_geometry import ARM_OFFSETS, DUAL_OBSTACLES, FIXTURE_CENTER, FIXTURE_SIZE
-from examples.SingleArmCell.moveit_bridge import transfer_endpoints
-from examples.SingleArmCell.swept_arm import segment_sweep
-from examples.SingleArmCell.trajectory import JointTrajectory
+from examples.SpotWeldCell.cell_geometry import ARM_OFFSETS, DUAL_OBSTACLES, FIXTURE_CENTER, FIXTURE_SIZE
+from examples.SpotWeldCell.moveit_bridge import transfer_endpoints
+from examples.SpotWeldCell.swept_arm import segment_sweep
+from examples.SpotWeldCell.trajectory import JointTrajectory
 
 from .__main__ import Arm
 from .profile_sensor import PROFILE
@@ -128,19 +128,22 @@ class Tree:
         return tuple(reversed(path))
 
 
-def rrt_connect(start, goal, edge_free, *, seed=7, iterations=2500, step=0.30):
+def rrt_connect(start, goal, edge_free, *, seed=7, iterations=2500, step=0.30, limits=None, guides=()):
     if not edge_free(start, start) or not edge_free(goal, goal):
         raise ValueError("The coupled start or goal is in collision.")
     if edge_free(start, goal):
         return start, goal
     rng = Random(seed)
-    arm_count = len(start) // len(JOINT_LIMITS)
-    limits = JOINT_LIMITS * arm_count
+    arm_count = len(start) // len(JOINT_LIMITS) if limits is None else 0
+    if limits is None:
+        limits = JOINT_LIMITS * arm_count
     start_tree, goal_tree = Tree(start), Tree(goal)
     first, second = start_tree, goal_tree
     for _ in range(iterations):
         if rng.random() < 0.12:
             target = second.nodes[0]
+        elif guides and rng.random() < 0.55:
+            target = rng.choice(guides)
         elif arm_count > 2 and rng.random() < 0.45:
             # The repeated stations admit coordinated motions. Sample these
             # alongside unrestricted points in the full joint space.
@@ -228,7 +231,7 @@ def replay(arms):
 
 def plan_facing(seed=7):
     """Plan two coupled transfers around an incompatible simultaneous goal."""
-    from examples.SingleArmCell.motion import PART_HEIGHT, joint_angles
+    from examples.SpotWeldCell.motion import PART_HEIGHT, joint_angles
 
     from .facing_layout import FIXTURE_CENTER, FIXTURE_SIZE, STATIONS, TABLE_CENTER, TABLE_SIZE, tool_in_arm_frame
 

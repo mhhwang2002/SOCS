@@ -1,6 +1,6 @@
 import pytest
 
-from examples.SingleArmCell.abb_yield_order import demo, demo_sweep_overlaps, end_time
+from examples.SpotWeldCell.abb_yield_order import demo, demo_sweep_overlaps, end_time
 
 
 def test_both_yield_directions_replay_and_the_faster_direction_wins():

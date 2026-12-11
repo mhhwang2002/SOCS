@@ -64,7 +64,7 @@ class MRobot(DEVSph):
         self.turn_profiles = ((_YAW_ACCELERATION, _YAW_ACCELERATION, _EMPTY_YAW_SPEED),
                               (_YAW_ACCELERATION, _YAW_ACCELERATION, _LOADED_YAW_SPEED)) if turn_profiles is None else turn_profiles
         self.clearance_points = tuple(clearance_points)
-        self.add_input_ports("?command", "?collision", "?lift", "?lower", "?orient",
+        self.add_input_ports("?command", "?collision", "?collided", "?lift", "?lower", "?orient",
                              "?extend_motion")
         self.add_output_ports(
             "!motion_plan", "!arrived", "!rotation_started", "!rotation_finished",
@@ -207,6 +207,8 @@ class MRobot(DEVSph):
             return self.delta_cont(self.time_elapsed())
         if event is not None and event.port == '?extend_motion':
             return self.receive_extension(event.value)
+        if event is not None and event.port == "?collided":
+            event = PortValue("?collision", event.value)
         if event is not None and event.port == "?collision":
             self._variable.collision_active = True
             self._variable.collision_partners = event.value
