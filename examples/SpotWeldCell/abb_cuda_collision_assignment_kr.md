@@ -29,6 +29,14 @@ python -m examples.SpotWeldCell.rrt_fixture_demo
 
 ## 성능 비교
 
+[배치 예제](rrt_collision_batch_demo.py)는 ABB 용접 접근점을 바꿔가며 독립적인 RRT-Connect 계획을 실행하고, 그 과정에서 실제로 발생한 후보 구간을 수집한다. 아래 명령으로 CPU 기준값을 얻을 수 있다.
+
+```powershell
+python -m examples.SpotWeldCell.rrt_collision_batch_demo
+```
+
+CUDA 검사기를 연결할 때는 `--backend 모듈명:팩토리함수명`을 추가한다. 팩토리 함수는 `FixtureScene`을 받아 장면을 한 번 업로드한 뒤, `check(q_from, q_to)` 함수를 반환한다. 이 함수는 구간별 판정값을 호스트에서 읽을 수 있는 형태로 반환해야 한다. 배치 예제는 CPU와 백엔드 결과가 다르면 재현에 필요한 두 관절 자세를 출력한다.
+
 - 배치 크기 `1, 16, 64, 256, 1024`에서 CPU와 GPU에 같은 구간 목록을 사용한다.
 - 장면 초기 업로드 시간, GPU 커널 실행 시간, 구간 요청 전송부터 결과 수신까지의 전체 시간을 구분한다. 배치 지연과 초당 검사 구간 수도 기록한다.
 - 워밍업 후 반복 측정한 중앙값을 보고한다. CPU·GPU 모델, CUDA 버전, 수치 정밀도와 CPU 캐시 사용 여부를 명시한다. 기존 CPU 캐시를 사용하는 결과도 포함한다.
