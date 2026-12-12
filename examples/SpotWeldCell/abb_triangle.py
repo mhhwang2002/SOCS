@@ -8,16 +8,19 @@ from pathlib import Path
 from socs.devs import CoupledDEVS, DEVSph
 from socs.devs.TESBase import PortValue
 from socs.spatial import AABB, CollisionDetector, OBB, Sweep, SweepReservationManager
+from socs.robots.serial_arm import JointRobot
+from socs.robots.serial_arm.abb_irb120 import (
+    SIM_ACCELERATION_LIMITS as SIM_ACCELERATION_LIMITS,
+    SPEED_LIMITS as SPEED_LIMITS,
+    SPEED_LIMITS_DEG_S as SPEED_LIMITS_DEG_S,
+)
+from socs.robots.serial_arm.joint_profile import plan_profiles
 
-from .abb_irb120_demo import SIM_ACCELERATION_LIMITS, SPEED_LIMITS_DEG_S
 from .abb_inspection import PAYLOAD, PICK, PLACE, SCANNED, inspection_path
 from .abb_stacking import STAGES, stack_jobs
-from .joint_profile import plan_profiles
-from .robot_devs import JointRobot
 from .six_axis_demo import WAYPOINTS_DEG
 
 ASSET = Path(__file__).with_name("assets") / "abb_irb120" / "geometry.json"
-SPEED_LIMITS = tuple(map(radians, SPEED_LIMITS_DEG_S))
 GRIPPER = (
     ("flange adapter", (.009, 0, 0), (.018, .064, .064)),
     ("gripper body", (.0415, 0, 0), (.047, .094, .048)),

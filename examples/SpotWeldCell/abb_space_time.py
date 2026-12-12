@@ -4,12 +4,15 @@ from dataclasses import dataclass
 from functools import lru_cache
 from itertools import combinations
 from json import loads
-from math import hypot, radians
+from math import hypot
 
 from socs.devs import CoupledDEVS, DEVSph
 from socs.devs.TESEngin import TESEnginBase
 from socs.devs.TESBase import PortValue
 from socs.planning import DevsRollout, SpaceTimeRRT, TimedNode
+from socs.robots.serial_arm import JointRobot
+from socs.robots.serial_arm.abb_irb120 import JOINT_LIMITS as JOINT_LIMITS
+from socs.robots.serial_arm.joint_profile import plan_profiles
 from socs.spatial import AABB
 
 from .abb_inspection import PART_OFFSET, PICK_HEIGHT, TRAY_ANGLE, TRAY_RADIUS, tool_down, tray_center
@@ -17,15 +20,10 @@ from .abb_stacking import STACK_TABLE_TOP, stack_height
 from .abb_triangle import (
     ASSET, SPEED_LIMITS, SIM_ACCELERATION_LIMITS, bases, local_link_boxes, robot_boxes,
 )
-from .joint_profile import plan_profiles
-from .robot_devs import JointRobot
 
 SPACING = .78
 CHECK_INTERVAL = .04
 SETTLE = .025
-JOINT_LIMITS = tuple((radians(lo), radians(hi)) for lo, hi in (
-    (-165, 165), (-110, 110), (-110, 70), (-160, 160), (-120, 120), (-400, 400),
-))
 
 
 @dataclass(frozen=True)

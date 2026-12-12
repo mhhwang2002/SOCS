@@ -3,8 +3,7 @@
 from math import cos, radians, sin
 
 from socs.devs.TESBase import PortValue
-
-from .robot_devs import JointRobot
+from socs.robots.serial_arm import JointRobot
 
 WAYPOINTS_DEG = (
     (0.0, (-40, 25, -65, 0, 30, 0)),

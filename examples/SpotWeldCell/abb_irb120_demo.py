@@ -2,20 +2,20 @@
 
 import argparse
 import json
-from math import radians
+
+from socs.robots.serial_arm.abb_irb120 import (
+    SIM_ACCELERATION_LIMITS as SIM_ACCELERATION_LIMITS,
+    SPEED_LIMITS,
+    SPEED_LIMITS_DEG_S as SPEED_LIMITS_DEG_S,
+)
 
 from .six_axis_demo import replay
-
-# ABB 3HAC035960-001, revision W, section 1.8.3.
-SPEED_LIMITS_DEG_S = (250, 250, 250, 320, 320, 420)
-# Shared demo assumption for ramping and braking, in rad/s².
-SIM_ACCELERATION_LIMITS = (5.0,) * 6
 
 
 def trace(stop_at=None, *, sample_rate=60):
     """Sample exact DEVS events plus the poses between them."""
     robot, events = replay(
-        stop_at, speed_limits=tuple(map(radians, SPEED_LIMITS_DEG_S)),
+        stop_at, speed_limits=SPEED_LIMITS,
         acceleration_limits=SIM_ACCELERATION_LIMITS,
     )
     frames = []
