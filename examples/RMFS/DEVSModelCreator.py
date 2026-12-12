@@ -6,8 +6,7 @@ from functools import partial
 from pathlib import Path as FilePath
 
 from .model import RMFS
-from .MRobot import MRobot
-from .PSensor import PSensor
+from socs.robots.mobile import MRobot, PSensor
 from .RMFSController import RMFSController
 from .OrderGenerator import OrderGenerator
 from socs.spatial import Path

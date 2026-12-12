@@ -1,8 +1,7 @@
 """Build one controller and one physical MRobot/PSensor pair per object."""
 
 from .GridPath import CONTROL_POINTS
-from .MRobot import MRobot
-from .PSensor import PSensor
+from socs.robots.mobile import MRobot, PSensor
 from .RMFSController import RMFSController
 from .TrafficManager import TrafficManager
 from .model import RMFS

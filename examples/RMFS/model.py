@@ -4,8 +4,7 @@ from math import inf
 
 from socs.devs import CollisionCheckingCoupledDEVS, DEVSph
 
-from .MRobot import MRobot
-from .PSensor import PSensor
+from socs.robots.mobile import MRobot, PSensor
 
 
 class RMFS(CollisionCheckingCoupledDEVS):
