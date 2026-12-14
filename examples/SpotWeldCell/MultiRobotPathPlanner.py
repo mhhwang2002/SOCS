@@ -6,10 +6,10 @@ from itertools import accumulate, pairwise, product
 from math import ceil, dist
 from random import Random
 
+from socs.planning import rrt_connect
 from socs.spatial import Sweep
 from socs.spatial.polyhedral_sweep import sweeps_may_intersect
 
-from ..MultiArmCell.coupled_rrt import rrt_connect
 from .ClearWeldPlan import transfer_samples
 from .WeldPointPlanner import FRAME_INTERVAL, TRANSFER_STEPS, motion_cost, sweeps_intersect
 from .WeldSweptGeometry import WeldPolyhedralSweeper

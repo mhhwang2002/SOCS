@@ -1,5 +1,32 @@
 # Single-arm MoveIt 2 bridge
 
+## Batched RRT-Connect transfers with one, two, and four ABB arms
+
+Run the configuration-space transfer comparison from the repository root.
+
+~~~powershell
+python -m pip install -e ".[collision-cuda]"
+python -m examples.SpotWeldCell.batched_rrt_demo --robots 1 2 4 --seeds 10 --batch-size 4
+~~~
+
+- One arm uses the ABB raised-clamp detour and original STL link meshes.
+- Two arms use the existing narrowed A–D door cell. Both arms approach their first weld from home.
+- Four arms use the existing A–B–C–D door cell. The target uses the original first-approach poses at 0.6 s for A and C, and 1.2 s for B and D. These values select joint configurations; time is not an RRT state.
+
+The door cases use the existing reduced link meshes, open welding-gun geometry, and sheet and fixtures. Only contact between an arm base and its own mounting support is excluded. All three direct transfers are blocked in the benchmark. Both planners use the same Warp GPU forward kinematics and triangle checker, CPU nearest-neighbor search, 0.00625 rad maximum joint sample spacing, and 2,500-sample budget. Timing ends at the first connected path, before the finer Warp verification at 0.003125 rad.
+
+## Moving box with 500 ms and 1,000 ms planning cutoffs
+
+With the Warp CUDA dependency installed, run from the repository root.
+
+```powershell
+python -m examples.SpotWeldCell.moving_obstacle_demo --robots 1 2 4 --seeds 10
+```
+
+The same transfers use a 40 mm box that moves 80 mm along X and back every two seconds. The box starts at the same phase for both deadlines for each seed. Warp checks the original stationary meshes against robot triangles and the full box sweep against robot link OBBs. Search uses Batched RRT-Connect with batch size 4, CPU nearest neighbors, and GPU FK. Search and fine Warp validation at 0.003125 rad count toward the deadline. Scene setup and kernel warm-up occur before timing.
+
+The benchmark discards late results after the current collision query returns. The per-seed results record any elapsed-time overrun. After timing ends, a second Warp probe replays each returned path with the box at its time-dependent position, including the planning wait at the start pose. The simulated execution uses piecewise-linear joint motion at up to 25% of the per-joint ABB speed limits, sampled at intervals of at most 20 ms and 0.003125 rad. This test assumes a known periodic motion and a fixed swept envelope throughout execution.
+
 ## A–D spot-weld replay
 
 ```powershell

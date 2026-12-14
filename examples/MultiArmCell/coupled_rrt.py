@@ -2,13 +2,14 @@
 
 import argparse
 from itertools import combinations
-from math import ceil, dist, inf
-from random import Random
+from math import ceil, inf
 from time import perf_counter
 
 from socs.devs.CoupledDEVS import CoupledDEVS
 from socs.devs.TESEngin import TESEnginBase
 from socs.devs.TESBase import PortValue
+from socs.planning import rrt_connect as plan_joint_path
+from socs.planning.rrt_connect import interpolate
 from socs.spatial import AABB, OBB
 
 from examples.SpotWeldCell.cell_geometry import ARM_OFFSETS, DUAL_OBSTACLES, FIXTURE_CENTER, FIXTURE_SIZE
@@ -35,13 +36,7 @@ def workcell_obstacles(offsets):
     )
 
 
-def interpolate(start, end, fraction):
-    return tuple(a + fraction * (b - a) for a, b in zip(start, end, strict=True))
-
-
-def aabb(center, size):
-    return AABB(tuple(c - s / 2 for c, s in zip(center, size)),
-                tuple(c + s / 2 for c, s in zip(center, size)))
+aabb = AABB.from_center_size
 
 
 def box_bounds(box):
@@ -101,82 +96,19 @@ class CellCollision:
         return self.edge_free(start, middle) and self.edge_free(middle, end)
 
 
-class Tree:
-    def __init__(self, root):
-        self.nodes = [root]
-        self.parents = [-1]
-
-    def extend(self, target, edge_free, step):
-        index = min(range(len(self.nodes)), key=lambda i: dist(self.nodes[i], target))
-        start = self.nodes[index]
-        gap = dist(start, target)
-        if gap == 0:
-            return index, True
-        reached = gap <= step
-        end = target if reached else interpolate(start, target, step / gap)
-        if not edge_free(start, end):
-            return None, False
-        self.nodes.append(end)
-        self.parents.append(index)
-        return len(self.nodes) - 1, reached
-
-    def path_to(self, index):
-        path = []
-        while index != -1:
-            path.append(self.nodes[index])
-            index = self.parents[index]
-        return tuple(reversed(path))
-
-
 def rrt_connect(start, goal, edge_free, *, seed=7, iterations=2500, step=0.30, limits=None, guides=()):
-    if not edge_free(start, start) or not edge_free(goal, goal):
-        raise ValueError("The coupled start or goal is in collision.")
-    if edge_free(start, goal):
-        return start, goal
-    rng = Random(seed)
+    """Apply the schematic cell's sampling policy to the shared planner."""
     arm_count = len(start) // len(JOINT_LIMITS) if limits is None else 0
     if limits is None:
         limits = JOINT_LIMITS * arm_count
-    start_tree, goal_tree = Tree(start), Tree(goal)
-    first, second = start_tree, goal_tree
-    for _ in range(iterations):
-        if rng.random() < 0.12:
-            target = second.nodes[0]
-        elif guides and rng.random() < 0.55:
-            target = rng.choice(guides)
-        elif arm_count > 2 and rng.random() < 0.45:
-            # The repeated stations admit coordinated motions. Sample these
-            # alongside unrestricted points in the full joint space.
-            target = tuple(rng.uniform(lo, hi) for lo, hi in JOINT_LIMITS) * arm_count
-        else:
-            target = tuple(rng.uniform(lo, hi) for lo, hi in limits)
-        index, _ = first.extend(target, edge_free, step)
-        if index is not None:
-            target = first.nodes[index]
-            while True:
-                other, connected = second.extend(target, edge_free, step)
-                if other is None:
-                    break
-                if connected:
-                    left, right = first.path_to(index), second.path_to(other)
-                    if first is goal_tree:
-                        left, right = right, left
-                    path = left + tuple(reversed(right[:-1]))
-                    return shortcut(path, edge_free)
-        first, second = second, first
-    raise RuntimeError(f"No coupled path found within {iterations} RRT iterations.")
 
+    def sample_coordinated(rng):
+        if arm_count > 2 and rng.random() < 0.45:
+            return tuple(rng.uniform(lo, hi) for lo, hi in JOINT_LIMITS) * arm_count
+        return None
 
-def shortcut(path, edge_free):
-    result = [path[0]]
-    index = 0
-    while index < len(path) - 1:
-        following = len(path) - 1
-        while following > index + 1 and not edge_free(path[index], path[following]):
-            following -= 1
-        result.append(path[following])
-        index = following
-    return tuple(result)
+    return plan_joint_path(start, goal, edge_free, limits=limits, seed=seed,
+                           iterations=iterations, step=step, guides=guides, sample_target=sample_coordinated)
 
 
 def timed_ticks(path):

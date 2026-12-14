@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "length_unit": "m",
+  "angle_unit": "rad",
+  "cases": [
+    {
+      "id": "two_arms_shared_workspace",
+      "robots": [
+        {
+          "id": "left", "base": [-1, 0, 0],
+          "links": [{"id": "left.forearm", "parent": null, "pivot": [0, 0, 0], "box": {"center": [0.65, 0, 0], "half": [0.65, 0.08, 0.08]}}]
+        },
+        {
+          "id": "right", "base": [1, 0, 0],
+          "links": [{"id": "right.forearm", "parent": null, "pivot": [0, 0, 0], "box": {"center": [0.65, 0, 0], "half": [0.65, 0.08, 0.08]}}]
+        }
+      ],
+      "obstacles": [{"id": "fixture", "box": {"center": [0.25, 0, 0], "half": [0.12, 0.12, 0.12]}}],
+      "poses": [
+        {"id": "clear", "yaw": {"left.forearm": 1.5707963267948966, "right.forearm": 1.5707963267948966}, "expected": {"leaf_bounding_volumes": [], "triangles": []}},
+        {"id": "shared_workspace", "yaw": {"right.forearm": 3.141592653589793}, "expected": {"leaf_bounding_volumes": [["fixture", "left.forearm"], ["fixture", "right.forearm"], ["left.forearm", "right.forearm"]], "triangles": [["fixture", "left.forearm"], ["fixture", "right.forearm"], ["left.forearm", "right.forearm"]]}}
+      ]
+    },
+    {
+      "id": "narrow_shelf",
+      "robots": [
+        {
+          "id": "arm", "base": [0, 0, 0],
+          "links": [{"id": "arm.probe", "parent": null, "pivot": [0, 0, 0], "box": {"center": [0.65, 0, 0], "half": [0.65, 0.08, 0.08]}}]
+        }
+      ],
+      "obstacles": [
+        {"id": "shelf.left", "box": {"center": [0.95, 0.20, 0], "half": [0.45, 0.06, 0.20]}},
+        {"id": "shelf.right", "box": {"center": [0.95, -0.20, 0], "half": [0.45, 0.06, 0.20]}}
+      ],
+      "poses": [
+        {"id": "centered", "yaw": {}, "expected": {"leaf_bounding_volumes": [], "triangles": []}},
+        {"id": "left_wall", "yaw": {"arm.probe": 0.18}, "expected": {"leaf_bounding_volumes": [["arm.probe", "shelf.left"]], "triangles": [["arm.probe", "shelf.left"]]}},
+        {"id": "right_wall", "yaw": {"arm.probe": -0.18}, "expected": {"leaf_bounding_volumes": [["arm.probe", "shelf.right"]], "triangles": [["arm.probe", "shelf.right"]]}}
+      ]
+    },
+    {
+      "id": "folded_chain",
+      "robots": [
+        {
+          "id": "chain", "base": [0, 0, 0],
+          "links": [
+            {"id": "chain.base_link", "parent": null, "pivot": [0, 0, 0], "box": {"center": [0.5, 0, 0], "half": [0.55, 0.08, 0.08]}},
+            {"id": "chain.middle", "parent": "chain.base_link", "pivot": [1, 0, 0], "box": {"center": [0.5, 0, 0], "half": [0.55, 0.08, 0.08]}},
+            {"id": "chain.tip", "parent": "chain.middle", "pivot": [1, 0, 0], "box": {"center": [0.5, 0, 0], "half": [0.55, 0.08, 0.08]}}
+          ]
+        }
+      ],
+      "obstacles": [],
+      "poses": [
+        {"id": "adjacent_only", "yaw": {}, "expected": {"leaf_bounding_volumes": [], "triangles": []}},
+        {"id": "folded", "yaw": {"chain.middle": 3.141592653589793}, "expected": {"leaf_bounding_volumes": [["chain.base_link", "chain.tip"]], "triangles": [["chain.base_link", "chain.tip"]]}}
+      ]
+    },
+    {
+      "id": "overlapping_bounds_disjoint_triangles",
+      "robots": [
+        {
+          "id": "arm", "base": [0, 0, 0],
+          "links": [
+            {"id": "arm.plate", "parent": null, "pivot": [0, 0, 0], "box": {"center": [1, 1, 0], "half": [1, 1, 0.01]}, "triangle": [[0, 0, 0], [2, 0, 0], [0, 2, 0]]}
+          ]
+        }
+      ],
+      "obstacles": [
+        {"id": "plate", "box": {"center": [1.6, 1.6, 0], "half": [0.4, 0.4, 0.01]}, "triangle": [[2, 2, 0], [1.2, 2, 0], [2, 1.2, 0]]}
+      ],
+      "poses": [
+        {"id": "disjoint_surfaces", "yaw": {}, "expected": {"leaf_bounding_volumes": [["arm.plate", "plate"]], "triangles": []}},
+        {"id": "disjoint_bounds", "yaw": {"arm.plate": 3.141592653589793}, "expected": {"leaf_bounding_volumes": [], "triangles": []}}
+      ]
+    }
+  ]
+}

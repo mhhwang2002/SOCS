@@ -33,3 +33,35 @@ Remove the environment variable with
 `Remove-Item Env:SOCS_RMFS_CUDA_LIBRARY` to return to CPU execution. Small
 collision batches can take longer on CUDA due to data transfers and kernel
 launches.
+
+## CUDA batch simulation
+
+`socs.devs.batch.simulate_batch` runs independent replications of one
+autonomous, deterministic, finite-state DEVS model. Each CUDA thread runs one
+replication in event order. The table indices identify states, and each
+entry gives the state's time advance or the destination of its internal
+transition. Use `float("inf")` for a passive state.
+
+Install with `python -m pip install -e ".[cuda]"` for CUDA 13 on a system with
+a compatible NVIDIA driver. See the [CuPy installation guide](https://docs.cupy.dev/en/stable/install.html).
+If CuPy cannot find the CUDA headers or NVRTC on Windows with a wheel-based
+installation, set `CUDA_PATH` to the `nvidia/cu13` directory under the active
+environment's `site-packages` and add its `bin/x86_64` directory to `PATH`.
+
+```python
+from socs.devs.batch import simulate_batch
+
+results = simulate_batch(
+    time_advances=[1.0, 2.0, float("inf")],
+    next_states=[1, 2, 2],
+    initial_states=[0, 1, 2] * 4096,
+    end_time=10.0,
+    backend="cuda",
+)
+```
+
+Use `backend="cpu"` (the default) to run the same tables without CUDA. Each
+result contains the final state, event count, next scheduled event time, and
+whether the event limit stopped the run early. The time boundary is exclusive,
+as in `TESEnginBase`. This API handles internal transitions and summary
+results. Use `TESEnginBase` for external inputs, coupled models, and event output.

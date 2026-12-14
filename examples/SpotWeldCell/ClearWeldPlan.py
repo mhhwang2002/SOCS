@@ -6,9 +6,9 @@ from functools import cache
 from itertools import pairwise, product
 from math import ceil, degrees, inf, isfinite
 
+from socs.planning import rrt_connect
 from socs.spatial import OBB
 
-from ..MultiArmCell.coupled_rrt import rrt_connect
 from .WeldPointPlanner import EDGES, WeldPointPlanner, motion_cost, sweeps_intersect
 from .WeldSweptGeometry import WeldPolyhedralSweeper
 from .abb_space_time import JOINT_LIMITS

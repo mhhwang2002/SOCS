@@ -7,7 +7,7 @@ from random import Random
 from statistics import median
 from time import perf_counter
 
-from examples.MultiArmCell.coupled_rrt import rrt_connect
+from socs.planning import rrt_connect
 from socs.robots.serial_arm.abb_irb120 import JOINT_LIMITS
 
 from .abb_inspection import tool_down

@@ -17,6 +17,13 @@ class AABB:
     lower: Vector
     upper: Vector
 
+    @classmethod
+    def from_center_size(cls, center, size):
+        """Construct axis-aligned bounds from a center and full side lengths."""
+        axes = tuple((value, side / 2) for value, side in zip(center, size, strict=True))
+        return cls(tuple(value - half for value, half in axes),
+                   tuple(value + half for value, half in axes))
+
     def __post_init__(self):
         object.__setattr__(self, "lower", _vector(self.lower))
         object.__setattr__(self, "upper", _vector(self.upper))

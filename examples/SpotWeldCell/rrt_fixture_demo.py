@@ -8,10 +8,10 @@ from math import ceil, radians
 from pathlib import Path
 from time import perf_counter
 
+from socs.planning import rrt_connect
+from socs.planning.rrt_connect import interpolate
 from socs.robots.serial_arm.abb_irb120 import JOINT_LIMITS
-from socs.spatial import OBB
-
-from examples.MultiArmCell.coupled_rrt import aabb, interpolate, rrt_connect
+from socs.spatial import AABB, OBB
 
 from .abb_inspection import tool_down
 from .abb_triangle import ASSET, local_link_boxes, robot_boxes, transform
@@ -39,7 +39,7 @@ class FixtureScene:
         self.joints = geometry["joints"]
         self.links = local_link_boxes(geometry)
         self.specs = (FIXTURE, CLAMPS[scenario])
-        self.obstacles = tuple(aabb(center, size) for _, center, size in self.specs)
+        self.obstacles = tuple(AABB.from_center_size(center, size) for _, center, size in self.specs)
         self.edge_checks = 0
         self.pose_free = lru_cache(maxsize=8192)(self._pose_free)
 

@@ -10,6 +10,7 @@ from time import perf_counter
 
 from socs.devs import CollisionCheckingCoupledDEVS, DEVSph
 from socs.devs.TESBase import PortValue
+from socs.planning import rrt_connect
 from socs.spatial import Sweep
 from socs.spatial.sweep import any_sweep_intersection
 
@@ -18,7 +19,6 @@ from .MultiRobotPathPlanner import MultiRobotPathPlanner, occupancy, timed_trans
 from .WeldPointPlanner import EDGES, FRAME_INTERVAL, JAW_STEPS, WELD_DWELL_STEPS, WeldPointPlanner, sweeps_intersect
 from .WeldSweptGeometry import WeldPolyhedralSweeper
 from .abb_space_time import JOINT_LIMITS
-from ..MultiArmCell.coupled_rrt import rrt_connect
 
 
 COLLISION_SAMPLE_TICKS = .25  # A quarter of the 20 ms motion tick.
