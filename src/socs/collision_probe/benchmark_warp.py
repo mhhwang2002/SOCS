@@ -13,22 +13,22 @@ from .benchmark_mesh import abb_input, panda_input
 
 def measure(scene, poses, device, rounds):
     gpu = WarpCollisionProbe(scene, device=device)
-    actual = gpu.check_transform_batch(poses, "triangles")
+    actual = gpu.check_transform_batch(poses)
     results = []
     for size in (1, 16, 64, 256):
         samples = {"warp_end_to_end": [], "warp_device_resident": []}
         for round_index in range(rounds):
             start = round_index * len(poses) // rounds
             batch = [poses[(start + offset) % len(poses)] for offset in range(size)]
-            transforms = gpu._prepare(batch, boxes=False)
+            transforms = gpu._prepare(batch)
             hits = gpu._buffers(len(batch))
             wp.synchronize_device(device)
             for key in samples:
                 timer = perf_counter()
                 if key == "warp_end_to_end":
-                    gpu.check_transform_batch(batch, "triangles")
+                    gpu.check_transform_batch(batch)
                 else:
-                    gpu._launch(transforms, hits, boxes=False, first_only=False)
+                    gpu._launch(transforms, hits)
                     wp.synchronize_device(device)
                 samples[key].append((perf_counter() - timer) * 1e6)
         results.append({"batch": size, "medianBatchUs": {key: median(values) for key, values in samples.items()}})

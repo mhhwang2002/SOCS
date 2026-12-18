@@ -8,10 +8,10 @@ from pathlib import Path
 from statistics import median
 from time import perf_counter
 
-from socs.collision_probe import create_collision_probe
+from socs.collision_probe import BVH_BOUNDS, create_collision_probe
 from socs.collision_probe.benchmark_mesh import abb_input, box_item, mesh_item
 from socs.collision_probe.kinematics import KinematicFrame, KinematicModel
-from socs.planning import BatchedRRTConnect, rrt_connect
+from socs.planning import BatchedRRTConnect, SerialRRTConnect
 from socs.planning.rrt_connect import interpolate
 from socs.robots.serial_arm.abb_irb120 import JOINT_LIMITS
 
@@ -88,12 +88,12 @@ def _verify_path(probe, path, resolution):
     for start, end in pairwise(path):
         steps = max(1, ceil(max(abs(b - a) for a, b in zip(start, end, strict=True)) / resolution))
         poses.extend(interpolate(start, end, i / steps) for i in range(steps + 1))
-    return not any(probe.check_joint_batch(poses, "triangles", "first_detection"))
+    return not any(probe.check_joint_batch(poses))
 
 
 def _paired_summary(trials):
     passed = {method: {trial["seed"]: trial for trial in trials
-                       if trial["planner"] == method and trial["warpRefinedValid"]}
+                       if trial["planner"] == method and trial["refinedValid"]}
               for method in ("serial", "batched")}
     seeds = sorted(passed["serial"].keys() & passed["batched"].keys())
     paired = {"seeds": seeds}
@@ -105,15 +105,16 @@ def _paired_summary(trials):
     return paired
 
 
-def compare(robots, seeds, batch_size, iterations, resolution=EDGE_RESOLUTION):
+def compare(robots, seeds, batch_size, iterations, resolution=EDGE_RESOLUTION, *, bvh_bounds="aabb"):
     seeds = tuple(seeds)
     scene, model, start, goal = _case(robots)
-    probe = create_collision_probe(scene, kinematics=model, collision_block_dim=512)
-    endpoints = probe.check_joint_batch((start, goal), "triangles")
+    probe = create_collision_probe(scene, kinematics=model, collision_block_dim=512, bvh_bounds=bvh_bounds)
+    endpoints = probe.check_joint_batch((start, goal))
     if any(endpoints):
         raise ValueError(f"{scene['id']} has a colliding endpoint: {endpoints}")
     limits = JOINT_LIMITS * robots
     planner = BatchedRRTConnect(probe, limits=limits, batch_size=batch_size, edge_resolution=resolution)
+    serial = SerialRRTConnect(probe, limits=limits, edge_resolution=resolution)
     straight_free = planner.edge_free(start, goal)
     trials = []
     for seed in seeds:
@@ -121,11 +122,8 @@ def compare(robots, seeds, batch_size, iterations, resolution=EDGE_RESOLUTION):
         for method in methods:
             before = perf_counter()
             try:
-                if method == "serial":
-                    path = rrt_connect(start, goal, planner.edge_free, limits=limits, seed=seed,
-                                       iterations=iterations, shortcut_path=False)
-                else:
-                    path = planner.solve(start, goal, seed=seed, iterations=iterations, shortcut_path=False)
+                selected = serial if method == "serial" else planner
+                path = selected.solve(start, goal, seed=seed, iterations=iterations, shortcut_path=False)
             except RuntimeError as error:
                 if not str(error).startswith("No path found within "):
                     raise
@@ -134,14 +132,14 @@ def compare(robots, seeds, batch_size, iterations, resolution=EDGE_RESOLUTION):
             trials.append({
                 "seed": seed, "planner": method, "ms": elapsed_ms, "found": bool(path),
                 "waypoints": len(path), "lengthRad": sum(dist(a, b) for a, b in pairwise(path)) if path else None,
-                "warpRefinedValid": _verify_path(probe, path, resolution / 2) if path else False,
+                "refinedValid": _verify_path(probe, path, resolution / 2) if path else False,
             })
     summary = {}
     for method in ("serial", "batched"):
         successes = [trial for trial in trials if trial["planner"] == method and trial["found"]]
         summary[method] = {
             "found": len(successes),
-            "warpRefinedValid": sum(trial["warpRefinedValid"] for trial in successes),
+            "refinedValid": sum(trial["refinedValid"] for trial in successes),
             "medianMs": median(trial["ms"] for trial in successes) if successes else None,
             "medianLengthRad": median(trial["lengthRad"] for trial in successes) if successes else None,
         }
@@ -149,7 +147,7 @@ def compare(robots, seeds, batch_size, iterations, resolution=EDGE_RESOLUTION):
             "goalApproachSeconds": scene.get("goalApproachSeconds"),
             "batchSize": batch_size, "seeds": list(seeds), "iterations": iterations,
             "edgeResolutionRad": resolution, "refinedResolutionRad": resolution / 2,
-            "device": probe.device.name, "collisionBlockDim": probe.collision_block_dim,
+            "device": probe.device.name, "bvhBounds": bvh_bounds, "collisionBlockDim": probe.collision_block_dim,
             "summary": summary, "pairedRefined": _paired_summary(trials), "trials": trials}
 
 
@@ -161,15 +159,13 @@ def main():
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--iterations", type=int, default=2500)
     parser.add_argument("--resolution", type=float, default=EDGE_RESOLUTION, help="Maximum joint sample spacing in radians.")
+    parser.add_argument("--bvh-bounds", choices=BVH_BOUNDS, default="aabb")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if min(args.seeds, args.batch_size, args.iterations) < 1:
         parser.error("Use positive counts for seeds, batch size, and iterations.")
-    import warp as wp
-
-    wp.config.log_level = wp.LOG_ERROR
     results = [compare(robots, range(args.seed, args.seed + args.seeds), args.batch_size,
-                       args.iterations, args.resolution)
+                       args.iterations, args.resolution, bvh_bounds=args.bvh_bounds)
                for robots in args.robots]
     output = dumps(results, indent=2)
     if args.output:

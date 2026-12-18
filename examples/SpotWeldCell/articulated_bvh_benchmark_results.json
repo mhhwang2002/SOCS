@@ -1,0 +1,414 @@
+[
+  {
+    "scene": "abb_1_layout",
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "poses": 5,
+    "rounds": 15,
+    "bounds": "aabb",
+    "flatMedianMs": 0.6500000017695129,
+    "articulatedMedianMs": 0.6658000056631863,
+    "speedup": 0.9762691442486015,
+    "eligiblePosePairs": 215,
+    "flatPosePairs": 77,
+    "articulatedPosePairs": 77,
+    "flatTriangleTasks": 430100,
+    "articulatedTriangleTasks": 430100,
+    "collisionPoses": 5,
+    "collisionPairs": 15,
+    "pairsByPose": [
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link4",
+          "bunny.1"
+        ],
+        [
+          "abb1.link5",
+          "bunny.1"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ],
+        [
+          "abb1.link4",
+          "dragon.1"
+        ],
+        [
+          "abb1.link5",
+          "dragon.1"
+        ],
+        [
+          "abb1.link6",
+          "dragon.1"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ],
+        [
+          "abb1.link3",
+          "bunny.2"
+        ],
+        [
+          "abb1.link4",
+          "bunny.2"
+        ],
+        [
+          "abb1.link5",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ],
+        [
+          "abb1.link4",
+          "dragon.2"
+        ],
+        [
+          "abb1.link5",
+          "dragon.2"
+        ],
+        [
+          "abb1.link6",
+          "dragon.2"
+        ]
+      ]
+    ],
+    "samplesMs": {
+      "flat": [
+        0.6952999974600971,
+        0.665400002617389,
+        0.6743999838363379,
+        0.6782000127714127,
+        0.6500000017695129,
+        0.6194000015966594,
+        0.6495999987237155,
+        0.6473000103142112,
+        0.6516999856103212,
+        0.6527999939862639,
+        0.6202000076882541,
+        0.6350000039674342,
+        0.6463000026997179,
+        0.7072000007610768,
+        0.6200000061653554
+      ],
+      "articulated": [
+        0.6941000174265355,
+        0.686999992467463,
+        0.671599991619587,
+        0.7318999851122499,
+        0.662900012684986,
+        0.651500013191253,
+        0.6658000056631863,
+        0.669100001687184,
+        0.6800999981351197,
+        0.6747999868821353,
+        0.6613000005017966,
+        0.6331999902613461,
+        0.6603999936487526,
+        0.6597999890800565,
+        0.6570999976247549
+      ]
+    }
+  },
+  {
+    "scene": "abb_10_layout",
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "poses": 5,
+    "rounds": 15,
+    "bounds": "aabb",
+    "flatMedianMs": 0.27630000840872526,
+    "articulatedMedianMs": 0.245299976086244,
+    "speedup": 1.1263760103734461,
+    "eligiblePosePairs": 11775,
+    "flatPosePairs": 140,
+    "articulatedPosePairs": 140,
+    "flatTriangleTasks": 513020,
+    "articulatedTriangleTasks": 513020,
+    "collisionPoses": 0,
+    "collisionPairs": 0,
+    "pairsByPose": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "samplesMs": {
+      "flat": [
+        0.842099980218336,
+        0.22799998987466097,
+        0.22330001229420304,
+        0.21669999114237726,
+        0.21860000560991466,
+        0.27630000840872526,
+        0.21880000713281333,
+        0.3487000067252666,
+        0.33599999733269215,
+        0.21769999875687063,
+        0.3384999872650951,
+        0.21830000332556665,
+        0.3383000148460269,
+        0.3364000003784895,
+        0.3395999956410378
+      ],
+      "articulated": [
+        0.30250000418163836,
+        0.25579999783076346,
+        0.245299976086244,
+        0.24090000079013407,
+        0.24449999909847975,
+        0.2381000085733831,
+        0.37819999852217734,
+        0.36029997863806784,
+        0.3598000039346516,
+        0.24029999622143805,
+        0.35930000012740493,
+        0.239099987084046,
+        0.24350002058781683,
+        0.23669999791309237,
+        0.3617999900598079
+      ]
+    }
+  },
+  {
+    "scene": "panda_1_layout",
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "poses": 5,
+    "rounds": 15,
+    "bounds": "aabb",
+    "flatMedianMs": 1.5082000172697008,
+    "articulatedMedianMs": 1.509299996541813,
+    "speedup": 0.9992711990494716,
+    "eligiblePosePairs": 445,
+    "flatPosePairs": 75,
+    "articulatedPosePairs": 75,
+    "flatTriangleTasks": 15984,
+    "articulatedTriangleTasks": 15984,
+    "collisionPoses": 4,
+    "collisionPairs": 17,
+    "pairsByPose": [
+      [],
+      [
+        [
+          "bunny.1",
+          "panda1.panda_hand"
+        ],
+        [
+          "bunny.1",
+          "panda1.panda_link5"
+        ],
+        [
+          "bunny.1",
+          "panda1.panda_link6"
+        ]
+      ],
+      [
+        [
+          "dragon.1",
+          "panda1.panda_hand"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link4"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link5"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link6"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link7"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_rightfinger"
+        ]
+      ],
+      [
+        [
+          "bunny.2",
+          "panda1.panda_hand"
+        ],
+        [
+          "bunny.2",
+          "panda1.panda_link5"
+        ]
+      ],
+      [
+        [
+          "dragon.2",
+          "panda1.panda_hand"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_leftfinger"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_link4"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_link5"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_link6"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_rightfinger"
+        ]
+      ]
+    ],
+    "samplesMs": {
+      "flat": [
+        9.857900004135445,
+        1.6297000111080706,
+        1.6157000209204853,
+        1.4810000138822943,
+        1.4796000032220036,
+        1.5082000172697008,
+        1.4614000101573765,
+        1.6133000026457012,
+        1.4512999914586544,
+        1.6159999941010028,
+        1.5247999981511384,
+        1.447199989343062,
+        1.5422000142280012,
+        1.4839000068604946,
+        1.4657999854534864
+      ],
+      "articulated": [
+        1.655400003073737,
+        1.646199991228059,
+        1.6751000075601041,
+        1.6138000064529479,
+        1.49940000846982,
+        1.4992999786045402,
+        1.4980999985709786,
+        1.512099988758564,
+        1.4971999917179346,
+        1.5032000083010644,
+        1.501299993833527,
+        1.5081999881658703,
+        1.6250000044237822,
+        1.52009999146685,
+        1.509299996541813
+      ]
+    }
+  },
+  {
+    "scene": "panda_10_layout",
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "poses": 5,
+    "rounds": 15,
+    "bounds": "aabb",
+    "flatMedianMs": 0.4659999976865947,
+    "articulatedMedianMs": 0.5154999962542206,
+    "speedup": 0.903976723710363,
+    "eligiblePosePairs": 29475,
+    "flatPosePairs": 649,
+    "articulatedPosePairs": 649,
+    "flatTriangleTasks": 128988,
+    "articulatedTriangleTasks": 128988,
+    "collisionPoses": 3,
+    "collisionPairs": 8,
+    "pairsByPose": [
+      [
+        [
+          "panda2.panda_link5",
+          "panda3.panda_hand"
+        ],
+        [
+          "panda4.panda_link5",
+          "panda5.panda_hand"
+        ],
+        [
+          "panda6.panda_hand",
+          "panda7.panda_link5"
+        ],
+        [
+          "panda8.panda_hand",
+          "panda9.panda_link5"
+        ]
+      ],
+      [],
+      [
+        [
+          "panda2.panda_link5",
+          "panda3.panda_hand"
+        ],
+        [
+          "panda4.panda_link5",
+          "panda5.panda_hand"
+        ]
+      ],
+      [
+        [
+          "panda6.panda_hand",
+          "panda7.panda_link5"
+        ],
+        [
+          "panda8.panda_hand",
+          "panda9.panda_link5"
+        ]
+      ],
+      []
+    ],
+    "samplesMs": {
+      "flat": [
+        0.5117999971844256,
+        0.4659999976865947,
+        0.4592000041157007,
+        0.47619998804293573,
+        0.46239999937824905,
+        0.4461999924387783,
+        0.45930000487715006,
+        0.4917999904137105,
+        0.4683000151999295,
+        0.4785000055562705,
+        5.033599998569116,
+        0.539999979082495,
+        0.44299999717622995,
+        0.4455000162124634,
+        0.44639999396167696
+      ],
+      "articulated": [
+        0.5117999971844256,
+        0.503200019011274,
+        0.5059000104665756,
+        0.5172000091988593,
+        0.5033000197727233,
+        0.58230001013726,
+        0.5154999962542206,
+        0.5177999846637249,
+        0.52299999515526,
+        0.5163999740034342,
+        0.512500002514571,
+        0.5185000190977007,
+        0.49890001537278295,
+        0.519599998369813,
+        0.4963999963365495
+      ]
+    }
+  }
+]

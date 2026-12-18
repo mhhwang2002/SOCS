@@ -8,12 +8,12 @@ from statistics import median, quantiles
 from time import perf_counter
 from unittest.mock import patch
 
-import warp as wp
+import cupy as cp
 
-from socs.planning import BatchedRRTConnect, rrt_connect
+from socs.planning import BatchedRRTConnect, SerialRRTConnect
 from socs.planning.rrt_connect import _Tree, interpolate
 from socs.robots.serial_arm.abb_irb120 import JOINT_LIMITS
-from . import create_collision_probe
+from . import BVH_BOUNDS, create_collision_probe
 from .benchmark_mesh import abb_input
 
 
@@ -37,17 +37,20 @@ def _verify_path(probe, path, resolution):
         largest_delta = max(abs(b - a) for a, b in zip(start, end, strict=True))
         segments = max(1, ceil(largest_delta / resolution))
         samples.extend(interpolate(start, end, i / segments) for i in range(segments + 1))
-    return not any(probe.check_joint_batch(samples, "triangles", "first_detection"))
+    return not any(probe.check_joint_batch(samples))
 
 
 def _trial(probe, start, goal, variant, seed, iterations, resolution):
     batch, connect, nearest, nearest_threads = variant
     counted = _CountQueries(probe)
-    planner = BatchedRRTConnect(
-        counted, limits=JOINT_LIMITS, batch_size=batch or 1, edge_resolution=resolution,
-        batch_connect=connect == "batched", nearest_backend=nearest,
-        nearest_block_dim=nearest_threads if nearest_threads is not None else 64,
-    )
+    if batch is None:
+        planner = SerialRRTConnect(counted, limits=JOINT_LIMITS, edge_resolution=resolution)
+    else:
+        planner = BatchedRRTConnect(
+            counted, limits=JOINT_LIMITS, batch_size=batch, edge_resolution=resolution,
+            batch_connect=connect == "batched", nearest_backend=nearest,
+            nearest_block_dim=nearest_threads if nearest_threads is not None else 64,
+        )
     nearest_seconds = 0.0
     nearest_queries = 0
     nearest_calls = 0
@@ -65,11 +68,7 @@ def _trial(probe, start, goal, variant, seed, iterations, resolution):
     with patch.object(_Tree, "nearest", timed_nearest):
         before = perf_counter()
         try:
-            if batch is None:
-                path = rrt_connect(start, goal, planner.edge_free, limits=JOINT_LIMITS,
-                                   seed=seed, iterations=iterations, shortcut_path=False)
-            else:
-                path = planner.solve(start, goal, seed=seed, iterations=iterations, shortcut_path=False)
+            path = planner.solve(start, goal, seed=seed, iterations=iterations, shortcut_path=False)
         except RuntimeError as error:
             if not str(error).startswith("No path found within "):
                 raise
@@ -89,7 +88,7 @@ def _trial(probe, start, goal, variant, seed, iterations, resolution):
             "lengthRad": sum(dist(a, b) for a, b in zip(path, path[1:])),
             "waypoints": len(path),
             "pathSha256": sha256(repr(path).encode()).hexdigest(),
-            "warpRefinedValid": _verify_path(probe, path, resolution / 2),
+            "refinedValid": _verify_path(probe, path, resolution / 2),
         })
     return result
 
@@ -100,7 +99,7 @@ def _summarize(trials):
         "batch": trials[0]["batch"], "connect": trials[0]["connect"], "nearest": trials[0]["nearest"],
         "nearestBlockDim": trials[0]["nearestBlockDim"],
         "successes": len(successful), "trials": len(trials),
-        "warpRefinedValid": sum(trial["warpRefinedValid"] for trial in successful),
+        "refinedValid": sum(trial["refinedValid"] for trial in successful),
     }
     if successful:
         times = [trial["elapsedMs"] for trial in successful]
@@ -118,12 +117,12 @@ def _summarize(trials):
 
 
 def measure(seeds, batches, iterations, connect_modes=("batched",), nearest_backends=("cpu",), *,
-            nearest_threads=(64,), fk_threads=256, collision_threads=256):
+            nearest_threads=(64,), fk_threads=256, collision_threads=256, bvh_bounds="aabb"):
     resolution = 0.025
     scene, _, model, joint_angles = abb_input(True, with_kinematics=True)
     start, goal = joint_angles[0], joint_angles[-1]
     probe = create_collision_probe(scene, kinematics=model, fk_block_dim=fk_threads,
-                                   collision_block_dim=collision_threads)
+                                   collision_block_dim=collision_threads, bvh_bounds=bvh_bounds)
     warmup = BatchedRRTConnect(probe, limits=JOINT_LIMITS, edge_resolution=resolution)
     if warmup.edges_free(((start, start), (goal, goal), (start, goal))) != (True, True, False):
         raise RuntimeError("Benchmark requires clear endpoints and a blocked direct edge.")
@@ -149,7 +148,7 @@ def measure(seeds, batches, iterations, connect_modes=("batched",), nearest_back
             trial = _trial(probe, start, goal, variant, seed, iterations, resolution)
             trials[variant].append(trial)
     return {
-        "scene": scene["id"], "device": probe.device.name, "warp": wp.__version__,
+        "scene": scene["id"], "device": probe.device.name, "cupy": cp.__version__, "bvhBounds": bvh_bounds,
         "fkBlockDim": fk_threads, "collisionBlockDim": collision_threads,
         "edgeResolutionRad": resolution, "refinedResolutionRad": resolution / 2,
         "iterations": iterations, "seeds": list(seeds),
@@ -168,6 +167,7 @@ def main():
     parser.add_argument("--nearest", choices=("cpu", "gpu", "both"), default="cpu")
     parser.add_argument("--nearest-threads", type=int, nargs="+", default=(64,))
     parser.add_argument("--fk-threads", type=int, default=256)
+    parser.add_argument("--bvh-bounds", choices=BVH_BOUNDS, default="aabb")
     parser.add_argument("--collision-threads", type=int, default=256)
     args = parser.parse_args()
     if min(args.seeds, args.iterations, *args.batches) < 1 or len(set(args.batches)) != len(args.batches):
@@ -175,13 +175,12 @@ def main():
     block_dims = (*args.nearest_threads, args.fk_threads, args.collision_threads)
     if min(block_dims) < 1 or max(block_dims) > 1024 or len(set(args.nearest_threads)) != len(args.nearest_threads):
         parser.error("Use block dimensions from 1 to 1024 and unique nearest-neighbor sizes.")
-    wp.config.log_level = wp.LOG_ERROR
     seeds = range(args.seed, args.seed + args.seeds)
     connect_modes = ("serial", "batched") if args.connect == "both" else (args.connect,)
     nearest_backends = ("cpu", "gpu") if args.nearest == "both" else (args.nearest,)
     print(json.dumps(measure(
         seeds, args.batches, args.iterations, connect_modes, nearest_backends,
-        nearest_threads=args.nearest_threads, fk_threads=args.fk_threads, collision_threads=args.collision_threads,
+        nearest_threads=args.nearest_threads, fk_threads=args.fk_threads, collision_threads=args.collision_threads, bvh_bounds=args.bvh_bounds,
     ), indent=2))
 
 

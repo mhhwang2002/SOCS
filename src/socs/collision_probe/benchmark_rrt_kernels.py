@@ -1,4 +1,4 @@
-"""Sweep Warp FK and collision launch sizes on the ABB clamp."""
+"""Profile the legacy Warp reference kernels on the ABB clamp."""
 
 from argparse import ArgumentParser
 from hashlib import sha256
@@ -10,7 +10,7 @@ import warp as wp
 
 from socs.planning import BatchedRRTConnect
 from socs.robots.serial_arm.abb_irb120 import JOINT_LIMITS
-from . import create_collision_probe
+from .warp_probe import WarpCollisionProbe
 from .benchmark_mesh import abb_input
 from .benchmark_rrt import _summarize, _trial
 
@@ -20,8 +20,8 @@ _RESOLUTION = 0.025
 _VARIANT = (_BATCH, "batched", "cpu", None)
 _KERNELS = {
     "fk": ("forward_kinematics",),
-    "relative": ("relative_boxes", "relative_meshes"),
-    "collision": ("intersect_box_pairs", "intersect_mesh_pairs"),
+    "relative": ("relative_meshes",),
+    "collision": ("intersect_mesh_pairs",),
 }
 
 
@@ -50,7 +50,7 @@ def measure(fk_sizes, collision_sizes, seeds, iterations):
     probes, planners = {}, {}
     for fk, collision in variants:
         key = fk, collision
-        probe = create_collision_probe(scene, kinematics=model, fk_block_dim=fk, collision_block_dim=collision)
+        probe = WarpCollisionProbe(scene, kinematics=model, fk_block_dim=fk, collision_block_dim=collision)
         planner = BatchedRRTConnect(probe, limits=JOINT_LIMITS, batch_size=_BATCH, edge_resolution=_RESOLUTION)
         if planner.edges_free(((start, start), (goal, goal), (start, goal))) != (True, True, False):
             raise RuntimeError("Benchmark requires clear endpoints and a blocked direct edge.")

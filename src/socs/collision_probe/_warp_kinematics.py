@@ -63,19 +63,6 @@ def relative_frame(
 
 
 @wp.kernel(enable_backward=False)
-def relative_boxes(
-    pairs: wp.array[wp.vec2i], mapping: wp.array[int],
-    rotations: wp.array2d[wp.mat33d], origins: wp.array2d[wp.vec3d],
-    static_rotations: wp.array[wp.mat33d], static_origins: wp.array[wp.vec3d],
-    output_rotations: wp.array2d[wp.mat33d], output_origins: wp.array2d[wp.vec3d],
-):
-    pose, pair = wp.tid()
-    rotation, origin = relative_frame(pose, pairs[pair], mapping, rotations, origins, static_rotations, static_origins)
-    output_rotations[pose, pair] = rotation
-    output_origins[pose, pair] = origin
-
-
-@wp.kernel(enable_backward=False)
 def relative_meshes(
     pairs: wp.array[wp.vec2i], mapping: wp.array[int],
     rotations: wp.array2d[wp.mat33d], origins: wp.array2d[wp.vec3d],
@@ -122,12 +109,12 @@ class WarpKinematics:
                       block_dim=self.block_dim, device=self.device)
         return rotations, origins
 
-    def relative_transforms(self, angles, pairs, *, boxes):
+    def relative_transforms(self, angles, pairs):
         rotations, origins = self.world_frames(angles)
         shape = (len(angles), len(pairs))
-        result_rotation = wp.empty(shape, dtype=wp.mat33d if boxes else wp.mat33, device=self.device)
-        result_origin = wp.empty(shape, dtype=wp.vec3d if boxes else wp.vec3, device=self.device)
-        wp.launch(relative_boxes if boxes else relative_meshes, shape,
+        result_rotation = wp.empty(shape, dtype=wp.mat33, device=self.device)
+        result_origin = wp.empty(shape, dtype=wp.vec3, device=self.device)
+        wp.launch(relative_meshes, shape,
                   inputs=[pairs, self.mapping, rotations, origins, self.static_rotations, self.static_origins],
                   outputs=[result_rotation, result_origin], block_dim=self.block_dim, device=self.device)
         return result_rotation, result_origin

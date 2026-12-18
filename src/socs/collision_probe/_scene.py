@@ -21,13 +21,6 @@ def scene_pairs(scene):
     return links, obstacles, sorted(pair for pair in candidates if pair not in excluded)
 
 
-def check_modes(accuracy_mode, stop_mode):
-    if accuracy_mode not in ("leaf_bounding_volumes", "triangles"):
-        raise ValueError(f"Unknown collision accuracy mode: {accuracy_mode!r}")
-    if stop_mode not in ("first_detection", "all_detection"):
-        raise ValueError(f"Unknown collision stop mode: {stop_mode!r}")
-
-
 def check_transforms(transforms, link_ids):
     if transforms.keys() != link_ids:
         missing = sorted(link_ids - transforms.keys())

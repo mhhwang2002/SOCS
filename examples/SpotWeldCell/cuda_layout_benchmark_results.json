@@ -1,0 +1,2178 @@
+[
+  {
+    "layout": "abb_1_layout",
+    "robot": "ABB IRB 120",
+    "arms": 1,
+    "bounds": "aabb",
+    "stop_mode": "first_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 1.0910000128205866,
+    "colliding_poses": 5,
+    "returned_pairs": 5,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      1.121000008424744,
+      0.9815999947022647,
+      1.1129000049550086,
+      1.1137000110466033,
+      1.0226999875158072,
+      1.0913999867625535,
+      1.0161999962292612,
+      0.9817999962251633,
+      1.0910000128205866,
+      1.130599994212389,
+      1.0754000104498118,
+      1.180999999633059,
+      1.217999990331009,
+      1.0172000038437545,
+      1.0306999902240932
+    ],
+    "pairs_by_pose": [
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link4",
+          "bunny.1"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ]
+      ]
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "abb_1_layout",
+    "robot": "ABB IRB 120",
+    "arms": 1,
+    "bounds": "aabb",
+    "stop_mode": "all_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 0.7482999935746193,
+    "colliding_poses": 5,
+    "returned_pairs": 15,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      0.7581999816466123,
+      0.7616000075358897,
+      0.8580999856349081,
+      0.7473999867215753,
+      0.7427000091411173,
+      0.7294999959412962,
+      0.7348000071942806,
+      0.7350999803747982,
+      0.7517999911215156,
+      0.7764999754726887,
+      0.7619999814778566,
+      0.7341000018641353,
+      0.7336999988183379,
+      0.7482999935746193,
+      0.7504000095650554
+    ],
+    "pairs_by_pose": [
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link4",
+          "bunny.1"
+        ],
+        [
+          "abb1.link5",
+          "bunny.1"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ],
+        [
+          "abb1.link4",
+          "dragon.1"
+        ],
+        [
+          "abb1.link5",
+          "dragon.1"
+        ],
+        [
+          "abb1.link6",
+          "dragon.1"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ],
+        [
+          "abb1.link3",
+          "bunny.2"
+        ],
+        [
+          "abb1.link4",
+          "bunny.2"
+        ],
+        [
+          "abb1.link5",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ],
+        [
+          "abb1.link4",
+          "dragon.2"
+        ],
+        [
+          "abb1.link5",
+          "dragon.2"
+        ],
+        [
+          "abb1.link6",
+          "dragon.2"
+        ]
+      ]
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "abb_1_layout",
+    "robot": "ABB IRB 120",
+    "arms": 1,
+    "bounds": "obb",
+    "stop_mode": "first_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 2.293800003826618,
+    "colliding_poses": 5,
+    "returned_pairs": 5,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      2.233400009572506,
+      2.6172000216320157,
+      2.269600023282692,
+      2.2237999946810305,
+      2.2859000018797815,
+      2.293800003826618,
+      2.2292000066954643,
+      2.3985000152606517,
+      2.288799994857982,
+      2.429000014672056,
+      2.2664999996777624,
+      2.332800009753555,
+      2.4227999965660274,
+      2.3695999989286065,
+      2.68320000031963
+    ],
+    "pairs_by_pose": [
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link4",
+          "bunny.1"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ]
+      ]
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "abb_1_layout",
+    "robot": "ABB IRB 120",
+    "arms": 1,
+    "bounds": "obb",
+    "stop_mode": "all_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 1.9818000146187842,
+    "colliding_poses": 5,
+    "returned_pairs": 15,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      1.9818000146187842,
+      1.9254999933764338,
+      1.9845000060740858,
+      1.9003000052180141,
+      2.2785000037401915,
+      2.077599987387657,
+      2.1363999985624105,
+      1.9457000016700476,
+      2.058499987469986,
+      2.1068000060040504,
+      1.965899980859831,
+      1.9140999938827008,
+      1.8717999919317663,
+      1.8771000031847507,
+      2.1459999843500555
+    ],
+    "pairs_by_pose": [
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link4",
+          "bunny.1"
+        ],
+        [
+          "abb1.link5",
+          "bunny.1"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ],
+        [
+          "abb1.link4",
+          "dragon.1"
+        ],
+        [
+          "abb1.link5",
+          "dragon.1"
+        ],
+        [
+          "abb1.link6",
+          "dragon.1"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ],
+        [
+          "abb1.link3",
+          "bunny.2"
+        ],
+        [
+          "abb1.link4",
+          "bunny.2"
+        ],
+        [
+          "abb1.link5",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ],
+        [
+          "abb1.link4",
+          "dragon.2"
+        ],
+        [
+          "abb1.link5",
+          "dragon.2"
+        ],
+        [
+          "abb1.link6",
+          "dragon.2"
+        ]
+      ]
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "abb_1_layout",
+    "robot": "ABB IRB 120",
+    "arms": 1,
+    "bounds": "sphere",
+    "stop_mode": "first_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 1.3204000133555382,
+    "colliding_poses": 5,
+    "returned_pairs": 5,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      1.2873999949079007,
+      1.342500007012859,
+      1.3266000023577362,
+      1.2996000004932284,
+      1.317800022661686,
+      1.3598999939858913,
+      1.3571000017691404,
+      1.1706000077538192,
+      1.3922999787610024,
+      1.2962000037077814,
+      1.3204000133555382,
+      1.3384000048972666,
+      1.3304000021889806,
+      1.0432999988552183,
+      1.2172999850008637
+    ],
+    "pairs_by_pose": [
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link4",
+          "bunny.1"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ]
+      ]
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "abb_1_layout",
+    "robot": "ABB IRB 120",
+    "arms": 1,
+    "bounds": "sphere",
+    "stop_mode": "all_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 0.9738000226207078,
+    "colliding_poses": 5,
+    "returned_pairs": 15,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      1.0002999915741384,
+      0.9853000228758901,
+      0.9886999905575067,
+      0.9918000141624361,
+      0.9040000149980187,
+      0.9151999838650227,
+      0.9054999973159283,
+      0.9054000256583095,
+      0.902900006622076,
+      0.8680000028107315,
+      1.0193000198341906,
+      0.9738000226207078,
+      0.996499991742894,
+      1.003899989882484,
+      0.9067000064533204
+    ],
+    "pairs_by_pose": [
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link4",
+          "bunny.1"
+        ],
+        [
+          "abb1.link5",
+          "bunny.1"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ],
+        [
+          "abb1.link4",
+          "dragon.1"
+        ],
+        [
+          "abb1.link5",
+          "dragon.1"
+        ],
+        [
+          "abb1.link6",
+          "dragon.1"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ],
+        [
+          "abb1.link3",
+          "bunny.2"
+        ],
+        [
+          "abb1.link4",
+          "bunny.2"
+        ],
+        [
+          "abb1.link5",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ],
+        [
+          "abb1.link4",
+          "dragon.2"
+        ],
+        [
+          "abb1.link5",
+          "dragon.2"
+        ],
+        [
+          "abb1.link6",
+          "dragon.2"
+        ]
+      ]
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "abb_1_layout",
+    "robot": "ABB IRB 120",
+    "arms": 1,
+    "bounds": "26-dop",
+    "stop_mode": "first_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 2.814200008288026,
+    "colliding_poses": 5,
+    "returned_pairs": 5,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      2.900000021327287,
+      2.817300002789125,
+      2.818300010403618,
+      2.791599981719628,
+      2.814200008288026,
+      2.7753000031225383,
+      2.7268999838270247,
+      2.942299994174391,
+      2.7166999934706837,
+      2.8495999868027866,
+      2.8264999855309725,
+      2.7176000003237277,
+      2.726600010646507,
+      2.855500002624467,
+      2.8018000011797994
+    ],
+    "pairs_by_pose": [
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link4",
+          "bunny.1"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ]
+      ]
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "abb_1_layout",
+    "robot": "ABB IRB 120",
+    "arms": 1,
+    "bounds": "26-dop",
+    "stop_mode": "all_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 2.546499978052452,
+    "colliding_poses": 5,
+    "returned_pairs": 15,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      2.624100015964359,
+      2.514099993277341,
+      2.4947999918367714,
+      2.558600011980161,
+      2.584800007753074,
+      2.3927000002004206,
+      2.4683999945409596,
+      2.5132999871857464,
+      2.546499978052452,
+      2.735899994149804,
+      2.462900010868907,
+      2.6319999888073653,
+      2.602900000056252,
+      2.5578000058885664,
+      2.484199998434633
+    ],
+    "pairs_by_pose": [
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link4",
+          "bunny.1"
+        ],
+        [
+          "abb1.link5",
+          "bunny.1"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ],
+        [
+          "abb1.link4",
+          "dragon.1"
+        ],
+        [
+          "abb1.link5",
+          "dragon.1"
+        ],
+        [
+          "abb1.link6",
+          "dragon.1"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ],
+        [
+          "abb1.link3",
+          "bunny.2"
+        ],
+        [
+          "abb1.link4",
+          "bunny.2"
+        ],
+        [
+          "abb1.link5",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ],
+        [
+          "abb1.link4",
+          "dragon.2"
+        ],
+        [
+          "abb1.link5",
+          "dragon.2"
+        ],
+        [
+          "abb1.link6",
+          "dragon.2"
+        ]
+      ]
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "abb_10_layout",
+    "robot": "ABB IRB 120",
+    "arms": 10,
+    "bounds": "aabb",
+    "stop_mode": "first_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 18.623199983267114,
+    "colliding_poses": 0,
+    "returned_pairs": 0,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      25.967099994886667,
+      25.966199988033623,
+      25.976000004447997,
+      21.137500007171184,
+      18.790799978887662,
+      18.565599981229752,
+      18.64619998377748,
+      18.60000001033768,
+      18.614200002048165,
+      18.532399990363047,
+      18.623199983267114,
+      18.584599980385974,
+      18.688200012547895,
+      18.535600014729425,
+      18.53630002005957
+    ],
+    "pairs_by_pose": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "abb_10_layout",
+    "robot": "ABB IRB 120",
+    "arms": 10,
+    "bounds": "aabb",
+    "stop_mode": "all_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 2.3250000085681677,
+    "colliding_poses": 0,
+    "returned_pairs": 0,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      22.30420001433231,
+      22.39130000816658,
+      22.57669999380596,
+      22.92660000966862,
+      2.5120999780483544,
+      2.3250000085681677,
+      2.318399987416342,
+      2.278100000694394,
+      2.3034000187180936,
+      2.258699998492375,
+      2.3996999952942133,
+      2.2843999904580414,
+      2.4084000033326447,
+      2.3021000088192523,
+      2.255999977933243
+    ],
+    "pairs_by_pose": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "abb_10_layout",
+    "robot": "ABB IRB 120",
+    "arms": 10,
+    "bounds": "obb",
+    "stop_mode": "first_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 18.562499986728653,
+    "colliding_poses": 0,
+    "returned_pairs": 0,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      22.75289999670349,
+      22.594000009121373,
+      19.752399995923042,
+      18.580000003566965,
+      18.538600008469075,
+      18.486999993911013,
+      18.497499986551702,
+      18.49950000178069,
+      18.56729999417439,
+      18.495900003472343,
+      18.562499986728653,
+      18.49619997665286,
+      18.61339999595657,
+      18.53339999797754,
+      18.59260001219809
+    ],
+    "pairs_by_pose": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "abb_10_layout",
+    "robot": "ABB IRB 120",
+    "arms": 10,
+    "bounds": "obb",
+    "stop_mode": "all_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 1.8654000014066696,
+    "colliding_poses": 0,
+    "returned_pairs": 0,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      20.482599997194484,
+      20.595099980710074,
+      1.9366999913472682,
+      1.9375999982003123,
+      1.9426000071689487,
+      1.8529999942984432,
+      1.8570999964140356,
+      1.8205999804195017,
+      1.8654000014066696,
+      1.8303999968338758,
+      1.8681999936234206,
+      1.8241000070702285,
+      1.862100005382672,
+      1.861800003098324,
+      1.8739999795798212
+    ],
+    "pairs_by_pose": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "abb_10_layout",
+    "robot": "ABB IRB 120",
+    "arms": 10,
+    "bounds": "sphere",
+    "stop_mode": "first_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 18.65459998953156,
+    "colliding_poses": 0,
+    "returned_pairs": 0,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      25.896599981933832,
+      26.034100010292605,
+      21.324100001947954,
+      18.528299988247454,
+      18.600699986563995,
+      18.539700016845018,
+      18.66060000611469,
+      18.5258999990765,
+      18.65459998953156,
+      18.61030000145547,
+      18.573999986983836,
+      18.607100006192923,
+      18.76900001661852,
+      18.69910000823438,
+      18.689499993342906
+    ],
+    "pairs_by_pose": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "abb_10_layout",
+    "robot": "ABB IRB 120",
+    "arms": 10,
+    "bounds": "sphere",
+    "stop_mode": "all_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 2.257799991639331,
+    "colliding_poses": 0,
+    "returned_pairs": 0,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      22.598099982133135,
+      22.476300015114248,
+      2.2591000015381724,
+      2.203300013206899,
+      2.2664999996777624,
+      2.19870000728406,
+      2.2566999832633883,
+      2.257799991639331,
+      2.2262999846134335,
+      2.208599995356053,
+      2.2504999942611903,
+      2.2001999896019697,
+      2.358600002480671,
+      2.264599985210225,
+      2.328299975488335
+    ],
+    "pairs_by_pose": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "abb_10_layout",
+    "robot": "ABB IRB 120",
+    "arms": 10,
+    "bounds": "26-dop",
+    "stop_mode": "first_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 18.64009999553673,
+    "colliding_poses": 0,
+    "returned_pairs": 0,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      26.06450000894256,
+      26.2732999981381,
+      26.27930001472123,
+      26.36210000491701,
+      18.71289999689907,
+      18.540499993832782,
+      18.55879998765886,
+      18.646900018211454,
+      18.620399991050363,
+      18.64009999553673,
+      18.632300023455173,
+      18.559600022854283,
+      18.650999991223216,
+      18.590799998492002,
+      18.626300006872043
+    ],
+    "pairs_by_pose": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "abb_10_layout",
+    "robot": "ABB IRB 120",
+    "arms": 10,
+    "bounds": "26-dop",
+    "stop_mode": "all_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 2.5513999862596393,
+    "colliding_poses": 0,
+    "returned_pairs": 0,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      22.68760002334602,
+      22.594900015974417,
+      22.374399995896965,
+      27.73410000372678,
+      2.625600027386099,
+      2.482099982444197,
+      2.5594999897293746,
+      2.53199998405762,
+      2.5276000087615103,
+      2.4821000115480274,
+      2.5797999987844378,
+      2.519600006053224,
+      2.531800011638552,
+      2.508200006559491,
+      2.5513999862596393
+    ],
+    "pairs_by_pose": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "panda_1_layout",
+    "robot": "Franka Panda",
+    "arms": 1,
+    "bounds": "aabb",
+    "stop_mode": "first_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 1.5561000036541373,
+    "colliding_poses": 4,
+    "returned_pairs": 4,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      1.5950999804772437,
+      1.6533000161871314,
+      1.5307000139728189,
+      1.4730000111740083,
+      1.5946999774314463,
+      1.5263000095728785,
+      1.5736999921500683,
+      1.5272000164259225,
+      1.570199994603172,
+      1.564900012454018,
+      1.6336000117007643,
+      1.5561000036541373,
+      1.4958000101614743,
+      1.489200018113479,
+      1.4968000177759677
+    ],
+    "pairs_by_pose": [
+      [],
+      [
+        [
+          "bunny.1",
+          "panda1.panda_hand"
+        ]
+      ],
+      [
+        [
+          "dragon.1",
+          "panda1.panda_hand"
+        ]
+      ],
+      [
+        [
+          "bunny.2",
+          "panda1.panda_hand"
+        ]
+      ],
+      [
+        [
+          "dragon.2",
+          "panda1.panda_hand"
+        ]
+      ]
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "panda_1_layout",
+    "robot": "Franka Panda",
+    "arms": 1,
+    "bounds": "aabb",
+    "stop_mode": "all_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 1.5096999995876104,
+    "colliding_poses": 4,
+    "returned_pairs": 17,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      1.5096999995876104,
+      1.5859999984968454,
+      1.4639000000897795,
+      1.4940999972168356,
+      1.5327000000979751,
+      1.484300009906292,
+      1.5205999952740967,
+      1.5408999752253294,
+      1.5346999862231314,
+      1.4961999841034412,
+      1.5690999862272292,
+      1.5298000071197748,
+      1.477800018619746,
+      1.4719999744556844,
+      1.4913000050000846
+    ],
+    "pairs_by_pose": [
+      [],
+      [
+        [
+          "bunny.1",
+          "panda1.panda_hand"
+        ],
+        [
+          "bunny.1",
+          "panda1.panda_link5"
+        ],
+        [
+          "bunny.1",
+          "panda1.panda_link6"
+        ]
+      ],
+      [
+        [
+          "dragon.1",
+          "panda1.panda_hand"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link4"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link5"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link6"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link7"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_rightfinger"
+        ]
+      ],
+      [
+        [
+          "bunny.2",
+          "panda1.panda_hand"
+        ],
+        [
+          "bunny.2",
+          "panda1.panda_link5"
+        ]
+      ],
+      [
+        [
+          "dragon.2",
+          "panda1.panda_hand"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_leftfinger"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_link4"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_link5"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_link6"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_rightfinger"
+        ]
+      ]
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "panda_1_layout",
+    "robot": "Franka Panda",
+    "arms": 1,
+    "bounds": "obb",
+    "stop_mode": "first_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 4.08780001453124,
+    "colliding_poses": 4,
+    "returned_pairs": 4,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      4.087000008439645,
+      4.075000004377216,
+      4.107300017494708,
+      4.205600009299815,
+      4.1009999986272305,
+      4.150799999479204,
+      4.013400000985712,
+      4.016899998532608,
+      4.08780001453124,
+      4.091399983735755,
+      4.022699984489009,
+      3.982399997767061,
+      3.9729999843984842,
+      4.128300002776086,
+      4.123399994568899
+    ],
+    "pairs_by_pose": [
+      [],
+      [
+        [
+          "bunny.1",
+          "panda1.panda_hand"
+        ]
+      ],
+      [
+        [
+          "dragon.1",
+          "panda1.panda_hand"
+        ]
+      ],
+      [
+        [
+          "bunny.2",
+          "panda1.panda_hand"
+        ]
+      ],
+      [
+        [
+          "dragon.2",
+          "panda1.panda_hand"
+        ]
+      ]
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "panda_1_layout",
+    "robot": "Franka Panda",
+    "arms": 1,
+    "bounds": "obb",
+    "stop_mode": "all_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 4.013400000985712,
+    "colliding_poses": 4,
+    "returned_pairs": 17,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      4.1065999830607325,
+      4.013400000985712,
+      4.020499996840954,
+      3.9650000107940286,
+      4.368199995951727,
+      4.564000002574176,
+      3.9103000017348677,
+      3.992200014181435,
+      3.9801000093575567,
+      4.107600019779056,
+      3.9675000007264316,
+      3.9228000096045434,
+      4.062799998791888,
+      3.9868000021670014,
+      4.0413999813608825
+    ],
+    "pairs_by_pose": [
+      [],
+      [
+        [
+          "bunny.1",
+          "panda1.panda_hand"
+        ],
+        [
+          "bunny.1",
+          "panda1.panda_link5"
+        ],
+        [
+          "bunny.1",
+          "panda1.panda_link6"
+        ]
+      ],
+      [
+        [
+          "dragon.1",
+          "panda1.panda_hand"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link4"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link5"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link6"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link7"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_rightfinger"
+        ]
+      ],
+      [
+        [
+          "bunny.2",
+          "panda1.panda_hand"
+        ],
+        [
+          "bunny.2",
+          "panda1.panda_link5"
+        ]
+      ],
+      [
+        [
+          "dragon.2",
+          "panda1.panda_hand"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_leftfinger"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_link4"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_link5"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_link6"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_rightfinger"
+        ]
+      ]
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "panda_1_layout",
+    "robot": "Franka Panda",
+    "arms": 1,
+    "bounds": "sphere",
+    "stop_mode": "first_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 1.7151999927591532,
+    "colliding_poses": 4,
+    "returned_pairs": 4,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      1.7526000156067312,
+      1.7228999931830913,
+      1.7379999917466193,
+      1.7151999927591532,
+      1.6962999943643808,
+      1.7111999914050102,
+      1.709200005279854,
+      1.6686000162735581,
+      1.7725999932736158,
+      1.956599997356534,
+      1.6955999890342355,
+      1.6362000023946166,
+      1.7789000121410936,
+      1.7414000176358968,
+      1.670500001637265
+    ],
+    "pairs_by_pose": [
+      [],
+      [
+        [
+          "bunny.1",
+          "panda1.panda_hand"
+        ]
+      ],
+      [
+        [
+          "dragon.1",
+          "panda1.panda_hand"
+        ]
+      ],
+      [
+        [
+          "bunny.2",
+          "panda1.panda_hand"
+        ]
+      ],
+      [
+        [
+          "dragon.2",
+          "panda1.panda_hand"
+        ]
+      ]
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "panda_1_layout",
+    "robot": "Franka Panda",
+    "arms": 1,
+    "bounds": "sphere",
+    "stop_mode": "all_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 1.7325000080745667,
+    "colliding_poses": 4,
+    "returned_pairs": 17,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      1.7839999927673489,
+      1.7043999978341162,
+      1.7302000196650624,
+      1.7532000201754272,
+      1.736000005621463,
+      1.6867000085767359,
+      1.7488000157754868,
+      1.6947999829426408,
+      1.7248999793082476,
+      1.7325000080745667,
+      1.694400009000674,
+      1.6855999710969627,
+      1.7616999975871295,
+      1.7582000000402331,
+      1.934700005222112
+    ],
+    "pairs_by_pose": [
+      [],
+      [
+        [
+          "bunny.1",
+          "panda1.panda_hand"
+        ],
+        [
+          "bunny.1",
+          "panda1.panda_link5"
+        ],
+        [
+          "bunny.1",
+          "panda1.panda_link6"
+        ]
+      ],
+      [
+        [
+          "dragon.1",
+          "panda1.panda_hand"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link4"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link5"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link6"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link7"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_rightfinger"
+        ]
+      ],
+      [
+        [
+          "bunny.2",
+          "panda1.panda_hand"
+        ],
+        [
+          "bunny.2",
+          "panda1.panda_link5"
+        ]
+      ],
+      [
+        [
+          "dragon.2",
+          "panda1.panda_hand"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_leftfinger"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_link4"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_link5"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_link6"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_rightfinger"
+        ]
+      ]
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "panda_1_layout",
+    "robot": "Franka Panda",
+    "arms": 1,
+    "bounds": "26-dop",
+    "stop_mode": "first_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 5.503699998371303,
+    "colliding_poses": 4,
+    "returned_pairs": 4,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      5.372999992687255,
+      5.483000015374273,
+      5.610399995930493,
+      5.48190000699833,
+      5.448899988550693,
+      5.338399991160259,
+      5.635400011669844,
+      5.525200016563758,
+      5.466599977808073,
+      5.503699998371303,
+      5.544800020288676,
+      5.619799980195239,
+      5.27160000638105,
+      5.61680001555942,
+      5.672200000844896
+    ],
+    "pairs_by_pose": [
+      [],
+      [
+        [
+          "bunny.1",
+          "panda1.panda_hand"
+        ]
+      ],
+      [
+        [
+          "dragon.1",
+          "panda1.panda_hand"
+        ]
+      ],
+      [
+        [
+          "bunny.2",
+          "panda1.panda_hand"
+        ]
+      ],
+      [
+        [
+          "dragon.2",
+          "panda1.panda_hand"
+        ]
+      ]
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "panda_1_layout",
+    "robot": "Franka Panda",
+    "arms": 1,
+    "bounds": "26-dop",
+    "stop_mode": "all_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 5.41230000089854,
+    "colliding_poses": 4,
+    "returned_pairs": 17,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      5.3906999819446355,
+      5.366000026697293,
+      5.522499996004626,
+      5.21970001864247,
+      5.19889997667633,
+      5.450199998449534,
+      5.415099993115291,
+      5.440900014946237,
+      5.6173999910242856,
+      5.3155999921727926,
+      5.41230000089854,
+      5.400900001404807,
+      5.298399977618828,
+      5.497999984072521,
+      5.510699993465096
+    ],
+    "pairs_by_pose": [
+      [],
+      [
+        [
+          "bunny.1",
+          "panda1.panda_hand"
+        ],
+        [
+          "bunny.1",
+          "panda1.panda_link5"
+        ],
+        [
+          "bunny.1",
+          "panda1.panda_link6"
+        ]
+      ],
+      [
+        [
+          "dragon.1",
+          "panda1.panda_hand"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link4"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link5"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link6"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link7"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_rightfinger"
+        ]
+      ],
+      [
+        [
+          "bunny.2",
+          "panda1.panda_hand"
+        ],
+        [
+          "bunny.2",
+          "panda1.panda_link5"
+        ]
+      ],
+      [
+        [
+          "dragon.2",
+          "panda1.panda_hand"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_leftfinger"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_link4"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_link5"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_link6"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_rightfinger"
+        ]
+      ]
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "panda_10_layout",
+    "robot": "Franka Panda",
+    "arms": 10,
+    "bounds": "aabb",
+    "stop_mode": "first_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 2.1976999996695668,
+    "colliding_poses": 3,
+    "returned_pairs": 3,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      2.225100004579872,
+      2.208899997640401,
+      2.2031999833416194,
+      2.1863000001758337,
+      2.2080000198911875,
+      2.1850999910384417,
+      2.2093000006861985,
+      2.242999995360151,
+      2.2029999818187207,
+      2.1757000067736953,
+      2.195399982156232,
+      2.181499992730096,
+      2.1861999994143844,
+      2.1976999996695668,
+      2.196200017351657
+    ],
+    "pairs_by_pose": [
+      [
+        [
+          "panda2.panda_link5",
+          "panda3.panda_hand"
+        ]
+      ],
+      [],
+      [
+        [
+          "panda2.panda_link5",
+          "panda3.panda_hand"
+        ]
+      ],
+      [
+        [
+          "panda6.panda_hand",
+          "panda7.panda_link5"
+        ]
+      ],
+      []
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "panda_10_layout",
+    "robot": "Franka Panda",
+    "arms": 10,
+    "bounds": "aabb",
+    "stop_mode": "all_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 0.607299996772781,
+    "colliding_poses": 3,
+    "returned_pairs": 8,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      0.6323999841697514,
+      0.5942999850958586,
+      0.6991999980527908,
+      0.5800999933853745,
+      0.612899981206283,
+      0.5853000038769096,
+      0.6336999940685928,
+      0.607299996772781,
+      0.58230001013726,
+      0.5668999801855534,
+      0.7042000070214272,
+      0.579200015636161,
+      0.6377999961841851,
+      0.5756000173278153,
+      0.645900028757751
+    ],
+    "pairs_by_pose": [
+      [
+        [
+          "panda2.panda_link5",
+          "panda3.panda_hand"
+        ],
+        [
+          "panda4.panda_link5",
+          "panda5.panda_hand"
+        ],
+        [
+          "panda6.panda_hand",
+          "panda7.panda_link5"
+        ],
+        [
+          "panda8.panda_hand",
+          "panda9.panda_link5"
+        ]
+      ],
+      [],
+      [
+        [
+          "panda2.panda_link5",
+          "panda3.panda_hand"
+        ],
+        [
+          "panda4.panda_link5",
+          "panda5.panda_hand"
+        ]
+      ],
+      [
+        [
+          "panda6.panda_hand",
+          "panda7.panda_link5"
+        ],
+        [
+          "panda8.panda_hand",
+          "panda9.panda_link5"
+        ]
+      ],
+      []
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "panda_10_layout",
+    "robot": "Franka Panda",
+    "arms": 10,
+    "bounds": "obb",
+    "stop_mode": "first_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 2.246999996714294,
+    "colliding_poses": 3,
+    "returned_pairs": 3,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      2.2545999963767827,
+      2.2298000112641603,
+      2.2575999901164323,
+      2.2298000112641603,
+      2.2603999823331833,
+      2.2595000045839697,
+      2.2666000004392117,
+      2.237599983345717,
+      2.246999996714294,
+      2.224600000772625,
+      2.2342999873217195,
+      2.2299000120256096,
+      2.259600005345419,
+      2.2314999951049685,
+      2.2606999846175313
+    ],
+    "pairs_by_pose": [
+      [
+        [
+          "panda2.panda_link5",
+          "panda3.panda_hand"
+        ]
+      ],
+      [],
+      [
+        [
+          "panda2.panda_link5",
+          "panda3.panda_hand"
+        ]
+      ],
+      [
+        [
+          "panda6.panda_hand",
+          "panda7.panda_link5"
+        ]
+      ],
+      []
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "panda_10_layout",
+    "robot": "Franka Panda",
+    "arms": 10,
+    "bounds": "obb",
+    "stop_mode": "all_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 0.6531999970320612,
+    "colliding_poses": 3,
+    "returned_pairs": 8,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      0.6553000130224973,
+      0.6514999840874225,
+      0.6624999805353582,
+      0.6286000134423375,
+      0.7306000043172389,
+      0.6387000030372292,
+      0.6647999980486929,
+      0.6359000108204782,
+      0.6473000103142112,
+      0.6321000109892339,
+      0.6757999944966286,
+      0.6469000072684139,
+      0.6531999970320612,
+      0.7371999963652343,
+      0.6957000005058944
+    ],
+    "pairs_by_pose": [
+      [
+        [
+          "panda2.panda_link5",
+          "panda3.panda_hand"
+        ],
+        [
+          "panda4.panda_link5",
+          "panda5.panda_hand"
+        ],
+        [
+          "panda6.panda_hand",
+          "panda7.panda_link5"
+        ],
+        [
+          "panda8.panda_hand",
+          "panda9.panda_link5"
+        ]
+      ],
+      [],
+      [
+        [
+          "panda2.panda_link5",
+          "panda3.panda_hand"
+        ],
+        [
+          "panda4.panda_link5",
+          "panda5.panda_hand"
+        ]
+      ],
+      [
+        [
+          "panda6.panda_hand",
+          "panda7.panda_link5"
+        ],
+        [
+          "panda8.panda_hand",
+          "panda9.panda_link5"
+        ]
+      ],
+      []
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "panda_10_layout",
+    "robot": "Franka Panda",
+    "arms": 10,
+    "bounds": "sphere",
+    "stop_mode": "first_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 2.1834999788552523,
+    "colliding_poses": 3,
+    "returned_pairs": 3,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      2.1927999914623797,
+      2.193799999076873,
+      2.1834999788552523,
+      2.1721000084653497,
+      2.199900016421452,
+      2.1806000149808824,
+      2.1872999786864966,
+      2.1764999837614596,
+      2.17500000144355,
+      2.1733000176027417,
+      2.168699982576072,
+      2.1991000103298575,
+      2.1973999973852187,
+      2.1979000011924654,
+      2.1747999999206513
+    ],
+    "pairs_by_pose": [
+      [
+        [
+          "panda2.panda_link5",
+          "panda3.panda_hand"
+        ]
+      ],
+      [],
+      [
+        [
+          "panda2.panda_link5",
+          "panda3.panda_hand"
+        ]
+      ],
+      [
+        [
+          "panda6.panda_hand",
+          "panda7.panda_link5"
+        ]
+      ],
+      []
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "panda_10_layout",
+    "robot": "Franka Panda",
+    "arms": 10,
+    "bounds": "sphere",
+    "stop_mode": "all_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 0.6092000112403184,
+    "colliding_poses": 3,
+    "returned_pairs": 8,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      0.6550000107381493,
+      0.6092000112403184,
+      0.6073999975342304,
+      0.5893000052310526,
+      0.5899999814573675,
+      0.5916999944020063,
+      0.679899996612221,
+      0.6091000104788691,
+      0.6188999977894127,
+      0.5945999873802066,
+      0.614699994912371,
+      0.5923999997321516,
+      0.6813000072725117,
+      0.8678000012878329,
+      0.6246000120881945
+    ],
+    "pairs_by_pose": [
+      [
+        [
+          "panda2.panda_link5",
+          "panda3.panda_hand"
+        ],
+        [
+          "panda4.panda_link5",
+          "panda5.panda_hand"
+        ],
+        [
+          "panda6.panda_hand",
+          "panda7.panda_link5"
+        ],
+        [
+          "panda8.panda_hand",
+          "panda9.panda_link5"
+        ]
+      ],
+      [],
+      [
+        [
+          "panda2.panda_link5",
+          "panda3.panda_hand"
+        ],
+        [
+          "panda4.panda_link5",
+          "panda5.panda_hand"
+        ]
+      ],
+      [
+        [
+          "panda6.panda_hand",
+          "panda7.panda_link5"
+        ],
+        [
+          "panda8.panda_hand",
+          "panda9.panda_link5"
+        ]
+      ],
+      []
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "panda_10_layout",
+    "robot": "Franka Panda",
+    "arms": 10,
+    "bounds": "26-dop",
+    "stop_mode": "first_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 2.230499987490475,
+    "colliding_poses": 3,
+    "returned_pairs": 3,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      2.2532000148203224,
+      2.231899998150766,
+      2.2581999946851283,
+      2.220599999418482,
+      2.230000012787059,
+      2.2247000015340745,
+      2.230499987490475,
+      2.220199996372685,
+      2.1917999838478863,
+      2.2298000112641603,
+      2.235599997220561,
+      2.2293000074569136,
+      2.27870000526309,
+      2.245799987576902,
+      2.2480000043287873
+    ],
+    "pairs_by_pose": [
+      [
+        [
+          "panda2.panda_link5",
+          "panda3.panda_hand"
+        ]
+      ],
+      [],
+      [
+        [
+          "panda2.panda_link5",
+          "panda3.panda_hand"
+        ]
+      ],
+      [
+        [
+          "panda6.panda_hand",
+          "panda7.panda_link5"
+        ]
+      ],
+      []
+    ],
+    "matches_aabb": true
+  },
+  {
+    "layout": "panda_10_layout",
+    "robot": "Franka Panda",
+    "arms": 10,
+    "bounds": "26-dop",
+    "stop_mode": "all_detection",
+    "poses": 5,
+    "rounds": 15,
+    "median_batch_ms": 0.690099986968562,
+    "colliding_poses": 3,
+    "returned_pairs": 8,
+    "first_matches_all": true,
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "samples_ms": [
+      0.8449000015389174,
+      0.7094999891705811,
+      0.682699988828972,
+      0.660100020468235,
+      0.8553999941796064,
+      0.7056999893393368,
+      0.6744000129401684,
+      0.6560000183526427,
+      0.660100020468235,
+      0.7919000054243952,
+      0.690099986968562,
+      0.6702999817207456,
+      0.6921000021975487,
+      0.6708999862894416,
+      0.9150000114459544
+    ],
+    "pairs_by_pose": [
+      [
+        [
+          "panda2.panda_link5",
+          "panda3.panda_hand"
+        ],
+        [
+          "panda4.panda_link5",
+          "panda5.panda_hand"
+        ],
+        [
+          "panda6.panda_hand",
+          "panda7.panda_link5"
+        ],
+        [
+          "panda8.panda_hand",
+          "panda9.panda_link5"
+        ]
+      ],
+      [],
+      [
+        [
+          "panda2.panda_link5",
+          "panda3.panda_hand"
+        ],
+        [
+          "panda4.panda_link5",
+          "panda5.panda_hand"
+        ]
+      ],
+      [
+        [
+          "panda6.panda_hand",
+          "panda7.panda_link5"
+        ],
+        [
+          "panda8.panda_hand",
+          "panda9.panda_link5"
+        ]
+      ],
+      []
+    ],
+    "matches_aabb": true
+  }
+]

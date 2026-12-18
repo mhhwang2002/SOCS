@@ -1,0 +1,1014 @@
+[
+  {
+    "run": "interior_crossing/0",
+    "makespan_s": 2.986728093481731,
+    "done_s": [
+      1.4310321411508127,
+      2.986728093481731
+    ],
+    "wait_s": [
+      0.0,
+      1.4310321411508127
+    ],
+    "checked_poses": 3002,
+    "events": [
+      {
+        "t": 0.0,
+        "robot": 1,
+        "waypoint": 0,
+        "event": "check",
+        "received": false
+      },
+      {
+        "t": 0.0,
+        "robot": 1,
+        "event": "wait"
+      },
+      {
+        "t": 1.4310321411508127,
+        "event": "completed",
+        "signal": {
+          "robot": 0,
+          "waypoint": 1
+        },
+        "receiver_phase": "WaitSignal"
+      },
+      {
+        "t": 1.4310321411508127,
+        "robot": 1,
+        "event": "resume"
+      },
+      {
+        "t": 1.4310321411508127,
+        "event": "done",
+        "robot": 0
+      },
+      {
+        "t": 2.986728093481731,
+        "event": "done",
+        "robot": 1
+      }
+    ],
+    "strategy": "start_wait",
+    "first_robot": 0,
+    "waiting_pose": [
+      1.0471975511965976,
+      0.5196332438125763,
+      0.010656650419400338,
+      0.0,
+      1.04050643256292,
+      0.0
+    ]
+  },
+  {
+    "run": "interior_crossing/1",
+    "makespan_s": 3.2837258430912275,
+    "done_s": [
+      1.8052430870482674,
+      3.2837258430912275
+    ],
+    "wait_s": [
+      0.0,
+      1.3212197031271846
+    ],
+    "checked_poses": 3307,
+    "events": [
+      {
+        "t": 0.48402338392108285,
+        "robot": 1,
+        "waypoint": 1,
+        "event": "check",
+        "received": false
+      },
+      {
+        "t": 0.48402338392108285,
+        "robot": 1,
+        "event": "wait"
+      },
+      {
+        "t": 1.8052430870482674,
+        "event": "completed",
+        "signal": {
+          "robot": 0,
+          "waypoint": 2
+        },
+        "receiver_phase": "WaitSignal"
+      },
+      {
+        "t": 1.8052430870482674,
+        "robot": 1,
+        "event": "resume"
+      },
+      {
+        "t": 1.8052430870482674,
+        "event": "done",
+        "robot": 0
+      },
+      {
+        "t": 3.2837258430912275,
+        "event": "done",
+        "robot": 1
+      }
+    ],
+    "strategy": "approach_wait",
+    "first_robot": 0,
+    "waiting_pose": [
+      0.8275613297755827,
+      0.5196332438125763,
+      0.010656650419400338,
+      0.0,
+      1.04050643256292,
+      0.0
+    ]
+  },
+  {
+    "run": "interior_crossing/2",
+    "makespan_s": 2.986728093481731,
+    "done_s": [
+      2.986728093481731,
+      1.5556959523309186
+    ],
+    "wait_s": [
+      1.5556959523309186,
+      0.0
+    ],
+    "checked_poses": 3002,
+    "events": [
+      {
+        "t": 0.0,
+        "robot": 0,
+        "waypoint": 0,
+        "event": "check",
+        "received": false
+      },
+      {
+        "t": 0.0,
+        "robot": 0,
+        "event": "wait"
+      },
+      {
+        "t": 1.5556959523309186,
+        "event": "completed",
+        "signal": {
+          "robot": 1,
+          "waypoint": 1
+        },
+        "receiver_phase": "WaitSignal"
+      },
+      {
+        "t": 1.5556959523309186,
+        "robot": 0,
+        "event": "resume"
+      },
+      {
+        "t": 1.5556959523309186,
+        "event": "done",
+        "robot": 1
+      },
+      {
+        "t": 2.986728093481731,
+        "event": "done",
+        "robot": 0
+      }
+    ],
+    "strategy": "start_wait",
+    "first_robot": 1,
+    "waiting_pose": [
+      1.0471975511965976,
+      0.5196332438125763,
+      0.010656650419400338,
+      0.0,
+      1.04050643256292,
+      0.0
+    ]
+  },
+  {
+    "run": "interior_crossing/3",
+    "makespan_s": 3.32251247080565,
+    "done_s": [
+      3.32251247080565,
+      1.962506139964043
+    ],
+    "wait_s": [
+      1.517269383757383,
+      0.0
+    ],
+    "checked_poses": 3346,
+    "events": [
+      {
+        "t": 0.44523675620666014,
+        "robot": 0,
+        "waypoint": 1,
+        "event": "check",
+        "received": false
+      },
+      {
+        "t": 0.44523675620666014,
+        "robot": 0,
+        "event": "wait"
+      },
+      {
+        "t": 1.962506139964043,
+        "event": "completed",
+        "signal": {
+          "robot": 1,
+          "waypoint": 2
+        },
+        "receiver_phase": "WaitSignal"
+      },
+      {
+        "t": 1.962506139964043,
+        "robot": 0,
+        "event": "resume"
+      },
+      {
+        "t": 1.962506139964043,
+        "event": "done",
+        "robot": 1
+      },
+      {
+        "t": 3.32251247080565,
+        "event": "done",
+        "robot": 0
+      }
+    ],
+    "strategy": "approach_wait",
+    "first_robot": 1,
+    "waiting_pose": [
+      0.8613515176865081,
+      0.5196332438125763,
+      0.010656650419400338,
+      0.0,
+      1.04050643256292,
+      0.0
+    ]
+  },
+  {
+    "run": "start_interference/0",
+    "makespan_s": 2.9201315629262368,
+    "done_s": [
+      1.364435610595318,
+      2.9201315629262368
+    ],
+    "wait_s": [
+      0.0,
+      1.364435610595318
+    ],
+    "checked_poses": 2936,
+    "events": [
+      {
+        "t": 0.0,
+        "robot": 1,
+        "waypoint": 0,
+        "event": "check",
+        "received": false
+      },
+      {
+        "t": 0.0,
+        "robot": 1,
+        "event": "wait"
+      },
+      {
+        "t": 1.364435610595318,
+        "event": "completed",
+        "signal": {
+          "robot": 0,
+          "waypoint": 1
+        },
+        "receiver_phase": "WaitSignal"
+      },
+      {
+        "t": 1.364435610595318,
+        "robot": 1,
+        "event": "resume"
+      },
+      {
+        "t": 1.364435610595318,
+        "event": "done",
+        "robot": 0
+      },
+      {
+        "t": 2.9201315629262368,
+        "event": "done",
+        "robot": 1
+      }
+    ],
+    "strategy": "start_wait",
+    "first_robot": 0,
+    "waiting_pose": [
+      -1.2217304763960306,
+      0.5196332438125763,
+      0.010656650419400338,
+      0.0,
+      1.04050643256292,
+      0.0
+    ]
+  },
+  {
+    "run": "start_interference/1",
+    "makespan_s": 3.244522238008045,
+    "done_s": [
+      1.75479232054346,
+      3.244522238008045
+    ],
+    "wait_s": [
+      0.055104163235887405,
+      1.3065795707139132
+    ],
+    "checked_poses": 3271,
+    "events": [
+      {
+        "t": 0.3931085865936594,
+        "robot": 0,
+        "waypoint": 1,
+        "event": "check",
+        "received": false
+      },
+      {
+        "t": 0.3931085865936594,
+        "robot": 0,
+        "event": "wait"
+      },
+      {
+        "t": 0.4482127498295468,
+        "event": "completed",
+        "signal": {
+          "robot": 1,
+          "waypoint": 1
+        },
+        "receiver_phase": "WaitSignal"
+      },
+      {
+        "t": 0.4482127498295468,
+        "robot": 0,
+        "event": "resume"
+      },
+      {
+        "t": 0.4482127498295468,
+        "robot": 1,
+        "waypoint": 1,
+        "event": "check",
+        "received": false
+      },
+      {
+        "t": 0.4482127498295468,
+        "robot": 1,
+        "event": "wait"
+      },
+      {
+        "t": 1.75479232054346,
+        "event": "completed",
+        "signal": {
+          "robot": 0,
+          "waypoint": 2
+        },
+        "receiver_phase": "WaitSignal"
+      },
+      {
+        "t": 1.75479232054346,
+        "robot": 1,
+        "event": "resume"
+      },
+      {
+        "t": 1.75479232054346,
+        "event": "done",
+        "robot": 0
+      },
+      {
+        "t": 3.244522238008045,
+        "event": "done",
+        "robot": 1
+      }
+    ],
+    "strategy": "approach_wait",
+    "first_robot": 0,
+    "waiting_pose": [
+      -1.033391724105627,
+      0.5196332438125763,
+      0.010656650419400338,
+      0.0,
+      1.04050643256292,
+      0.0
+    ]
+  },
+  {
+    "run": "goal_interference/0",
+    "makespan_s": 2.9256964655235937,
+    "done_s": [
+      2.9256964655235937,
+      1.494664324372781
+    ],
+    "wait_s": [
+      1.494664324372781,
+      0.0
+    ],
+    "checked_poses": 2941,
+    "events": [
+      {
+        "t": 0.0,
+        "robot": 0,
+        "waypoint": 0,
+        "event": "check",
+        "received": false
+      },
+      {
+        "t": 0.0,
+        "robot": 0,
+        "event": "wait"
+      },
+      {
+        "t": 1.494664324372781,
+        "event": "completed",
+        "signal": {
+          "robot": 1,
+          "waypoint": 1
+        },
+        "receiver_phase": "WaitSignal"
+      },
+      {
+        "t": 1.494664324372781,
+        "robot": 0,
+        "event": "resume"
+      },
+      {
+        "t": 1.494664324372781,
+        "event": "done",
+        "robot": 1
+      },
+      {
+        "t": 2.9256964655235937,
+        "event": "done",
+        "robot": 0
+      }
+    ],
+    "strategy": "start_wait",
+    "first_robot": 1,
+    "waiting_pose": [
+      -2.0943951023931953,
+      0.5196332438125763,
+      0.010656650419400338,
+      0.0,
+      1.04050643256292,
+      0.0
+    ]
+  },
+  {
+    "run": "goal_interference/1",
+    "makespan_s": 3.118676658550193,
+    "done_s": [
+      3.118676658550193,
+      2.113725167451592
+    ],
+    "wait_s": [
+      1.0949388848852342,
+      0.0
+    ],
+    "checked_poses": 3144,
+    "events": [
+      {
+        "t": 1.0187862825663576,
+        "event": "completed",
+        "signal": {
+          "robot": 0,
+          "waypoint": 1
+        },
+        "receiver_phase": "Moving"
+      },
+      {
+        "t": 1.0187862825663576,
+        "robot": 0,
+        "waypoint": 1,
+        "event": "check",
+        "received": false
+      },
+      {
+        "t": 1.0187862825663576,
+        "robot": 0,
+        "event": "wait"
+      },
+      {
+        "t": 1.0640875679338244,
+        "robot": 1,
+        "waypoint": 1,
+        "event": "check",
+        "received": true
+      },
+      {
+        "t": 2.113725167451592,
+        "event": "completed",
+        "signal": {
+          "robot": 1,
+          "waypoint": 2
+        },
+        "receiver_phase": "WaitSignal"
+      },
+      {
+        "t": 2.113725167451592,
+        "robot": 0,
+        "event": "resume"
+      },
+      {
+        "t": 2.113725167451592,
+        "event": "done",
+        "robot": 1
+      },
+      {
+        "t": 3.118676658550193,
+        "event": "done",
+        "robot": 0
+      }
+    ],
+    "strategy": "approach_wait",
+    "first_robot": 1,
+    "waiting_pose": [
+      -1.1213399559444035,
+      0.5196332438125763,
+      0.010656650419400338,
+      0.0,
+      1.04050643256292,
+      0.0
+    ]
+  },
+  {
+    "run": "mutual_goal_detour/0",
+    "makespan_s": 2.856130654999464,
+    "done_s": [
+      2.856130654999464,
+      1.7863911167805115
+    ],
+    "wait_s": [
+      0.0,
+      0.0
+    ],
+    "checked_poses": 2885,
+    "events": [
+      {
+        "t": 1.0301262957582205,
+        "event": "completed",
+        "signal": {
+          "robot": 0,
+          "waypoint": 1
+        },
+        "receiver_phase": "Moving"
+      },
+      {
+        "t": 1.2579474770997099,
+        "robot": 1,
+        "waypoint": 1,
+        "event": "check",
+        "received": true
+      },
+      {
+        "t": 1.7863911167805115,
+        "event": "completed",
+        "signal": {
+          "robot": 1,
+          "waypoint": 2
+        },
+        "receiver_phase": "Moving"
+      },
+      {
+        "t": 1.7863911167805115,
+        "event": "done",
+        "robot": 1
+      },
+      {
+        "t": 1.9248465594429467,
+        "robot": 0,
+        "waypoint": 2,
+        "event": "check",
+        "received": true
+      },
+      {
+        "t": 2.856130654999464,
+        "event": "done",
+        "robot": 0
+      }
+    ],
+    "strategy": "yield_and_resume",
+    "first_robot": 1,
+    "waiting_pose": [
+      -0.3490658503988659,
+      -0.2934511936591615,
+      -0.17866105601888738,
+      0.0,
+      1.04050643256292,
+      0.0
+    ]
+  },
+  {
+    "run": "mutual_goal_detour/1",
+    "makespan_s": 3.7865274418789814,
+    "done_s": [
+      3.7865274418789814,
+      2.8653097344761314
+    ],
+    "wait_s": [
+      1.0027260322325853,
+      1.0508797358164879
+    ],
+    "checked_poses": 3817,
+    "events": [
+      {
+        "t": 0.5788810036466142,
+        "robot": 1,
+        "waypoint": 1,
+        "event": "check",
+        "received": false
+      },
+      {
+        "t": 0.5788810036466142,
+        "robot": 1,
+        "event": "wait"
+      },
+      {
+        "t": 1.6297607394631022,
+        "event": "completed",
+        "signal": {
+          "robot": 0,
+          "waypoint": 1
+        },
+        "receiver_phase": "WaitSignal"
+      },
+      {
+        "t": 1.6297607394631022,
+        "robot": 1,
+        "event": "resume"
+      },
+      {
+        "t": 1.862583702243546,
+        "robot": 0,
+        "waypoint": 2,
+        "event": "check",
+        "received": false
+      },
+      {
+        "t": 1.862583702243546,
+        "robot": 0,
+        "event": "wait"
+      },
+      {
+        "t": 2.8653097344761314,
+        "event": "completed",
+        "signal": {
+          "robot": 1,
+          "waypoint": 2
+        },
+        "receiver_phase": "WaitSignal"
+      },
+      {
+        "t": 2.8653097344761314,
+        "robot": 0,
+        "event": "resume"
+      },
+      {
+        "t": 2.8653097344761314,
+        "event": "done",
+        "robot": 1
+      },
+      {
+        "t": 3.7865274418789814,
+        "event": "done",
+        "robot": 0
+      }
+    ],
+    "strategy": "yield_and_resume",
+    "first_robot": 1,
+    "waiting_pose": [
+      -1.1446677858043937,
+      0.5196332438125763,
+      0.010656650419400338,
+      0.0,
+      0.798746483005574,
+      0.0
+    ]
+  },
+  {
+    "run": "mutual_goal_detour/2",
+    "makespan_s": 3.7017341563545436,
+    "done_s": [
+      3.7017341563545436,
+      2.815263054524496
+    ],
+    "wait_s": [
+      0.93091165663387,
+      0.9772632101918735
+    ],
+    "checked_poses": 3732,
+    "events": [
+      {
+        "t": 0.6252629466446336,
+        "robot": 1,
+        "waypoint": 1,
+        "event": "check",
+        "received": false
+      },
+      {
+        "t": 0.6252629466446336,
+        "robot": 1,
+        "event": "wait"
+      },
+      {
+        "t": 1.602526156836507,
+        "event": "completed",
+        "signal": {
+          "robot": 0,
+          "waypoint": 1
+        },
+        "receiver_phase": "WaitSignal"
+      },
+      {
+        "t": 1.602526156836507,
+        "robot": 1,
+        "event": "resume"
+      },
+      {
+        "t": 1.884351397890626,
+        "robot": 0,
+        "waypoint": 2,
+        "event": "check",
+        "received": false
+      },
+      {
+        "t": 1.884351397890626,
+        "robot": 0,
+        "event": "wait"
+      },
+      {
+        "t": 2.815263054524496,
+        "event": "completed",
+        "signal": {
+          "robot": 1,
+          "waypoint": 2
+        },
+        "receiver_phase": "WaitSignal"
+      },
+      {
+        "t": 2.815263054524496,
+        "robot": 0,
+        "event": "resume"
+      },
+      {
+        "t": 2.815263054524496,
+        "event": "done",
+        "robot": 1
+      },
+      {
+        "t": 3.7017341563545436,
+        "event": "done",
+        "robot": 0
+      }
+    ],
+    "strategy": "yield_and_resume",
+    "first_robot": 1,
+    "waiting_pose": [
+      -1.0857824263799087,
+      0.3837677842691014,
+      0.010656650419400338,
+      0.0,
+      1.04050643256292,
+      0.0
+    ]
+  },
+  {
+    "run": "mutual_goal_detour/3",
+    "makespan_s": 2.856130654999464,
+    "done_s": [
+      1.7863911167805115,
+      2.856130654999464
+    ],
+    "wait_s": [
+      0.0,
+      0.0
+    ],
+    "checked_poses": 2885,
+    "events": [
+      {
+        "t": 1.0301262957582205,
+        "event": "completed",
+        "signal": {
+          "robot": 1,
+          "waypoint": 1
+        },
+        "receiver_phase": "Moving"
+      },
+      {
+        "t": 1.2579474770997099,
+        "robot": 0,
+        "waypoint": 1,
+        "event": "check",
+        "received": true
+      },
+      {
+        "t": 1.7863911167805115,
+        "event": "completed",
+        "signal": {
+          "robot": 0,
+          "waypoint": 2
+        },
+        "receiver_phase": "Moving"
+      },
+      {
+        "t": 1.7863911167805115,
+        "event": "done",
+        "robot": 0
+      },
+      {
+        "t": 1.9248465594429467,
+        "robot": 1,
+        "waypoint": 2,
+        "event": "check",
+        "received": true
+      },
+      {
+        "t": 2.856130654999464,
+        "event": "done",
+        "robot": 1
+      }
+    ],
+    "strategy": "yield_and_resume",
+    "first_robot": 0,
+    "waiting_pose": [
+      -0.3490658503988659,
+      -0.2934511936591615,
+      -0.17866105601888738,
+      0.0,
+      1.04050643256292,
+      0.0
+    ]
+  },
+  {
+    "run": "mutual_goal_detour/4",
+    "makespan_s": 3.7865274418789814,
+    "done_s": [
+      2.8653097344761314,
+      3.7865274418789814
+    ],
+    "wait_s": [
+      1.0508797358164879,
+      1.0027260322325853
+    ],
+    "checked_poses": 3817,
+    "events": [
+      {
+        "t": 0.5788810036466142,
+        "robot": 0,
+        "waypoint": 1,
+        "event": "check",
+        "received": false
+      },
+      {
+        "t": 0.5788810036466142,
+        "robot": 0,
+        "event": "wait"
+      },
+      {
+        "t": 1.6297607394631022,
+        "event": "completed",
+        "signal": {
+          "robot": 1,
+          "waypoint": 1
+        },
+        "receiver_phase": "WaitSignal"
+      },
+      {
+        "t": 1.6297607394631022,
+        "robot": 0,
+        "event": "resume"
+      },
+      {
+        "t": 1.862583702243546,
+        "robot": 1,
+        "waypoint": 2,
+        "event": "check",
+        "received": false
+      },
+      {
+        "t": 1.862583702243546,
+        "robot": 1,
+        "event": "wait"
+      },
+      {
+        "t": 2.8653097344761314,
+        "event": "completed",
+        "signal": {
+          "robot": 0,
+          "waypoint": 2
+        },
+        "receiver_phase": "WaitSignal"
+      },
+      {
+        "t": 2.8653097344761314,
+        "robot": 1,
+        "event": "resume"
+      },
+      {
+        "t": 2.8653097344761314,
+        "event": "done",
+        "robot": 0
+      },
+      {
+        "t": 3.7865274418789814,
+        "event": "done",
+        "robot": 1
+      }
+    ],
+    "strategy": "yield_and_resume",
+    "first_robot": 0,
+    "waiting_pose": [
+      -1.1446677858043937,
+      0.5196332438125763,
+      0.010656650419400338,
+      0.0,
+      0.798746483005574,
+      0.0
+    ]
+  },
+  {
+    "run": "mutual_goal_detour/5",
+    "makespan_s": 3.7017341563545436,
+    "done_s": [
+      2.815263054524496,
+      3.7017341563545436
+    ],
+    "wait_s": [
+      0.9772632101918735,
+      0.93091165663387
+    ],
+    "checked_poses": 3732,
+    "events": [
+      {
+        "t": 0.6252629466446336,
+        "robot": 0,
+        "waypoint": 1,
+        "event": "check",
+        "received": false
+      },
+      {
+        "t": 0.6252629466446336,
+        "robot": 0,
+        "event": "wait"
+      },
+      {
+        "t": 1.602526156836507,
+        "event": "completed",
+        "signal": {
+          "robot": 1,
+          "waypoint": 1
+        },
+        "receiver_phase": "WaitSignal"
+      },
+      {
+        "t": 1.602526156836507,
+        "robot": 0,
+        "event": "resume"
+      },
+      {
+        "t": 1.884351397890626,
+        "robot": 1,
+        "waypoint": 2,
+        "event": "check",
+        "received": false
+      },
+      {
+        "t": 1.884351397890626,
+        "robot": 1,
+        "event": "wait"
+      },
+      {
+        "t": 2.815263054524496,
+        "event": "completed",
+        "signal": {
+          "robot": 0,
+          "waypoint": 2
+        },
+        "receiver_phase": "WaitSignal"
+      },
+      {
+        "t": 2.815263054524496,
+        "robot": 1,
+        "event": "resume"
+      },
+      {
+        "t": 2.815263054524496,
+        "event": "done",
+        "robot": 0
+      },
+      {
+        "t": 3.7017341563545436,
+        "event": "done",
+        "robot": 1
+      }
+    ],
+    "strategy": "yield_and_resume",
+    "first_robot": 0,
+    "waiting_pose": [
+      -1.0857824263799087,
+      0.3837677842691014,
+      0.010656650419400338,
+      0.0,
+      1.04050643256292,
+      0.0
+    ]
+  }
+]

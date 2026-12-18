@@ -1,8 +1,8 @@
 # Single-arm MoveIt 2 bridge
 
-## Batched RRT-Connect transfers with one, two, and four ABB arms
+## Serial and batched RRT-Connect transfers with one, two, and four ABB arms
 
-Run the configuration-space transfer comparison from the repository root.
+The comparison calls `solve(start, goal)` on `SerialRRTConnect` and `BatchedRRTConnect`, both configured with the same CUDA collision probe. Run it from the repository root.
 
 ~~~powershell
 python -m pip install -e ".[collision-cuda]"
@@ -13,19 +13,83 @@ python -m examples.SpotWeldCell.batched_rrt_demo --robots 1 2 4 --seeds 10 --bat
 - Two arms use the existing narrowed A–D door cell. Both arms approach their first weld from home.
 - Four arms use the existing A–B–C–D door cell. The target uses the original first-approach poses at 0.6 s for A and C, and 1.2 s for B and D. These values select joint configurations; time is not an RRT state.
 
-The door cases use the existing reduced link meshes, open welding-gun geometry, and sheet and fixtures. Only contact between an arm base and its own mounting support is excluded. All three direct transfers are blocked in the benchmark. Both planners use the same Warp GPU forward kinematics and triangle checker, CPU nearest-neighbor search, 0.00625 rad maximum joint sample spacing, and 2,500-sample budget. Timing ends at the first connected path, before the finer Warp verification at 0.003125 rad.
+The door cases use the existing reduced link meshes, open welding-gun geometry, and sheet and fixtures. Only contact between an arm base and its own mounting support is excluded. All three direct transfers are blocked in the benchmark. Both planners use the same SOCS CUDA forward kinematics and triangle checker, CPU nearest-neighbor search, 0.00625 rad maximum joint sample spacing, and 2,500-sample budget. Timing ends at the first connected path, before the finer triangle verification at 0.003125 rad.
+
+Both RRT benchmarks accept `--bvh-bounds` with `aabb`, `obb`, `sphere`, or `26-dop`. The default is `aabb`.
 
 ## Moving box with 500 ms and 1,000 ms planning cutoffs
 
-With the Warp CUDA dependency installed, run from the repository root.
+With the SOCS CUDA dependency installed, run from the repository root.
 
 ```powershell
 python -m examples.SpotWeldCell.moving_obstacle_demo --robots 1 2 4 --seeds 10
 ```
 
-The same transfers use a 40 mm box that moves 80 mm along X and back every two seconds. The box starts at the same phase for both deadlines for each seed. Warp checks the original stationary meshes against robot triangles and the full box sweep against robot link OBBs. Search uses Batched RRT-Connect with batch size 4, CPU nearest neighbors, and GPU FK. Search and fine Warp validation at 0.003125 rad count toward the deadline. Scene setup and kernel warm-up occur before timing.
+The same transfers use a 40 mm box that moves 80 mm along X and back every two seconds. The box starts at the same phase for both deadlines for each seed. The CUDA probe checks the original stationary meshes against robot triangles and the surface of the full box sweep against robot link triangles. Search uses Batched RRT-Connect with batch size 4, CPU nearest neighbors, and GPU FK. Search and fine triangle validation at 0.003125 rad count toward the deadline. Scene setup and kernel warm-up occur before timing.
 
-The benchmark discards late results after the current collision query returns. The per-seed results record any elapsed-time overrun. After timing ends, a second Warp probe replays each returned path with the box at its time-dependent position, including the planning wait at the start pose. The simulated execution uses piecewise-linear joint motion at up to 25% of the per-joint ABB speed limits, sampled at intervals of at most 20 ms and 0.003125 rad. This test assumes a known periodic motion and a fixed swept envelope throughout execution.
+The benchmark discards late results after the current collision query returns. The per-seed results record any elapsed-time overrun. After timing ends, a second CUDA probe replays each returned path with the box at its time-dependent position, including the planning wait at the start pose. The simulated execution uses piecewise-linear joint motion at up to 25% of the per-joint ABB speed limits, sampled at intervals of at most 20 ms and 0.003125 rad. This test assumes a known periodic motion and a fixed swept envelope throughout execution. The mesh query detects surface crossings. A fully enclosed link can pass the surface test.
+
+## CUDA collision-test layouts
+
+The single-arm layouts place two Stanford Bunnies and two Stanford Dragons around either an ABB IRB 120 or a Franka Panda. The ABB obstacles are scaled 1.5× and the Panda obstacles 2.5× from their initial fit, about the center of each ground footprint. Each enlarged obstacle intersects a robot link at one of the stored witness poses. The fleet layouts have ten robots of one type in two rows of five. The ABB base pitches are 0.64 m by 0.78 m and the Panda pitches are 0.68 m by 0.88 m. There are no obstacle meshes in the fleet layouts.
+
+[ABB single arm](assets/layout_previews/abb-1.png) · [Panda single arm](assets/layout_previews/panda-1.png) · [ABB fleet](assets/layout_previews/abb-10.png) · [Panda fleet](assets/layout_previews/panda-10.png)
+
+With Panda3D installed, regenerate the previews from the repository root.
+
+```powershell
+python -m examples.SpotWeldCell.cuda_layouts
+```
+
+[Stanford mesh provenance](../../src/socs/collision_probe/data/stanford_obstacles/README.md)
+
+### CUDA bounds benchmark
+
+Run all 16 combinations of the four layouts and four bounds. Each layout uses five poses. The single-arm layouts use the displayed pose and four obstacle witness poses. The fleets use the displayed pose and four alternating first-joint offsets. Timing covers the warmed five-pose query, including GPU FK and collision result retrieval.
+
+```powershell
+python -m examples.SpotWeldCell.benchmark_cuda_layouts --rounds 15 --output examples/SpotWeldCell/cuda_layout_all_pairs_results.json
+```
+
+The script writes the raw pose-level results to JSON and a 16-row summary to CSV.
+
+## CUDA SVH plans for A–D and A–B–C–D
+
+Run from the repository root with the CUDA extra installed and `src` on the Python path.
+
+```powershell
+python -m examples.SpotWeldCell.weld_svh_plan
+python -m examples.SpotWeldCell.weld_svh_replay
+```
+
+Open [A–D](weld_svh_AD.html) or [A–B–C–D](weld_svh_ABCD.html) locally.
+Both cases use the original door opening, all fixture mounts and the same
+posture selection for the shared arms. The JSON beside each replay includes
+one-based weld orders, open joint angles and gun twists indexed by weld number,
+and the commanded joint and closure tracks. The schedule uses one-based command
+numbers and 20 ms ticks. A prerequisite refers to another arm's completed
+command. A short track holds its last pose until the last robot reaches home.
+
+1. Filter seven gun twists and feasible IK branches per weld. Select postures
+   by A* over the reference edge traversal, minimizing absolute joint travel.
+2. Freeze those postures and score all 40,320 orders per arm using nominal
+   motion costs including home. Keep both directions for coordination.
+3. Repair transfers using the cell's fixture checks and RRT-Connect. The
+   parking hints in `make_cases` are specific to this door. Compute joint and
+   jaw sweeps for parked states and motions, query CUDA AABB/26-DOP SVHs,
+   and refine positive pairs with padded OBB separating planes. Search
+   feasible progress sequences for each direction and priority. The first
+   feasible sequence per trial is scored by makespan and then total finish
+   time. This bounded search gives no global optimality guarantee.
+
+The DEVS controller releases dependent commands on actual completion reports.
+The four-arm plan splits long transfers at up to 20-tick intervals for
+earlier release. These checkpoints do not add dwell. The cell uses the
+TimedWeldRobot interpolation and weld dwell, with nominal transfer times.
+It does not model servo acceleration, braking or joint-space fillets.
+Fixture clearance is checked over each segment with intended tip contact
+allowed. CudaCollisionProbe independently samples arm pairs and nonadjacent
+self pairs at 5 ms, using ABB link meshes and cuboid gun parts.
 
 ## A–D spot-weld replay
 

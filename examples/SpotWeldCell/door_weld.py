@@ -299,18 +299,18 @@ def overlaps(fleet):
             yield (a, b), (phase_a, phase_b), hit
 
 
-def baseline(interval=.02):
+def baseline(interval=.02, *, edges=EDGES):
     """Return consecutive sampled overlap runs for each robot pair."""
     geometry = loads(ASSET.read_text(encoding="utf-8"))
     models = collision_models(geometry)
     meshes = link_meshes(geometry)
     obstacles = fixture_obstacles()
-    events = {pair: [] for pair in combinations(models, 2)}
+    events = {pair: [] for pair in combinations((e.name for e in edges), 2)}
     workpiece = {}
     for step in range(round(DURATION / interval) + 1):
         time = step * interval
-        fleet = {edge.name: moving_boxes(edge, time, *models[edge.name]) for edge in EDGES}
-        for edge in EDGES:
+        fleet = {edge.name: moving_boxes(edge, time, *models[edge.name]) for edge in edges}
+        for edge in edges:
             phase, boxes = fleet[edge.name]
             hits = {}
             for name, part in fixture_hits(edge, phase, boxes, models[edge.name][1],
@@ -418,7 +418,7 @@ class DoorCamera:
         return task.cont
 
 
-def animate(start, screenshot=None, *, top=False, planned=None):
+def animate(start, screenshot=None, *, top=False, planned=None, edges=EDGES):
     from panda3d.core import Filename, PNMImage, loadPrcFileData
 
     loadPrcFileData("", "win-size 1440 900\naudio-library-name null")
@@ -444,7 +444,7 @@ def animate(start, screenshot=None, *, top=False, planned=None):
         markers = []
         colors = (*FLEET_COLORS, (.69, .42, .77, 1))
         for edge, color in zip(EDGES, colors, strict=True):
-            if planned is not None and edge != selected:
+            if edge not in edges or (planned is not None and edge != selected):
                 continue
             x, y, height = edge.base
             root, joints, _ = build_robot(viewer, geometry=geometry, color=color,
@@ -497,12 +497,12 @@ def animate(start, screenshot=None, *, top=False, planned=None):
                 viewer.set_overlay_text("overlap", "   ".join(f"J{i} {degrees(q):+.1f}°"
                                         for i, q in enumerate(angles, 1)))
                 return
-            fleet = {edge.name: moving_boxes(edge, time, *models[edge.name]) for edge in EDGES}
+            fleet = {edge.name: moving_boxes(edge, time, *models[edge.name]) for edge in edges}
             pairs = [pair for pair, _, _ in overlaps(fleet)]
             highlighted = {name for pair in pairs for name in pair}
             workpiece = []
             warnings_by_robot = {}
-            for edge in EDGES:
+            for edge in edges:
                 point, closure, _ = sample(edge, time)
                 phase, boxes = fleet[edge.name]
                 contacts = {name for name, _ in fixture_hits(edge, phase, boxes,
@@ -572,6 +572,8 @@ def animate(start, screenshot=None, *, top=False, planned=None):
 
 def main():
     parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--robots", choices=("AD", "ABCD"), default="ABCD",
+                        help="Select nominal arms without changing the fixture or optimizing poses.")
     parser.add_argument("--animate", action="store_true", help="Play the Panda3D animation.")
     parser.add_argument("--time", type=float, default=0., help="Animation start or screenshot time.")
     parser.add_argument("--screenshot", type=Path, help="Render an animation frame to PNG.")
@@ -579,11 +581,12 @@ def main():
     args = parser.parse_args()
     if not isfinite(args.time) or not 0 <= args.time <= DURATION:
         parser.error(f"--time must be between 0 and {DURATION:.2f} seconds")
+    edges = tuple(e for e in EDGES if e.name in args.robots)
     if args.animate or args.screenshot:
-        animate(args.time, args.screenshot, top=args.top)
+        animate(args.time, args.screenshot, top=args.top, edges=edges)
         return
     interval = .02
-    events, workpiece = baseline(interval)
+    events, workpiece = baseline(interval, edges=edges)
     print(f"Nominal makespan: {DURATION:.2f} s, OBB sample interval: {interval:.3f} s")
     for (a, b), runs in events.items():
         print(f"{a}-{b}: {len(runs)} episodes, "

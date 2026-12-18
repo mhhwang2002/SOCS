@@ -1,0 +1,521 @@
+[
+  {
+    "obstacle": "bunny",
+    "triangles": 69451,
+    "referenceRobotHeightM": 0.6712249699300596,
+    "obstacleHeightM": 0.5369799759440478,
+    "obstacleScale": 3.4793457407023314,
+    "footprintCenterM": [
+      0.7,
+      0.0,
+      0.0
+    ],
+    "poses": 41,
+    "collidingPoses": [
+      {
+        "pose": 11,
+        "pairs": [
+          [
+            "abb.link4",
+            "bunny"
+          ]
+        ]
+      },
+      {
+        "pose": 12,
+        "pairs": [
+          [
+            "abb.link4",
+            "bunny"
+          ],
+          [
+            "abb.link5",
+            "bunny"
+          ]
+        ]
+      },
+      {
+        "pose": 13,
+        "pairs": [
+          [
+            "abb.link4",
+            "bunny"
+          ],
+          [
+            "abb.link5",
+            "bunny"
+          ]
+        ]
+      },
+      {
+        "pose": 14,
+        "pairs": [
+          [
+            "abb.link4",
+            "bunny"
+          ],
+          [
+            "abb.link5",
+            "bunny"
+          ]
+        ]
+      },
+      {
+        "pose": 15,
+        "pairs": [
+          [
+            "abb.link4",
+            "bunny"
+          ],
+          [
+            "abb.link5",
+            "bunny"
+          ],
+          [
+            "abb.link6",
+            "bunny"
+          ]
+        ]
+      },
+      {
+        "pose": 16,
+        "pairs": [
+          [
+            "abb.link4",
+            "bunny"
+          ],
+          [
+            "abb.link5",
+            "bunny"
+          ],
+          [
+            "abb.link6",
+            "bunny"
+          ]
+        ]
+      },
+      {
+        "pose": 17,
+        "pairs": [
+          [
+            "abb.link4",
+            "bunny"
+          ],
+          [
+            "abb.link5",
+            "bunny"
+          ],
+          [
+            "abb.link6",
+            "bunny"
+          ]
+        ]
+      },
+      {
+        "pose": 18,
+        "pairs": [
+          [
+            "abb.link4",
+            "bunny"
+          ],
+          [
+            "abb.link5",
+            "bunny"
+          ],
+          [
+            "abb.link6",
+            "bunny"
+          ]
+        ]
+      },
+      {
+        "pose": 19,
+        "pairs": [
+          [
+            "abb.link4",
+            "bunny"
+          ],
+          [
+            "abb.link5",
+            "bunny"
+          ]
+        ]
+      },
+      {
+        "pose": 20,
+        "pairs": [
+          [
+            "abb.link4",
+            "bunny"
+          ],
+          [
+            "abb.link5",
+            "bunny"
+          ]
+        ]
+      },
+      {
+        "pose": 21,
+        "pairs": [
+          [
+            "abb.link4",
+            "bunny"
+          ],
+          [
+            "abb.link5",
+            "bunny"
+          ]
+        ]
+      },
+      {
+        "pose": 22,
+        "pairs": [
+          [
+            "abb.link4",
+            "bunny"
+          ]
+        ]
+      },
+      {
+        "pose": 23,
+        "pairs": [
+          [
+            "abb.link4",
+            "bunny"
+          ]
+        ]
+      }
+    ],
+    "bounds": [
+      {
+        "bounds": "aabb",
+        "medianMs": 0.3090000245720148
+      },
+      {
+        "bounds": "obb",
+        "medianMs": 0.5362000083550811
+      },
+      {
+        "bounds": "sphere",
+        "medianMs": 0.31939998734742403
+      },
+      {
+        "bounds": "26-dop",
+        "medianMs": 0.5194999976083636
+      }
+    ]
+  },
+  {
+    "obstacle": "dragon",
+    "triangles": 47794,
+    "referenceRobotHeightM": 0.6712249699300596,
+    "obstacleHeightM": 0.5369799759440478,
+    "obstacleScale": 3.7324050660795582,
+    "footprintCenterM": [
+      0.7,
+      0.0,
+      0.0
+    ],
+    "poses": 41,
+    "collidingPoses": [
+      {
+        "pose": 10,
+        "pairs": [
+          [
+            "abb.link4",
+            "dragon"
+          ]
+        ]
+      },
+      {
+        "pose": 11,
+        "pairs": [
+          [
+            "abb.link4",
+            "dragon"
+          ]
+        ]
+      },
+      {
+        "pose": 12,
+        "pairs": [
+          [
+            "abb.link4",
+            "dragon"
+          ],
+          [
+            "abb.link5",
+            "dragon"
+          ]
+        ]
+      },
+      {
+        "pose": 13,
+        "pairs": [
+          [
+            "abb.link4",
+            "dragon"
+          ],
+          [
+            "abb.link5",
+            "dragon"
+          ]
+        ]
+      },
+      {
+        "pose": 14,
+        "pairs": [
+          [
+            "abb.link4",
+            "dragon"
+          ],
+          [
+            "abb.link5",
+            "dragon"
+          ],
+          [
+            "abb.link6",
+            "dragon"
+          ]
+        ]
+      },
+      {
+        "pose": 15,
+        "pairs": [
+          [
+            "abb.link4",
+            "dragon"
+          ],
+          [
+            "abb.link5",
+            "dragon"
+          ],
+          [
+            "abb.link6",
+            "dragon"
+          ]
+        ]
+      },
+      {
+        "pose": 16,
+        "pairs": [
+          [
+            "abb.link4",
+            "dragon"
+          ],
+          [
+            "abb.link5",
+            "dragon"
+          ],
+          [
+            "abb.link6",
+            "dragon"
+          ]
+        ]
+      },
+      {
+        "pose": 17,
+        "pairs": [
+          [
+            "abb.link4",
+            "dragon"
+          ],
+          [
+            "abb.link5",
+            "dragon"
+          ],
+          [
+            "abb.link6",
+            "dragon"
+          ]
+        ]
+      },
+      {
+        "pose": 18,
+        "pairs": [
+          [
+            "abb.link4",
+            "dragon"
+          ],
+          [
+            "abb.link5",
+            "dragon"
+          ],
+          [
+            "abb.link6",
+            "dragon"
+          ]
+        ]
+      },
+      {
+        "pose": 19,
+        "pairs": [
+          [
+            "abb.link4",
+            "dragon"
+          ],
+          [
+            "abb.link5",
+            "dragon"
+          ],
+          [
+            "abb.link6",
+            "dragon"
+          ]
+        ]
+      },
+      {
+        "pose": 20,
+        "pairs": [
+          [
+            "abb.link4",
+            "dragon"
+          ],
+          [
+            "abb.link5",
+            "dragon"
+          ],
+          [
+            "abb.link6",
+            "dragon"
+          ]
+        ]
+      },
+      {
+        "pose": 21,
+        "pairs": [
+          [
+            "abb.link4",
+            "dragon"
+          ],
+          [
+            "abb.link5",
+            "dragon"
+          ],
+          [
+            "abb.link6",
+            "dragon"
+          ]
+        ]
+      },
+      {
+        "pose": 22,
+        "pairs": [
+          [
+            "abb.link4",
+            "dragon"
+          ],
+          [
+            "abb.link5",
+            "dragon"
+          ],
+          [
+            "abb.link6",
+            "dragon"
+          ]
+        ]
+      },
+      {
+        "pose": 23,
+        "pairs": [
+          [
+            "abb.link4",
+            "dragon"
+          ],
+          [
+            "abb.link5",
+            "dragon"
+          ]
+        ]
+      },
+      {
+        "pose": 24,
+        "pairs": [
+          [
+            "abb.link4",
+            "dragon"
+          ],
+          [
+            "abb.link5",
+            "dragon"
+          ]
+        ]
+      },
+      {
+        "pose": 25,
+        "pairs": [
+          [
+            "abb.link4",
+            "dragon"
+          ],
+          [
+            "abb.link5",
+            "dragon"
+          ]
+        ]
+      },
+      {
+        "pose": 26,
+        "pairs": [
+          [
+            "abb.link4",
+            "dragon"
+          ],
+          [
+            "abb.link5",
+            "dragon"
+          ]
+        ]
+      },
+      {
+        "pose": 27,
+        "pairs": [
+          [
+            "abb.link4",
+            "dragon"
+          ],
+          [
+            "abb.link5",
+            "dragon"
+          ]
+        ]
+      },
+      {
+        "pose": 28,
+        "pairs": [
+          [
+            "abb.link4",
+            "dragon"
+          ]
+        ]
+      },
+      {
+        "pose": 29,
+        "pairs": [
+          [
+            "abb.link4",
+            "dragon"
+          ]
+        ]
+      }
+    ],
+    "bounds": [
+      {
+        "bounds": "aabb",
+        "medianMs": 0.5893999768886715
+      },
+      {
+        "bounds": "obb",
+        "medianMs": 1.3776000123471022
+      },
+      {
+        "bounds": "sphere",
+        "medianMs": 0.6913000252097845
+      },
+      {
+        "bounds": "26-dop",
+        "medianMs": 1.3934999878983945
+      }
+    ]
+  }
+]

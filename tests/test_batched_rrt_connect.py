@@ -1,6 +1,6 @@
 import pytest
 
-from socs.planning import BatchedRRTConnect, rrt_connect
+from socs.planning import BatchedRRTConnect, SerialRRTConnect, rrt_connect
 from socs.planning.rrt_connect import _Tree
 
 
@@ -8,8 +8,8 @@ class BoxProbe:
     def __init__(self):
         self.calls = []
 
-    def check_joint_batch(self, poses, *, accuracy_mode, stop_mode):
-        self.calls.append((tuple(poses), accuracy_mode, stop_mode))
+    def check_joint_batch(self, poses):
+        self.calls.append(tuple(poses))
         return [[("robot", "box")] if abs(x) <= 0.20 and abs(y) <= 0.35 else [] for x, y in poses]
 
 
@@ -27,9 +27,20 @@ def test_edges_keep_order_and_include_endpoints_across_pose_chunks():
         ((-0.8, 0.0), (0.0, 0.0)),
         ((0.0, 0.0), (0.0, 0.0)),
     ]) == (False, True, False, False)
-    assert all(len(poses) <= 4 for poses, _, _ in probe.calls)
-    assert all(accuracy == "triangles" and stop == "first_detection"
-               for _, accuracy, stop in probe.calls)
+    assert all(len(poses) <= 4 for poses in probe.calls)
+
+
+def test_deadline_stops_before_start_or_after_in_flight_collision_batch(monkeypatch):
+    probe = BoxProbe()
+    planner = BatchedRRTConnect(probe, limits=LIMITS, pose_batch_size=2)
+    ticks = iter((1.0, 0.0, 0.0, 1.0))
+    monkeypatch.setattr("socs.planning._joint_edge_planner.perf_counter", lambda: next(ticks))
+    with pytest.raises(TimeoutError):
+        planner.solve(START, GOAL, deadline=1.0)
+    assert probe.calls == []
+    with pytest.raises(TimeoutError):
+        planner.edges_free([(START, GOAL)], deadline=1.0)
+    assert len(probe.calls) == 1
 
 
 def test_single_candidate_matches_serial_path_and_batch_finds_free_detour():
@@ -40,12 +51,14 @@ def test_single_candidate_matches_serial_path_and_batch_finds_free_detour():
     )
     raw = single.solve(START, GOAL, seed=7, shortcut_path=False)
     assert raw == rrt_connect(START, GOAL, single.edge_free, seed=7, limits=LIMITS, shortcut_path=False)
+    serial = SerialRRTConnect(probe, limits=LIMITS, edge_resolution=0.05)
+    assert serial.solve(START, GOAL, seed=7, shortcut_path=False) == raw
     assert len(raw) > 2
     probe.calls.clear()
     batch = BatchedRRTConnect(probe, limits=LIMITS, edge_resolution=0.05, batch_size=16)
     path = batch.solve(START, GOAL, seed=7)
     # The direct edge uses 37 samples; a larger query contains multiple candidates.
-    assert max(len(poses) for poses, _, _ in probe.calls) > 37
+    assert max(len(poses) for poses in probe.calls) > 37
     assert path[0] == START and path[-1] == GOAL
     assert all(batch.edges_free(zip(path, path[1:])))
 
@@ -58,11 +71,11 @@ def test_connect_checks_multiple_edges_together_and_inserts_only_free_edges():
     index = first.add(0, clear_target)
     second = _Tree(START)
 
-    assert planner._connect_batch(first, second, (0, index)) == (index, 1)
+    assert planner._connect_batch(first, second, (0, index), planner.edges_free) == (index, 1)
     assert second.nodes == [START, clear_target]
     assert second.parents == [-1, 0]
     assert len(probe.calls) == 1
-    poses, _, _ = probe.calls[0]
+    poses = probe.calls[0]
     assert GOAL in poses and clear_target in poses
 
 

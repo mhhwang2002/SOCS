@@ -1,0 +1,2178 @@
+[
+  {
+    "scene": "abb_1_layout",
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "poses": 5,
+    "rounds": 30,
+    "bounds": "aabb",
+    "flatMedianMs": 0.6516499852295965,
+    "articulatedMedianMs": 0.6646499969065189,
+    "speedup": 0.9804408158618395,
+    "eligiblePosePairs": 215,
+    "flatPosePairs": 77,
+    "articulatedPosePairs": 77,
+    "flatTriangleTasks": 430100,
+    "articulatedTriangleTasks": 430100,
+    "collisionPoses": 5,
+    "collisionPairs": 15,
+    "pairsByPose": [
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link4",
+          "bunny.1"
+        ],
+        [
+          "abb1.link5",
+          "bunny.1"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ],
+        [
+          "abb1.link4",
+          "dragon.1"
+        ],
+        [
+          "abb1.link5",
+          "dragon.1"
+        ],
+        [
+          "abb1.link6",
+          "dragon.1"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ],
+        [
+          "abb1.link3",
+          "bunny.2"
+        ],
+        [
+          "abb1.link4",
+          "bunny.2"
+        ],
+        [
+          "abb1.link5",
+          "bunny.2"
+        ]
+      ],
+      [
+        [
+          "abb1.link2",
+          "bunny.2"
+        ],
+        [
+          "abb1.link4",
+          "dragon.2"
+        ],
+        [
+          "abb1.link5",
+          "dragon.2"
+        ],
+        [
+          "abb1.link6",
+          "dragon.2"
+        ]
+      ]
+    ],
+    "samplesMs": {
+      "flat": [
+        0.7574999763164669,
+        0.6802999996580184,
+        0.6463999743573368,
+        0.6262999959290028,
+        0.6629999843426049,
+        0.6291999889072031,
+        0.6384000007528812,
+        0.6533999985549599,
+        0.6515999848488718,
+        0.7010000117588788,
+        0.6649999995715916,
+        0.6374999938998371,
+        0.6419999990612268,
+        0.658300006762147,
+        0.6441999867092818,
+        0.6522999901790172,
+        0.6693000032100827,
+        0.6442999874707311,
+        0.6414999952539802,
+        0.6689000001642853,
+        0.6889999785926193,
+        0.6516999856103212,
+        0.6418999982997775,
+        0.6571999983862042,
+        0.6317000079434365,
+        0.6824000156484544,
+        0.6614999729208648,
+        0.6390000053215772,
+        0.6477000133600086,
+        0.6262000242713839
+      ],
+      "articulated": [
+        0.7885999802965671,
+        0.7090000144671649,
+        0.6425000028684735,
+        0.6672999879810959,
+        0.6656000041402876,
+        0.6530999962706119,
+        0.7119000074453652,
+        0.6868000200483948,
+        0.6631999858655035,
+        0.6534999993164092,
+        0.6745000137016177,
+        0.6782999844290316,
+        0.6775000074412674,
+        0.6555999862030149,
+        0.6974000134505332,
+        0.6682000239379704,
+        0.6610999989788979,
+        0.6428000051528215,
+        0.6449000211432576,
+        0.6708000146318227,
+        0.6540000031236559,
+        0.6628000119235367,
+        0.6496999994851649,
+        0.6640999927185476,
+        0.6556999869644642,
+        0.6594999867957085,
+        0.6652000010944903,
+        0.6486000202130526,
+        0.6790999905206263,
+        0.6886999763082713
+      ]
+    },
+    "stageSamplesMs": {
+      "flat": [
+        {
+          "linkAabb": 0.0054720002226531506,
+          "triangleQueries": 0.5691519975662231,
+          "relativeTransforms": 0.03030399978160858,
+          "candidateFilter": 0.004896000027656555
+        },
+        {
+          "linkAabb": 0.006240000016987324,
+          "triangleQueries": 0.5162879824638367,
+          "relativeTransforms": 0.006816000211983919,
+          "candidateFilter": 0.005024000070989132
+        },
+        {
+          "linkAabb": 0.004991999827325344,
+          "triangleQueries": 0.5280640125274658,
+          "relativeTransforms": 0.006304000038653612,
+          "candidateFilter": 0.0050559998489916325
+        },
+        {
+          "linkAabb": 0.013055999763309956,
+          "triangleQueries": 0.5270400047302246,
+          "relativeTransforms": 0.012608000077307224,
+          "candidateFilter": 0.013567999936640263
+        },
+        {
+          "linkAabb": 0.010975999757647514,
+          "triangleQueries": 0.5231360197067261,
+          "relativeTransforms": 0.013504000380635262,
+          "candidateFilter": 0.012768000364303589
+        },
+        {
+          "linkAabb": 0.004575999919325113,
+          "triangleQueries": 0.524511992931366,
+          "relativeTransforms": 0.013088000006973743,
+          "candidateFilter": 0.005696000065654516
+        },
+        {
+          "linkAabb": 0.0054720002226531506,
+          "triangleQueries": 0.5391359925270081,
+          "relativeTransforms": 0.0077760000713169575,
+          "candidateFilter": 0.004575999919325113
+        },
+        {
+          "linkAabb": 0.004575999919325113,
+          "triangleQueries": 0.5140799880027771,
+          "relativeTransforms": 0.0066559999249875546,
+          "candidateFilter": 0.0049600000493228436
+        },
+        {
+          "linkAabb": 0.004480000119656324,
+          "triangleQueries": 0.5690240263938904,
+          "relativeTransforms": 0.006463999859988689,
+          "candidateFilter": 0.004288000054657459
+        },
+        {
+          "linkAabb": 0.004608000162988901,
+          "triangleQueries": 0.5224000215530396,
+          "relativeTransforms": 0.029632000252604485,
+          "candidateFilter": 0.005632000043988228
+        },
+        {
+          "linkAabb": 0.004608000162988901,
+          "triangleQueries": 0.5315520167350769,
+          "relativeTransforms": 0.012703999876976013,
+          "candidateFilter": 0.004255999810993671
+        },
+        {
+          "linkAabb": 0.005408000200986862,
+          "triangleQueries": 0.5235520005226135,
+          "relativeTransforms": 0.011776000261306763,
+          "candidateFilter": 0.004991999827325344
+        },
+        {
+          "linkAabb": 0.005216000135987997,
+          "triangleQueries": 0.5255039930343628,
+          "relativeTransforms": 0.0066559999249875546,
+          "candidateFilter": 0.003263999940827489
+        },
+        {
+          "linkAabb": 0.005311999935656786,
+          "triangleQueries": 0.5183039903640747,
+          "relativeTransforms": 0.006943999789655209,
+          "candidateFilter": 0.004927999805659056
+        },
+        {
+          "linkAabb": 0.005216000135987997,
+          "triangleQueries": 0.5280320048332214,
+          "relativeTransforms": 0.006016000173985958,
+          "candidateFilter": 0.004031999967992306
+        },
+        {
+          "linkAabb": 0.005119999870657921,
+          "triangleQueries": 0.53302401304245,
+          "relativeTransforms": 0.007007999811321497,
+          "candidateFilter": 0.003967999946326017
+        },
+        {
+          "linkAabb": 0.004800000227987766,
+          "triangleQueries": 0.5055680274963379,
+          "relativeTransforms": 0.00687999976798892,
+          "candidateFilter": 0.004991999827325344
+        },
+        {
+          "linkAabb": 0.005152000114321709,
+          "triangleQueries": 0.5183680057525635,
+          "relativeTransforms": 0.006304000038653612,
+          "candidateFilter": 0.004736000206321478
+        },
+        {
+          "linkAabb": 0.005216000135987997,
+          "triangleQueries": 0.5712640285491943,
+          "relativeTransforms": 0.0066559999249875546,
+          "candidateFilter": 0.005375999957323074
+        },
+        {
+          "linkAabb": 0.004608000162988901,
+          "triangleQueries": 0.5242239832878113,
+          "relativeTransforms": 0.007424000184983015,
+          "candidateFilter": 0.003967999946326017
+        },
+        {
+          "linkAabb": 0.04435199871659279,
+          "triangleQueries": 0.5422080159187317,
+          "relativeTransforms": 0.015135999768972397,
+          "candidateFilter": 0.03062400035560131
+        },
+        {
+          "linkAabb": 0.005216000135987997,
+          "triangleQueries": 0.5219200253486633,
+          "relativeTransforms": 0.007840000092983246,
+          "candidateFilter": 0.005504000000655651
+        },
+        {
+          "linkAabb": 0.00559999980032444,
+          "triangleQueries": 0.5275200009346008,
+          "relativeTransforms": 0.006688000168651342,
+          "candidateFilter": 0.005119999870657921
+        },
+        {
+          "linkAabb": 0.006175999995321035,
+          "triangleQueries": 0.506816029548645,
+          "relativeTransforms": 0.006719999946653843,
+          "candidateFilter": 0.004927999805659056
+        },
+        {
+          "linkAabb": 0.004896000027656555,
+          "triangleQueries": 0.5400639772415161,
+          "relativeTransforms": 0.006496000103652477,
+          "candidateFilter": 0.004224000032991171
+        },
+        {
+          "linkAabb": 0.00508800009265542,
+          "triangleQueries": 0.5403839945793152,
+          "relativeTransforms": 0.006175999995321035,
+          "candidateFilter": 0.004031999967992306
+        },
+        {
+          "linkAabb": 0.0054720002226531506,
+          "triangleQueries": 0.5087680220603943,
+          "relativeTransforms": 0.006719999946653843,
+          "candidateFilter": 0.0035520000383257866
+        },
+        {
+          "linkAabb": 0.00508800009265542,
+          "triangleQueries": 0.5334720015525818,
+          "relativeTransforms": 0.007135999854654074,
+          "candidateFilter": 0.004127999767661095
+        },
+        {
+          "linkAabb": 0.005375999957323074,
+          "triangleQueries": 0.527072012424469,
+          "relativeTransforms": 0.006816000211983919,
+          "candidateFilter": 0.004927999805659056
+        },
+        {
+          "linkAabb": 0.006271999794989824,
+          "triangleQueries": 0.5261440277099609,
+          "relativeTransforms": 0.006432000081986189,
+          "candidateFilter": 0.005535999778658152
+        }
+      ],
+      "articulated": [
+        {
+          "linkAabb": 0.005152000114321709,
+          "triangleQueries": 0.5561280250549316,
+          "relativeTransforms": 0.007007999811321497,
+          "candidateFilter": 0.014879999682307243,
+          "hierarchyRefit": 0.007327999919652939
+        },
+        {
+          "linkAabb": 0.004800000227987766,
+          "triangleQueries": 0.5256320238113403,
+          "relativeTransforms": 0.006688000168651342,
+          "candidateFilter": 0.015039999969303608,
+          "hierarchyRefit": 0.006240000016987324
+        },
+        {
+          "linkAabb": 0.005696000065654516,
+          "triangleQueries": 0.5227519869804382,
+          "relativeTransforms": 0.006335999816656113,
+          "candidateFilter": 0.01462399959564209,
+          "hierarchyRefit": 0.007040000054985285
+        },
+        {
+          "linkAabb": 0.005152000114321709,
+          "triangleQueries": 0.5158079862594604,
+          "relativeTransforms": 0.012736000120639801,
+          "candidateFilter": 0.015968000516295433,
+          "hierarchyRefit": 0.006271999794989824
+        },
+        {
+          "linkAabb": 0.004800000227987766,
+          "triangleQueries": 0.5262719988822937,
+          "relativeTransforms": 0.0077760000713169575,
+          "candidateFilter": 0.014368000440299511,
+          "hierarchyRefit": 0.006240000016987324
+        },
+        {
+          "linkAabb": 0.03551999852061272,
+          "triangleQueries": 0.5278400182723999,
+          "relativeTransforms": 0.01500799972563982,
+          "candidateFilter": 0.021536000072956085,
+          "hierarchyRefit": 0.017791999503970146
+        },
+        {
+          "linkAabb": 0.00940799992531538,
+          "triangleQueries": 0.5145279765129089,
+          "relativeTransforms": 0.00863999966531992,
+          "candidateFilter": 0.019999999552965164,
+          "hierarchyRefit": 0.010591999627649784
+        },
+        {
+          "linkAabb": 0.005408000200986862,
+          "triangleQueries": 0.5196160078048706,
+          "relativeTransforms": 0.006688000168651342,
+          "candidateFilter": 0.014879999682307243,
+          "hierarchyRefit": 0.006399999838322401
+        },
+        {
+          "linkAabb": 0.004767999984323978,
+          "triangleQueries": 0.5453760027885437,
+          "relativeTransforms": 0.008832000195980072,
+          "candidateFilter": 0.021247999742627144,
+          "hierarchyRefit": 0.006560000125318766
+        },
+        {
+          "linkAabb": 0.013183999806642532,
+          "triangleQueries": 0.5307199954986572,
+          "relativeTransforms": 0.010111999697983265,
+          "candidateFilter": 0.021536000072956085,
+          "hierarchyRefit": 0.022816000506281853
+        },
+        {
+          "linkAabb": 0.005344000179320574,
+          "triangleQueries": 0.5380160212516785,
+          "relativeTransforms": 0.0225600004196167,
+          "candidateFilter": 0.015072000212967396,
+          "hierarchyRefit": 0.006016000173985958
+        },
+        {
+          "linkAabb": 0.005408000200986862,
+          "triangleQueries": 0.540287971496582,
+          "relativeTransforms": 0.019648000597953796,
+          "candidateFilter": 0.015072000212967396,
+          "hierarchyRefit": 0.006783999968320131
+        },
+        {
+          "linkAabb": 0.005375999957323074,
+          "triangleQueries": 0.5201600193977356,
+          "relativeTransforms": 0.007935999892652035,
+          "candidateFilter": 0.015519999898970127,
+          "hierarchyRefit": 0.007552000228315592
+        },
+        {
+          "linkAabb": 0.005504000000655651,
+          "triangleQueries": 0.5261120200157166,
+          "relativeTransforms": 0.009824000298976898,
+          "candidateFilter": 0.01587199978530407,
+          "hierarchyRefit": 0.007071999832987785
+        },
+        {
+          "linkAabb": 0.005408000200986862,
+          "triangleQueries": 0.5175359845161438,
+          "relativeTransforms": 0.007455999962985516,
+          "candidateFilter": 0.014911999925971031,
+          "hierarchyRefit": 0.007584000006318092
+        },
+        {
+          "linkAabb": 0.005344000179320574,
+          "triangleQueries": 0.5086719989776611,
+          "relativeTransforms": 0.006783999968320131,
+          "candidateFilter": 0.01484800036996603,
+          "hierarchyRefit": 0.007327999919652939
+        },
+        {
+          "linkAabb": 0.005408000200986862,
+          "triangleQueries": 0.5387200117111206,
+          "relativeTransforms": 0.010688000358641148,
+          "candidateFilter": 0.015039999969303608,
+          "hierarchyRefit": 0.0072639998979866505
+        },
+        {
+          "linkAabb": 0.005408000200986862,
+          "triangleQueries": 0.5298560261726379,
+          "relativeTransforms": 0.006432000081986189,
+          "candidateFilter": 0.01500799972563982,
+          "hierarchyRefit": 0.006271999794989824
+        },
+        {
+          "linkAabb": 0.0050559998489916325,
+          "triangleQueries": 0.5399360060691833,
+          "relativeTransforms": 0.026335999369621277,
+          "candidateFilter": 0.015200000256299973,
+          "hierarchyRefit": 0.005375999957323074
+        },
+        {
+          "linkAabb": 0.004863999783992767,
+          "triangleQueries": 0.5239999890327454,
+          "relativeTransforms": 0.0081599997356534,
+          "candidateFilter": 0.01484800036996603,
+          "hierarchyRefit": 0.006463999859988689
+        },
+        {
+          "linkAabb": 0.00470399996265769,
+          "triangleQueries": 0.5023360252380371,
+          "relativeTransforms": 0.01119999960064888,
+          "candidateFilter": 0.022463999688625336,
+          "hierarchyRefit": 0.007360000163316727
+        },
+        {
+          "linkAabb": 0.005183999892324209,
+          "triangleQueries": 0.546720027923584,
+          "relativeTransforms": 0.006719999946653843,
+          "candidateFilter": 0.016831999644637108,
+          "hierarchyRefit": 0.006496000103652477
+        },
+        {
+          "linkAabb": 0.004927999805659056,
+          "triangleQueries": 0.5245760083198547,
+          "relativeTransforms": 0.010688000358641148,
+          "candidateFilter": 0.017216000705957413,
+          "hierarchyRefit": 0.006304000038653612
+        },
+        {
+          "linkAabb": 0.005504000000655651,
+          "triangleQueries": 0.5406079888343811,
+          "relativeTransforms": 0.006144000217318535,
+          "candidateFilter": 0.01500799972563982,
+          "hierarchyRefit": 0.007071999832987785
+        },
+        {
+          "linkAabb": 0.005408000200986862,
+          "triangleQueries": 0.5382720232009888,
+          "relativeTransforms": 0.006591999903321266,
+          "candidateFilter": 0.01500799972563982,
+          "hierarchyRefit": 0.007296000141650438
+        },
+        {
+          "linkAabb": 0.005408000200986862,
+          "triangleQueries": 0.53302401304245,
+          "relativeTransforms": 0.022752000018954277,
+          "candidateFilter": 0.014976000413298607,
+          "hierarchyRefit": 0.007327999919652939
+        },
+        {
+          "linkAabb": 0.005375999957323074,
+          "triangleQueries": 0.5152639746665955,
+          "relativeTransforms": 0.006560000125318766,
+          "candidateFilter": 0.015936000272631645,
+          "hierarchyRefit": 0.0072639998979866505
+        },
+        {
+          "linkAabb": 0.005152000114321709,
+          "triangleQueries": 0.5175679922103882,
+          "relativeTransforms": 0.007455999962985516,
+          "candidateFilter": 0.01548799965530634,
+          "hierarchyRefit": 0.006240000016987324
+        },
+        {
+          "linkAabb": 0.005344000179320574,
+          "triangleQueries": 0.5543680191040039,
+          "relativeTransforms": 0.027168000116944313,
+          "candidateFilter": 0.014783999882638454,
+          "hierarchyRefit": 0.007903999648988247
+        },
+        {
+          "linkAabb": 0.005183999892324209,
+          "triangleQueries": 0.5336959958076477,
+          "relativeTransforms": 0.00774399982765317,
+          "candidateFilter": 0.014944000169634819,
+          "hierarchyRefit": 0.007007999811321497
+        }
+      ]
+    },
+    "stageMedianMs": {
+      "flat": {
+        "linkAabb": 0.005216000135987997,
+        "triangleQueries": 0.5265920162200928,
+        "relativeTransforms": 0.00684799998998642,
+        "candidateFilter": 0.004927999805659056
+      },
+      "articulated": {
+        "linkAabb": 0.005360000068321824,
+        "triangleQueries": 0.5270560085773468,
+        "relativeTransforms": 0.008047999814152718,
+        "candidateFilter": 0.015056000091135502,
+        "hierarchyRefit": 0.007055999943986535
+      }
+    }
+  },
+  {
+    "scene": "abb_10_layout",
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "poses": 5,
+    "rounds": 30,
+    "bounds": "aabb",
+    "flatMedianMs": 0.33695000456646085,
+    "articulatedMedianMs": 0.3598000039346516,
+    "speedup": 0.936492498281515,
+    "eligiblePosePairs": 11775,
+    "flatPosePairs": 140,
+    "articulatedPosePairs": 140,
+    "flatTriangleTasks": 513020,
+    "articulatedTriangleTasks": 513020,
+    "collisionPoses": 0,
+    "collisionPairs": 0,
+    "pairsByPose": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "samplesMs": {
+      "flat": [
+        0.8844999829307199,
+        0.33870001789182425,
+        0.3386999887879938,
+        0.33859998802654445,
+        0.33820001408457756,
+        0.36029997863806784,
+        0.31820000731386244,
+        0.3397999971639365,
+        0.3370000049471855,
+        0.34180001239292324,
+        0.3420999855734408,
+        0.218400004087016,
+        0.33629999961704016,
+        0.3415000101085752,
+        0.3369000041857362,
+        0.2182000025641173,
+        0.3403000009711832,
+        0.3376999811735004,
+        0.3403000009711832,
+        0.2504000149201602,
+        0.22190000163391232,
+        0.24720001965761185,
+        0.21869997726753354,
+        0.20939999376423657,
+        0.20939999376423657,
+        0.19829999655485153,
+        0.20359997870400548,
+        0.2457000082358718,
+        0.22909999825060368,
+        0.3381000133231282
+      ],
+      "articulated": [
+        0.38610000046901405,
+        0.3556000010576099,
+        0.35719998413696885,
+        0.35990000469610095,
+        0.3604999801609665,
+        0.357400014763698,
+        0.35589997423812747,
+        0.3597000031732023,
+        0.36299999919719994,
+        0.36029997863806784,
+        0.36440000985749066,
+        0.35960000241175294,
+        0.36550001823343337,
+        0.36100001307204366,
+        0.3726000140886754,
+        0.36059998092241585,
+        0.4470999992918223,
+        0.3600000054575503,
+        0.3617999900598079,
+        0.3625999961514026,
+        0.23750000400468707,
+        0.23209999199025333,
+        0.24350002058781683,
+        0.31200001831166446,
+        0.2269999822601676,
+        0.2274000144097954,
+        0.24540000595152378,
+        0.2510999911464751,
+        0.25610000011511147,
+        0.5091999773867428
+      ]
+    },
+    "stageSamplesMs": {
+      "flat": [
+        {
+          "linkAabb": 0.010239999741315842,
+          "triangleQueries": 0.02304000034928322,
+          "relativeTransforms": 0.01119999960064888,
+          "candidateFilter": 0.007391999941319227
+        },
+        {
+          "linkAabb": 0.010239999741315842,
+          "triangleQueries": 0.022816000506281853,
+          "relativeTransforms": 0.011168000288307667,
+          "candidateFilter": 0.00723200011998415
+        },
+        {
+          "linkAabb": 0.010239999741315842,
+          "triangleQueries": 0.023360000923275948,
+          "relativeTransforms": 0.011168000288307667,
+          "candidateFilter": 0.007360000163316727
+        },
+        {
+          "linkAabb": 0.01027199998497963,
+          "triangleQueries": 0.02380800060927868,
+          "relativeTransforms": 0.009952000342309475,
+          "candidateFilter": 0.007327999919652939
+        },
+        {
+          "linkAabb": 0.01152000017464161,
+          "triangleQueries": 0.024351999163627625,
+          "relativeTransforms": 0.011168000288307667,
+          "candidateFilter": 0.007360000163316727
+        },
+        {
+          "linkAabb": 0.011392000131309032,
+          "triangleQueries": 0.023104000836610794,
+          "relativeTransforms": 0.011168000288307667,
+          "candidateFilter": 0.007391999941319227
+        },
+        {
+          "linkAabb": 0.011327999643981457,
+          "triangleQueries": 0.022816000506281853,
+          "relativeTransforms": 0.011136000044643879,
+          "candidateFilter": 0.007360000163316727
+        },
+        {
+          "linkAabb": 0.011487999930977821,
+          "triangleQueries": 0.02252800017595291,
+          "relativeTransforms": 0.01119999960064888,
+          "candidateFilter": 0.007391999941319227
+        },
+        {
+          "linkAabb": 0.011711999773979187,
+          "triangleQueries": 0.02300800010561943,
+          "relativeTransforms": 0.011168000288307667,
+          "candidateFilter": 0.007424000184983015
+        },
+        {
+          "linkAabb": 0.011455999687314034,
+          "triangleQueries": 0.02396799996495247,
+          "relativeTransforms": 0.011136000044643879,
+          "candidateFilter": 0.007391999941319227
+        },
+        {
+          "linkAabb": 0.011296000331640244,
+          "triangleQueries": 0.021983999758958817,
+          "relativeTransforms": 0.01119999960064888,
+          "candidateFilter": 0.0072639998979866505
+        },
+        {
+          "linkAabb": 0.010239999741315842,
+          "triangleQueries": 0.023584000766277313,
+          "relativeTransforms": 0.011168000288307667,
+          "candidateFilter": 0.007296000141650438
+        },
+        {
+          "linkAabb": 0.010239999741315842,
+          "triangleQueries": 0.02332800067961216,
+          "relativeTransforms": 0.011872000060975552,
+          "candidateFilter": 0.0072639998979866505
+        },
+        {
+          "linkAabb": 0.010239999741315842,
+          "triangleQueries": 0.02396799996495247,
+          "relativeTransforms": 0.011455999687314034,
+          "candidateFilter": 0.007391999941319227
+        },
+        {
+          "linkAabb": 0.010239999741315842,
+          "triangleQueries": 0.022816000506281853,
+          "relativeTransforms": 0.009952000342309475,
+          "candidateFilter": 0.007552000228315592
+        },
+        {
+          "linkAabb": 0.010239999741315842,
+          "triangleQueries": 0.023711999878287315,
+          "relativeTransforms": 0.011168000288307667,
+          "candidateFilter": 0.007360000163316727
+        },
+        {
+          "linkAabb": 0.010239999741315842,
+          "triangleQueries": 0.02284800074994564,
+          "relativeTransforms": 0.01119999960064888,
+          "candidateFilter": 0.007296000141650438
+        },
+        {
+          "linkAabb": 0.010208000428974628,
+          "triangleQueries": 0.022495999932289124,
+          "relativeTransforms": 0.011168000288307667,
+          "candidateFilter": 0.007391999941319227
+        },
+        {
+          "linkAabb": 0.010239999741315842,
+          "triangleQueries": 0.023552000522613525,
+          "relativeTransforms": 0.01119999960064888,
+          "candidateFilter": 0.007391999941319227
+        },
+        {
+          "linkAabb": 0.011136000044643879,
+          "triangleQueries": 0.022495999932289124,
+          "relativeTransforms": 0.011168000288307667,
+          "candidateFilter": 0.007391999941319227
+        },
+        {
+          "linkAabb": 0.011487999930977821,
+          "triangleQueries": 0.02143999934196472,
+          "relativeTransforms": 0.010208000428974628,
+          "candidateFilter": 0.007391999941319227
+        },
+        {
+          "linkAabb": 0.011487999930977821,
+          "triangleQueries": 0.02252800017595291,
+          "relativeTransforms": 0.010048000141978264,
+          "candidateFilter": 0.007519999984651804
+        },
+        {
+          "linkAabb": 0.010239999741315842,
+          "triangleQueries": 0.0226879995316267,
+          "relativeTransforms": 0.010143999941647053,
+          "candidateFilter": 0.007296000141650438
+        },
+        {
+          "linkAabb": 0.01142400037497282,
+          "triangleQueries": 0.021727999672293663,
+          "relativeTransforms": 0.012256000190973282,
+          "candidateFilter": 0.03903999924659729
+        },
+        {
+          "linkAabb": 0.010239999741315842,
+          "triangleQueries": 0.02287999913096428,
+          "relativeTransforms": 0.011136000044643879,
+          "candidateFilter": 0.007135999854654074
+        },
+        {
+          "linkAabb": 0.010239999741315842,
+          "triangleQueries": 0.022655999287962914,
+          "relativeTransforms": 0.0098879998549819,
+          "candidateFilter": 0.007360000163316727
+        },
+        {
+          "linkAabb": 0.011648000217974186,
+          "triangleQueries": 0.02127999998629093,
+          "relativeTransforms": 0.01119999960064888,
+          "candidateFilter": 0.007391999941319227
+        },
+        {
+          "linkAabb": 0.01119999960064888,
+          "triangleQueries": 0.02470399998128414,
+          "relativeTransforms": 0.011264000087976456,
+          "candidateFilter": 0.007327999919652939
+        },
+        {
+          "linkAabb": 0.01152000017464161,
+          "triangleQueries": 0.024191999807953835,
+          "relativeTransforms": 0.011168000288307667,
+          "candidateFilter": 0.007007999811321497
+        },
+        {
+          "linkAabb": 0.011103999800980091,
+          "triangleQueries": 0.02304000034928322,
+          "relativeTransforms": 0.010208000428974628,
+          "candidateFilter": 0.007360000163316727
+        }
+      ],
+      "articulated": [
+        {
+          "linkAabb": 0.010208000428974628,
+          "triangleQueries": 0.02316799946129322,
+          "relativeTransforms": 0.01283199992030859,
+          "candidateFilter": 0.019360000267624855,
+          "hierarchyRefit": 0.011455999687314034
+        },
+        {
+          "linkAabb": 0.010239999741315842,
+          "triangleQueries": 0.02316799946129322,
+          "relativeTransforms": 0.04531199857592583,
+          "candidateFilter": 0.019392000511288643,
+          "hierarchyRefit": 0.011487999930977821
+        },
+        {
+          "linkAabb": 0.010239999741315842,
+          "triangleQueries": 0.02179200015962124,
+          "relativeTransforms": 0.012736000120639801,
+          "candidateFilter": 0.019328000023961067,
+          "hierarchyRefit": 0.011455999687314034
+        },
+        {
+          "linkAabb": 0.010111999697983265,
+          "triangleQueries": 0.022592000663280487,
+          "relativeTransforms": 0.01408000010997057,
+          "candidateFilter": 0.02022399939596653,
+          "hierarchyRefit": 0.011455999687314034
+        },
+        {
+          "linkAabb": 0.011359999887645245,
+          "triangleQueries": 0.02316799946129322,
+          "relativeTransforms": 0.014368000440299511,
+          "candidateFilter": 0.019328000023961067,
+          "hierarchyRefit": 0.011487999930977821
+        },
+        {
+          "linkAabb": 0.01142400037497282,
+          "triangleQueries": 0.022784000262618065,
+          "relativeTransforms": 0.013504000380635262,
+          "candidateFilter": 0.019392000511288643,
+          "hierarchyRefit": 0.011487999930977821
+        },
+        {
+          "linkAabb": 0.011455999687314034,
+          "triangleQueries": 0.02304000034928322,
+          "relativeTransforms": 0.014399999752640724,
+          "candidateFilter": 0.01929599978029728,
+          "hierarchyRefit": 0.011455999687314034
+        },
+        {
+          "linkAabb": 0.011359999887645245,
+          "triangleQueries": 0.022943999618291855,
+          "relativeTransforms": 0.014015999622642994,
+          "candidateFilter": 0.019328000023961067,
+          "hierarchyRefit": 0.011487999930977821
+        },
+        {
+          "linkAabb": 0.011455999687314034,
+          "triangleQueries": 0.02175999991595745,
+          "relativeTransforms": 0.01375999953597784,
+          "candidateFilter": 0.019392000511288643,
+          "hierarchyRefit": 0.011487999930977821
+        },
+        {
+          "linkAabb": 0.01158399973064661,
+          "triangleQueries": 0.023360000923275948,
+          "relativeTransforms": 0.013439999893307686,
+          "candidateFilter": 0.019392000511288643,
+          "hierarchyRefit": 0.01142400037497282
+        },
+        {
+          "linkAabb": 0.011136000044643879,
+          "triangleQueries": 0.02160000056028366,
+          "relativeTransforms": 0.013183999806642532,
+          "candidateFilter": 0.019392000511288643,
+          "hierarchyRefit": 0.011231999844312668
+        },
+        {
+          "linkAabb": 0.011231999844312668,
+          "triangleQueries": 0.023296000435948372,
+          "relativeTransforms": 0.012959999963641167,
+          "candidateFilter": 0.019360000267624855,
+          "hierarchyRefit": 0.011455999687314034
+        },
+        {
+          "linkAabb": 0.010367999784648418,
+          "triangleQueries": 0.023360000923275948,
+          "relativeTransforms": 0.012543999589979649,
+          "candidateFilter": 0.020287999883294106,
+          "hierarchyRefit": 0.011359999887645245
+        },
+        {
+          "linkAabb": 0.010239999741315842,
+          "triangleQueries": 0.023455999791622162,
+          "relativeTransforms": 0.010944000445306301,
+          "candidateFilter": 0.019392000511288643,
+          "hierarchyRefit": 0.011455999687314034
+        },
+        {
+          "linkAabb": 0.010239999741315842,
+          "triangleQueries": 0.021503999829292297,
+          "relativeTransforms": 0.04076800122857094,
+          "candidateFilter": 0.019392000511288643,
+          "hierarchyRefit": 0.011264000087976456
+        },
+        {
+          "linkAabb": 0.010208000428974628,
+          "triangleQueries": 0.023423999547958374,
+          "relativeTransforms": 0.04095999896526337,
+          "candidateFilter": 0.019392000511288643,
+          "hierarchyRefit": 0.01152000017464161
+        },
+        {
+          "linkAabb": 0.010208000428974628,
+          "triangleQueries": 0.021983999758958817,
+          "relativeTransforms": 0.015552000142633915,
+          "candidateFilter": 0.019360000267624855,
+          "hierarchyRefit": 0.01142400037497282
+        },
+        {
+          "linkAabb": 0.010432000271975994,
+          "triangleQueries": 0.022304000332951546,
+          "relativeTransforms": 0.013887999579310417,
+          "candidateFilter": 0.02022399939596653,
+          "hierarchyRefit": 0.011296000331640244
+        },
+        {
+          "linkAabb": 0.010239999741315842,
+          "triangleQueries": 0.023455999791622162,
+          "relativeTransforms": 0.013632000423967838,
+          "candidateFilter": 0.019360000267624855,
+          "hierarchyRefit": 0.011455999687314034
+        },
+        {
+          "linkAabb": 0.010111999697983265,
+          "triangleQueries": 0.021503999829292297,
+          "relativeTransforms": 0.013632000423967838,
+          "candidateFilter": 0.019328000023961067,
+          "hierarchyRefit": 0.01142400037497282
+        },
+        {
+          "linkAabb": 0.0098879998549819,
+          "triangleQueries": 0.02316799946129322,
+          "relativeTransforms": 0.010623999871313572,
+          "candidateFilter": 0.019360000267624855,
+          "hierarchyRefit": 0.011168000288307667
+        },
+        {
+          "linkAabb": 0.01142400037497282,
+          "triangleQueries": 0.022975999861955643,
+          "relativeTransforms": 0.014592000283300877,
+          "candidateFilter": 0.020287999883294106,
+          "hierarchyRefit": 0.01142400037497282
+        },
+        {
+          "linkAabb": 0.011455999687314034,
+          "triangleQueries": 0.02271999977529049,
+          "relativeTransforms": 0.014944000169634819,
+          "candidateFilter": 0.01942400075495243,
+          "hierarchyRefit": 0.011455999687314034
+        },
+        {
+          "linkAabb": 0.009855999611318111,
+          "triangleQueries": 0.02284800074994564,
+          "relativeTransforms": 0.014976000413298607,
+          "candidateFilter": 0.019392000511288643,
+          "hierarchyRefit": 0.011487999930977821
+        },
+        {
+          "linkAabb": 0.010239999741315842,
+          "triangleQueries": 0.021663999184966087,
+          "relativeTransforms": 0.013151999562978745,
+          "candidateFilter": 0.020320000126957893,
+          "hierarchyRefit": 0.011680000461637974
+        },
+        {
+          "linkAabb": 0.010208000428974628,
+          "triangleQueries": 0.023552000522613525,
+          "relativeTransforms": 0.013248000293970108,
+          "candidateFilter": 0.019392000511288643,
+          "hierarchyRefit": 0.01142400037497282
+        },
+        {
+          "linkAabb": 0.010239999741315842,
+          "triangleQueries": 0.025887999683618546,
+          "relativeTransforms": 0.011711999773979187,
+          "candidateFilter": 0.02054399996995926,
+          "hierarchyRefit": 0.011455999687314034
+        },
+        {
+          "linkAabb": 0.010239999741315842,
+          "triangleQueries": 0.022495999932289124,
+          "relativeTransforms": 0.015072000212967396,
+          "candidateFilter": 0.019360000267624855,
+          "hierarchyRefit": 0.011455999687314034
+        },
+        {
+          "linkAabb": 0.010080000385642052,
+          "triangleQueries": 0.023391999304294586,
+          "relativeTransforms": 0.012608000077307224,
+          "candidateFilter": 0.019519999623298645,
+          "hierarchyRefit": 0.011455999687314034
+        },
+        {
+          "linkAabb": 0.01119999960064888,
+          "triangleQueries": 0.02348800003528595,
+          "relativeTransforms": 0.012415999546647072,
+          "candidateFilter": 0.019392000511288643,
+          "hierarchyRefit": 0.011487999930977821
+        }
+      ]
+    },
+    "stageMedianMs": {
+      "flat": {
+        "linkAabb": 0.01068799989297986,
+        "triangleQueries": 0.022943999618291855,
+        "relativeTransforms": 0.011168000288307667,
+        "candidateFilter": 0.007360000163316727
+      },
+      "articulated": {
+        "linkAabb": 0.010239999741315842,
+        "triangleQueries": 0.02300800010561943,
+        "relativeTransforms": 0.013632000423967838,
+        "candidateFilter": 0.019392000511288643,
+        "hierarchyRefit": 0.011455999687314034
+      }
+    }
+  },
+  {
+    "scene": "panda_1_layout",
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "poses": 5,
+    "rounds": 30,
+    "bounds": "aabb",
+    "flatMedianMs": 1.5004499873612076,
+    "articulatedMedianMs": 1.5095499984454364,
+    "speedup": 0.9939717060755854,
+    "eligiblePosePairs": 445,
+    "flatPosePairs": 75,
+    "articulatedPosePairs": 75,
+    "flatTriangleTasks": 15984,
+    "articulatedTriangleTasks": 15984,
+    "collisionPoses": 4,
+    "collisionPairs": 17,
+    "pairsByPose": [
+      [],
+      [
+        [
+          "bunny.1",
+          "panda1.panda_hand"
+        ],
+        [
+          "bunny.1",
+          "panda1.panda_link5"
+        ],
+        [
+          "bunny.1",
+          "panda1.panda_link6"
+        ]
+      ],
+      [
+        [
+          "dragon.1",
+          "panda1.panda_hand"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link4"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link5"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link6"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_link7"
+        ],
+        [
+          "dragon.1",
+          "panda1.panda_rightfinger"
+        ]
+      ],
+      [
+        [
+          "bunny.2",
+          "panda1.panda_hand"
+        ],
+        [
+          "bunny.2",
+          "panda1.panda_link5"
+        ]
+      ],
+      [
+        [
+          "dragon.2",
+          "panda1.panda_hand"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_leftfinger"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_link4"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_link5"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_link6"
+        ],
+        [
+          "dragon.2",
+          "panda1.panda_rightfinger"
+        ]
+      ]
+    ],
+    "samplesMs": {
+      "flat": [
+        9.733599988976493,
+        1.500399986980483,
+        1.473200012696907,
+        1.4749999972991645,
+        1.4608000055886805,
+        1.5532999823335558,
+        1.4668999938294291,
+        1.4773999864701182,
+        1.5287999995052814,
+        1.5004999877419323,
+        1.5536999853793532,
+        1.4670999953523278,
+        1.4686000067740679,
+        1.4846999838482589,
+        1.5016999968793243,
+        1.515100011602044,
+        1.5143000055104494,
+        1.4701999898534268,
+        1.4961000124458224,
+        1.5087000210769475,
+        1.4921000110916793,
+        1.4643000031355768,
+        1.497599994763732,
+        1.5225000097416341,
+        1.5300000086426735,
+        1.5384999860543758,
+        1.5703999961260706,
+        1.574800000526011,
+        1.5598000027239323,
+        1.4664999907836318
+      ],
+      "articulated": [
+        1.5581999905407429,
+        1.5187000099103898,
+        1.5036999830044806,
+        1.5094999980647117,
+        1.5161999908741564,
+        1.568300009239465,
+        1.5076000127010047,
+        1.508000015746802,
+        1.5008999907877296,
+        1.5027000044938177,
+        1.5233000158332288,
+        1.5078000142239034,
+        1.505899999756366,
+        1.50830001803115,
+        1.509599998826161,
+        1.4934999926481396,
+        1.5014999953564256,
+        1.5019999991636723,
+        1.504399988334626,
+        1.5425999881699681,
+        1.587400009157136,
+        1.5319999947678298,
+        1.5438999980688095,
+        1.5133000269997865,
+        1.5045000181999058,
+        1.526299980469048,
+        1.4999000122770667,
+        1.5324999985750765,
+        1.5205999952740967,
+        1.5681000077165663
+      ]
+    },
+    "stageSamplesMs": {
+      "flat": [
+        {
+          "linkAabb": 0.009151999838650227,
+          "triangleQueries": 1.3229440450668335,
+          "relativeTransforms": 0.010048000141978264,
+          "candidateFilter": 0.007135999854654074
+        },
+        {
+          "linkAabb": 0.009216000325977802,
+          "triangleQueries": 1.2933759689331055,
+          "relativeTransforms": 0.009983999654650688,
+          "candidateFilter": 0.007104000076651573
+        },
+        {
+          "linkAabb": 0.00940799992531538,
+          "triangleQueries": 1.3227519989013672,
+          "relativeTransforms": 0.009983999654650688,
+          "candidateFilter": 0.007135999854654074
+        },
+        {
+          "linkAabb": 0.007968000136315823,
+          "triangleQueries": 1.3249280452728271,
+          "relativeTransforms": 0.009983999654650688,
+          "candidateFilter": 0.007135999854654074
+        },
+        {
+          "linkAabb": 0.008031999692320824,
+          "triangleQueries": 1.3213119506835938,
+          "relativeTransforms": 0.009727999567985535,
+          "candidateFilter": 0.007424000184983015
+        },
+        {
+          "linkAabb": 0.007968000136315823,
+          "triangleQueries": 1.3237440586090088,
+          "relativeTransforms": 0.009983999654650688,
+          "candidateFilter": 0.006943999789655209
+        },
+        {
+          "linkAabb": 0.009535999968647957,
+          "triangleQueries": 1.2835520505905151,
+          "relativeTransforms": 0.009952000342309475,
+          "candidateFilter": 0.007840000092983246
+        },
+        {
+          "linkAabb": 0.008063999935984612,
+          "triangleQueries": 1.2902719974517822,
+          "relativeTransforms": 0.00979200005531311,
+          "candidateFilter": 0.006912000011652708
+        },
+        {
+          "linkAabb": 0.0080960001796484,
+          "triangleQueries": 1.3169599771499634,
+          "relativeTransforms": 0.0098879998549819,
+          "candidateFilter": 0.007872000336647034
+        },
+        {
+          "linkAabb": 0.007903999648988247,
+          "triangleQueries": 1.3202240467071533,
+          "relativeTransforms": 0.010015999898314476,
+          "candidateFilter": 0.007071999832987785
+        },
+        {
+          "linkAabb": 0.009696000255644321,
+          "triangleQueries": 1.3188799619674683,
+          "relativeTransforms": 0.009952000342309475,
+          "candidateFilter": 0.007903999648988247
+        },
+        {
+          "linkAabb": 0.00979200005531311,
+          "triangleQueries": 1.2870080471038818,
+          "relativeTransforms": 0.009952000342309475,
+          "candidateFilter": 0.007135999854654074
+        },
+        {
+          "linkAabb": 0.007968000136315823,
+          "triangleQueries": 1.3255360126495361,
+          "relativeTransforms": 0.009920000098645687,
+          "candidateFilter": 0.007199999876320362
+        },
+        {
+          "linkAabb": 0.007135999854654074,
+          "triangleQueries": 1.2761600017547607,
+          "relativeTransforms": 0.00687999976798892,
+          "candidateFilter": 0.004544000141322613
+        },
+        {
+          "linkAabb": 0.006016000173985958,
+          "triangleQueries": 1.321023941040039,
+          "relativeTransforms": 0.00684799998998642,
+          "candidateFilter": 0.004288000054657459
+        },
+        {
+          "linkAabb": 0.00687999976798892,
+          "triangleQueries": 1.2870399951934814,
+          "relativeTransforms": 0.006816000211983919,
+          "candidateFilter": 0.004064000211656094
+        },
+        {
+          "linkAabb": 0.005439999978989363,
+          "triangleQueries": 1.2990399599075317,
+          "relativeTransforms": 0.007135999854654074,
+          "candidateFilter": 0.004511999897658825
+        },
+        {
+          "linkAabb": 0.00687999976798892,
+          "triangleQueries": 1.2659200429916382,
+          "relativeTransforms": 0.006527999881654978,
+          "candidateFilter": 0.0049600000493228436
+        },
+        {
+          "linkAabb": 0.005152000114321709,
+          "triangleQueries": 1.3087040185928345,
+          "relativeTransforms": 0.00684799998998642,
+          "candidateFilter": 0.004544000141322613
+        },
+        {
+          "linkAabb": 0.004927999805659056,
+          "triangleQueries": 1.3483840227127075,
+          "relativeTransforms": 0.0074880002066493034,
+          "candidateFilter": 0.004352000076323748
+        },
+        {
+          "linkAabb": 0.0050559998489916325,
+          "triangleQueries": 1.353600025177002,
+          "relativeTransforms": 0.006560000125318766,
+          "candidateFilter": 0.005119999870657921
+        },
+        {
+          "linkAabb": 0.00687999976798892,
+          "triangleQueries": 1.2898240089416504,
+          "relativeTransforms": 0.006816000211983919,
+          "candidateFilter": 0.004383999854326248
+        },
+        {
+          "linkAabb": 0.005119999870657921,
+          "triangleQueries": 1.3189760446548462,
+          "relativeTransforms": 0.006560000125318766,
+          "candidateFilter": 0.005119999870657921
+        },
+        {
+          "linkAabb": 0.006463999859988689,
+          "triangleQueries": 1.3583680391311646,
+          "relativeTransforms": 0.006912000011652708,
+          "candidateFilter": 0.004511999897658825
+        },
+        {
+          "linkAabb": 0.005024000070989132,
+          "triangleQueries": 1.2908480167388916,
+          "relativeTransforms": 0.0066559999249875546,
+          "candidateFilter": 0.004480000119656324
+        },
+        {
+          "linkAabb": 0.007360000163316727,
+          "triangleQueries": 1.333631992340088,
+          "relativeTransforms": 0.00684799998998642,
+          "candidateFilter": 0.004383999854326248
+        },
+        {
+          "linkAabb": 0.005247999913990498,
+          "triangleQueries": 1.3349119424819946,
+          "relativeTransforms": 0.006271999794989824,
+          "candidateFilter": 0.0046720001846551895
+        },
+        {
+          "linkAabb": 0.006912000011652708,
+          "triangleQueries": 1.320863962173462,
+          "relativeTransforms": 0.00687999976798892,
+          "candidateFilter": 0.00431999983265996
+        },
+        {
+          "linkAabb": 0.005119999870657921,
+          "triangleQueries": 1.3601280450820923,
+          "relativeTransforms": 0.006304000038653612,
+          "candidateFilter": 0.004575999919325113
+        },
+        {
+          "linkAabb": 0.005311999935656786,
+          "triangleQueries": 1.2931519746780396,
+          "relativeTransforms": 0.0066559999249875546,
+          "candidateFilter": 0.004416000097990036
+        }
+      ],
+      "articulated": [
+        {
+          "linkAabb": 0.010816000401973724,
+          "triangleQueries": 1.3142399787902832,
+          "relativeTransforms": 0.012575999833643436,
+          "candidateFilter": 0.028384000062942505,
+          "hierarchyRefit": 0.009664000011980534
+        },
+        {
+          "linkAabb": 0.009344000369310379,
+          "triangleQueries": 1.3117120265960693,
+          "relativeTransforms": 0.01190400030463934,
+          "candidateFilter": 0.028416000306606293,
+          "hierarchyRefit": 0.01119999960064888
+        },
+        {
+          "linkAabb": 0.007968000136315823,
+          "triangleQueries": 1.3132799863815308,
+          "relativeTransforms": 0.012896000407636166,
+          "candidateFilter": 0.02812799997627735,
+          "hierarchyRefit": 0.011552000418305397
+        },
+        {
+          "linkAabb": 0.009664000011980534,
+          "triangleQueries": 1.31331205368042,
+          "relativeTransforms": 0.01408000010997057,
+          "candidateFilter": 0.02844800055027008,
+          "hierarchyRefit": 0.01119999960064888
+        },
+        {
+          "linkAabb": 0.009279999881982803,
+          "triangleQueries": 1.3101439476013184,
+          "relativeTransforms": 0.012191999703645706,
+          "candidateFilter": 0.028416000306606293,
+          "hierarchyRefit": 0.01119999960064888
+        },
+        {
+          "linkAabb": 0.0098879998549819,
+          "triangleQueries": 1.313599944114685,
+          "relativeTransforms": 0.011103999800980091,
+          "candidateFilter": 0.02844800055027008,
+          "hierarchyRefit": 0.010015999898314476
+        },
+        {
+          "linkAabb": 0.009216000325977802,
+          "triangleQueries": 1.311776041984558,
+          "relativeTransforms": 0.012032000347971916,
+          "candidateFilter": 0.02848000079393387,
+          "hierarchyRefit": 0.010015999898314476
+        },
+        {
+          "linkAabb": 0.008031999692320824,
+          "triangleQueries": 1.3143359422683716,
+          "relativeTransforms": 0.012864000163972378,
+          "candidateFilter": 0.02643200010061264,
+          "hierarchyRefit": 0.0098879998549819
+        },
+        {
+          "linkAabb": 0.007840000092983246,
+          "triangleQueries": 1.3133440017700195,
+          "relativeTransforms": 0.011615999974310398,
+          "candidateFilter": 0.028416000306606293,
+          "hierarchyRefit": 0.011231999844312668
+        },
+        {
+          "linkAabb": 0.011392000131309032,
+          "triangleQueries": 1.3137279748916626,
+          "relativeTransforms": 0.011071999557316303,
+          "candidateFilter": 0.028416000306606293,
+          "hierarchyRefit": 0.010080000385642052
+        },
+        {
+          "linkAabb": 0.008031999692320824,
+          "triangleQueries": 1.314303994178772,
+          "relativeTransforms": 0.010239999741315842,
+          "candidateFilter": 0.029823999851942062,
+          "hierarchyRefit": 0.011231999844312668
+        },
+        {
+          "linkAabb": 0.008128000423312187,
+          "triangleQueries": 1.3116480112075806,
+          "relativeTransforms": 0.011168000288307667,
+          "candidateFilter": 0.028416000306606293,
+          "hierarchyRefit": 0.010048000141978264
+        },
+        {
+          "linkAabb": 0.00508800009265542,
+          "triangleQueries": 1.3125439882278442,
+          "relativeTransforms": 0.007872000336647034,
+          "candidateFilter": 0.025312000885605812,
+          "hierarchyRefit": 0.006912000011652708
+        },
+        {
+          "linkAabb": 0.00598399993032217,
+          "triangleQueries": 1.3079999685287476,
+          "relativeTransforms": 0.007007999811321497,
+          "candidateFilter": 0.025312000885605812,
+          "hierarchyRefit": 0.006432000081986189
+        },
+        {
+          "linkAabb": 0.006688000168651342,
+          "triangleQueries": 1.3090239763259888,
+          "relativeTransforms": 0.006688000168651342,
+          "candidateFilter": 0.025151999667286873,
+          "hierarchyRefit": 0.006943999789655209
+        },
+        {
+          "linkAabb": 0.00508800009265542,
+          "triangleQueries": 1.3082879781723022,
+          "relativeTransforms": 0.00687999976798892,
+          "candidateFilter": 0.025312000885605812,
+          "hierarchyRefit": 0.006591999903321266
+        },
+        {
+          "linkAabb": 0.005280000157654285,
+          "triangleQueries": 1.3089280128479004,
+          "relativeTransforms": 0.00723200011998415,
+          "candidateFilter": 0.02534399926662445,
+          "hierarchyRefit": 0.006624000146985054
+        },
+        {
+          "linkAabb": 0.0060800001956522465,
+          "triangleQueries": 1.3110079765319824,
+          "relativeTransforms": 0.006752000190317631,
+          "candidateFilter": 0.025280000641942024,
+          "hierarchyRefit": 0.008415999822318554
+        },
+        {
+          "linkAabb": 0.006144000217318535,
+          "triangleQueries": 1.3113919496536255,
+          "relativeTransforms": 0.007424000184983015,
+          "candidateFilter": 0.02521600015461445,
+          "hierarchyRefit": 0.007040000054985285
+        },
+        {
+          "linkAabb": 0.007360000163316727,
+          "triangleQueries": 1.3078080415725708,
+          "relativeTransforms": 0.006816000211983919,
+          "candidateFilter": 0.025248000398278236,
+          "hierarchyRefit": 0.006560000125318766
+        },
+        {
+          "linkAabb": 0.006335999816656113,
+          "triangleQueries": 1.3099839687347412,
+          "relativeTransforms": 0.007615999784320593,
+          "candidateFilter": 0.025312000885605812,
+          "hierarchyRefit": 0.0066559999249875546
+        },
+        {
+          "linkAabb": 0.005247999913990498,
+          "triangleQueries": 1.3118720054626465,
+          "relativeTransforms": 0.006624000146985054,
+          "candidateFilter": 0.02518399991095066,
+          "hierarchyRefit": 0.006688000168651342
+        },
+        {
+          "linkAabb": 0.007040000054985285,
+          "triangleQueries": 1.3099199533462524,
+          "relativeTransforms": 0.006816000211983919,
+          "candidateFilter": 0.025087999179959297,
+          "hierarchyRefit": 0.006783999968320131
+        },
+        {
+          "linkAabb": 0.00595200015231967,
+          "triangleQueries": 1.3083200454711914,
+          "relativeTransforms": 0.006976000033318996,
+          "candidateFilter": 0.02505600079894066,
+          "hierarchyRefit": 0.00854399986565113
+        },
+        {
+          "linkAabb": 0.006304000038653612,
+          "triangleQueries": 1.312351942062378,
+          "relativeTransforms": 0.0074880002066493034,
+          "candidateFilter": 0.025280000641942024,
+          "hierarchyRefit": 0.00848000030964613
+        },
+        {
+          "linkAabb": 0.006207999773323536,
+          "triangleQueries": 1.3090239763259888,
+          "relativeTransforms": 0.0074880002066493034,
+          "candidateFilter": 0.025919999927282333,
+          "hierarchyRefit": 0.00863999966531992
+        },
+        {
+          "linkAabb": 0.005535999778658152,
+          "triangleQueries": 1.3089920282363892,
+          "relativeTransforms": 0.00723200011998415,
+          "candidateFilter": 0.025151999667286873,
+          "hierarchyRefit": 0.006688000168651342
+        },
+        {
+          "linkAabb": 0.005247999913990498,
+          "triangleQueries": 1.3127360343933105,
+          "relativeTransforms": 0.006752000190317631,
+          "candidateFilter": 0.024927999824285507,
+          "hierarchyRefit": 0.006816000211983919
+        },
+        {
+          "linkAabb": 0.006912000011652708,
+          "triangleQueries": 1.3090239763259888,
+          "relativeTransforms": 0.006624000146985054,
+          "candidateFilter": 0.025696000084280968,
+          "hierarchyRefit": 0.006624000146985054
+        },
+        {
+          "linkAabb": 0.00723200011998415,
+          "triangleQueries": 1.3217600584030151,
+          "relativeTransforms": 0.00800000037997961,
+          "candidateFilter": 0.02505600079894066,
+          "hierarchyRefit": 0.006463999859988689
+        }
+      ]
+    },
+    "stageMedianMs": {
+      "flat": {
+        "linkAabb": 0.007023999933153391,
+        "triangleQueries": 1.3196000456809998,
+        "relativeTransforms": 0.007023999933153391,
+        "candidateFilter": 0.005039999959990382
+      },
+      "articulated": {
+        "linkAabb": 0.006976000033318996,
+        "triangleQueries": 1.311680018901825,
+        "relativeTransforms": 0.007551999995484948,
+        "candidateFilter": 0.02532800007611513,
+        "hierarchyRefit": 0.008448000065982342
+      }
+    }
+  },
+  {
+    "scene": "panda_10_layout",
+    "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+    "poses": 5,
+    "rounds": 30,
+    "bounds": "aabb",
+    "flatMedianMs": 0.44809999235440046,
+    "articulatedMedianMs": 0.4887999966740608,
+    "speedup": 0.9167348514799607,
+    "eligiblePosePairs": 29475,
+    "flatPosePairs": 649,
+    "articulatedPosePairs": 649,
+    "flatTriangleTasks": 128988,
+    "articulatedTriangleTasks": 128988,
+    "collisionPoses": 3,
+    "collisionPairs": 8,
+    "pairsByPose": [
+      [
+        [
+          "panda2.panda_link5",
+          "panda3.panda_hand"
+        ],
+        [
+          "panda4.panda_link5",
+          "panda5.panda_hand"
+        ],
+        [
+          "panda6.panda_hand",
+          "panda7.panda_link5"
+        ],
+        [
+          "panda8.panda_hand",
+          "panda9.panda_link5"
+        ]
+      ],
+      [],
+      [
+        [
+          "panda2.panda_link5",
+          "panda3.panda_hand"
+        ],
+        [
+          "panda4.panda_link5",
+          "panda5.panda_hand"
+        ]
+      ],
+      [
+        [
+          "panda6.panda_hand",
+          "panda7.panda_link5"
+        ],
+        [
+          "panda8.panda_hand",
+          "panda9.panda_link5"
+        ]
+      ],
+      []
+    ],
+    "samplesMs": {
+      "flat": [
+        0.5747000104747713,
+        0.4800999886356294,
+        0.4549000004772097,
+        0.447300000814721,
+        0.43909999658353627,
+        0.4839000175707042,
+        0.4749999789055437,
+        0.46629999997094274,
+        0.44150001485832036,
+        0.4488999838940799,
+        0.46770001063123345,
+        0.5020999815315008,
+        0.45819999650120735,
+        0.4531000158749521,
+        0.49489998491480947,
+        0.433700013672933,
+        0.43929999810643494,
+        0.437400012742728,
+        0.4768999933730811,
+        0.4317999992053956,
+        0.4321000014897436,
+        0.444800010882318,
+        0.44579998939298093,
+        0.5038999952375889,
+        0.6169999833218753,
+        0.4434000002220273,
+        0.4254000086802989,
+        0.4288999771233648,
+        0.42810000013560057,
+        0.4416000156197697
+      ],
+      "articulated": [
+        0.5322000070009381,
+        0.5019000091124326,
+        0.49169998965226114,
+        0.4800999886356294,
+        0.48600000445730984,
+        0.5264000210445374,
+        0.6033999961800873,
+        0.5011000030208379,
+        0.47790000098757446,
+        0.4982000100426376,
+        0.5051999760325998,
+        0.5206000059843063,
+        0.48069999320432544,
+        0.4943000094499439,
+        0.49279999802820385,
+        0.46720000682398677,
+        0.4878999898210168,
+        0.5006999999750406,
+        0.48660000902600586,
+        0.46800001291558146,
+        0.4794000124093145,
+        0.4721999866887927,
+        0.471399980597198,
+        0.4822000046260655,
+        0.4910999850835651,
+        0.4783000040333718,
+        0.48970000352710485,
+        0.4921999934595078,
+        0.46790001215413213,
+        0.4735999973490834
+      ]
+    },
+    "stageSamplesMs": {
+      "flat": [
+        {
+          "linkAabb": 0.010239999741315842,
+          "triangleQueries": 0.04972799867391586,
+          "relativeTransforms": 0.014688000082969666,
+          "candidateFilter": 0.01104000024497509
+        },
+        {
+          "linkAabb": 0.01119999960064888,
+          "triangleQueries": 0.047168001532554626,
+          "relativeTransforms": 0.015263999812304974,
+          "candidateFilter": 0.02687999978661537
+        },
+        {
+          "linkAabb": 0.011136000044643879,
+          "triangleQueries": 0.046720001846551895,
+          "relativeTransforms": 0.015776000916957855,
+          "candidateFilter": 0.007135999854654074
+        },
+        {
+          "linkAabb": 0.011231999844312668,
+          "triangleQueries": 0.06265600025653839,
+          "relativeTransforms": 0.017920000478625298,
+          "candidateFilter": 0.007584000006318092
+        },
+        {
+          "linkAabb": 0.010048000141978264,
+          "triangleQueries": 0.04438399896025658,
+          "relativeTransforms": 0.015519999898970127,
+          "candidateFilter": 0.007455999962985516
+        },
+        {
+          "linkAabb": 0.01142400037497282,
+          "triangleQueries": 0.04668800160288811,
+          "relativeTransforms": 0.06140799820423126,
+          "candidateFilter": 0.007135999854654074
+        },
+        {
+          "linkAabb": 0.01158399973064661,
+          "triangleQueries": 0.04524800181388855,
+          "relativeTransforms": 0.014495999552309513,
+          "candidateFilter": 0.007903999648988247
+        },
+        {
+          "linkAabb": 0.01027199998497963,
+          "triangleQueries": 0.04153599962592125,
+          "relativeTransforms": 0.014720000326633453,
+          "candidateFilter": 0.05260799825191498
+        },
+        {
+          "linkAabb": 0.012032000347971916,
+          "triangleQueries": 0.051872000098228455,
+          "relativeTransforms": 0.055904000997543335,
+          "candidateFilter": 0.028991999104619026
+        },
+        {
+          "linkAabb": 0.010111999697983265,
+          "triangleQueries": 0.04995200037956238,
+          "relativeTransforms": 0.014879999682307243,
+          "candidateFilter": 0.007360000163316727
+        },
+        {
+          "linkAabb": 0.011487999930977821,
+          "triangleQueries": 0.05119999870657921,
+          "relativeTransforms": 0.014751999638974667,
+          "candidateFilter": 0.0072639998979866505
+        },
+        {
+          "linkAabb": 0.01119999960064888,
+          "triangleQueries": 0.0615679994225502,
+          "relativeTransforms": 0.014944000169634819,
+          "candidateFilter": 0.007391999941319227
+        },
+        {
+          "linkAabb": 0.01119999960064888,
+          "triangleQueries": 0.04073600098490715,
+          "relativeTransforms": 0.0144640002399683,
+          "candidateFilter": 0.007391999941319227
+        },
+        {
+          "linkAabb": 0.013439999893307686,
+          "triangleQueries": 0.04390399903059006,
+          "relativeTransforms": 0.0923520028591156,
+          "candidateFilter": 0.007199999876320362
+        },
+        {
+          "linkAabb": 0.012095999903976917,
+          "triangleQueries": 0.04368000105023384,
+          "relativeTransforms": 0.06310400366783142,
+          "candidateFilter": 0.028960000723600388
+        },
+        {
+          "linkAabb": 0.011487999930977821,
+          "triangleQueries": 0.03977600112557411,
+          "relativeTransforms": 0.01648000068962574,
+          "candidateFilter": 0.0077760000713169575
+        },
+        {
+          "linkAabb": 0.011648000217974186,
+          "triangleQueries": 0.0838719978928566,
+          "relativeTransforms": 0.053568001836538315,
+          "candidateFilter": 0.040383998304605484
+        },
+        {
+          "linkAabb": 0.009983999654650688,
+          "triangleQueries": 0.05708799883723259,
+          "relativeTransforms": 0.015519999898970127,
+          "candidateFilter": 0.04771199822425842
+        },
+        {
+          "linkAabb": 0.011103999800980091,
+          "triangleQueries": 0.0488319993019104,
+          "relativeTransforms": 0.014592000283300877,
+          "candidateFilter": 0.0074880002066493034
+        },
+        {
+          "linkAabb": 0.01104000024497509,
+          "triangleQueries": 0.054976001381874084,
+          "relativeTransforms": 0.06678400188684464,
+          "candidateFilter": 0.007360000163316727
+        },
+        {
+          "linkAabb": 0.011231999844312668,
+          "triangleQueries": 0.046431999653577805,
+          "relativeTransforms": 0.05651199817657471,
+          "candidateFilter": 0.007360000163316727
+        },
+        {
+          "linkAabb": 0.01119999960064888,
+          "triangleQueries": 0.04790399968624115,
+          "relativeTransforms": 0.06297600269317627,
+          "candidateFilter": 0.007391999941319227
+        },
+        {
+          "linkAabb": 0.012032000347971916,
+          "triangleQueries": 0.04598399996757507,
+          "relativeTransforms": 0.10175999999046326,
+          "candidateFilter": 0.007327999919652939
+        },
+        {
+          "linkAabb": 0.012032000347971916,
+          "triangleQueries": 0.045471999794244766,
+          "relativeTransforms": 0.05718399956822395,
+          "candidateFilter": 0.031007999554276466
+        },
+        {
+          "linkAabb": 0.011935999616980553,
+          "triangleQueries": 0.04870399832725525,
+          "relativeTransforms": 0.014527999795973301,
+          "candidateFilter": 0.007391999941319227
+        },
+        {
+          "linkAabb": 0.011168000288307667,
+          "triangleQueries": 0.055776000022888184,
+          "relativeTransforms": 0.09036800265312195,
+          "candidateFilter": 0.0072639998979866505
+        },
+        {
+          "linkAabb": 0.011231999844312668,
+          "triangleQueries": 0.04355200007557869,
+          "relativeTransforms": 0.09344000369310379,
+          "candidateFilter": 0.007296000141650438
+        },
+        {
+          "linkAabb": 0.012319999746978283,
+          "triangleQueries": 0.04137599840760231,
+          "relativeTransforms": 0.037248000502586365,
+          "candidateFilter": 0.007391999941319227
+        },
+        {
+          "linkAabb": 0.011872000060975552,
+          "triangleQueries": 0.06163199990987778,
+          "relativeTransforms": 0.014399999752640724,
+          "candidateFilter": 0.0072639998979866505
+        },
+        {
+          "linkAabb": 0.011615999974310398,
+          "triangleQueries": 0.058880001306533813,
+          "relativeTransforms": 0.09241600334644318,
+          "candidateFilter": 0.007360000163316727
+        }
+      ],
+      "articulated": [
+        {
+          "linkAabb": 0.011935999616980553,
+          "triangleQueries": 0.050016000866889954,
+          "relativeTransforms": 0.01462399959564209,
+          "candidateFilter": 0.043007999658584595,
+          "hierarchyRefit": 0.03548799827694893
+        },
+        {
+          "linkAabb": 0.011935999616980553,
+          "triangleQueries": 0.08787199854850769,
+          "relativeTransforms": 0.05049600079655647,
+          "candidateFilter": 0.04623999819159508,
+          "hierarchyRefit": 0.07132799923419952
+        },
+        {
+          "linkAabb": 0.011136000044643879,
+          "triangleQueries": 0.04601600021123886,
+          "relativeTransforms": 0.012095999903976917,
+          "candidateFilter": 0.11472000181674957,
+          "hierarchyRefit": 0.011487999930977821
+        },
+        {
+          "linkAabb": 0.010048000141978264,
+          "triangleQueries": 0.05008000135421753,
+          "relativeTransforms": 0.013567999936640263,
+          "candidateFilter": 0.11807999759912491,
+          "hierarchyRefit": 0.011487999930977821
+        },
+        {
+          "linkAabb": 0.011264000087976456,
+          "triangleQueries": 0.05004800111055374,
+          "relativeTransforms": 0.01206399966031313,
+          "candidateFilter": 0.11964800208806992,
+          "hierarchyRefit": 0.013151999562978745
+        },
+        {
+          "linkAabb": 0.010143999941647053,
+          "triangleQueries": 0.04396799951791763,
+          "relativeTransforms": 0.013632000423967838,
+          "candidateFilter": 0.08403199911117554,
+          "hierarchyRefit": 0.06345599889755249
+        },
+        {
+          "linkAabb": 0.011103999800980091,
+          "triangleQueries": 0.05798399820923805,
+          "relativeTransforms": 0.01568000018596649,
+          "candidateFilter": 0.039423998445272446,
+          "hierarchyRefit": 0.041471999138593674
+        },
+        {
+          "linkAabb": 0.011103999800980091,
+          "triangleQueries": 0.04479999840259552,
+          "relativeTransforms": 0.013279999606311321,
+          "candidateFilter": 0.05366399884223938,
+          "hierarchyRefit": 0.05584000051021576
+        },
+        {
+          "linkAabb": 0.011744000017642975,
+          "triangleQueries": 0.05011200159788132,
+          "relativeTransforms": 0.012032000347971916,
+          "candidateFilter": 0.09120000153779984,
+          "hierarchyRefit": 0.011487999930977821
+        },
+        {
+          "linkAabb": 0.011872000060975552,
+          "triangleQueries": 0.043935999274253845,
+          "relativeTransforms": 0.011744000017642975,
+          "candidateFilter": 0.081216000020504,
+          "hierarchyRefit": 0.011487999930977821
+        },
+        {
+          "linkAabb": 0.011359999887645245,
+          "triangleQueries": 0.04620800167322159,
+          "relativeTransforms": 0.019231999292969704,
+          "candidateFilter": 0.0427200011909008,
+          "hierarchyRefit": 0.03836800158023834
+        },
+        {
+          "linkAabb": 0.01119999960064888,
+          "triangleQueries": 0.03862399980425835,
+          "relativeTransforms": 0.012032000347971916,
+          "candidateFilter": 0.12700800597667694,
+          "hierarchyRefit": 0.011136000044643879
+        },
+        {
+          "linkAabb": 0.010080000385642052,
+          "triangleQueries": 0.055296000093221664,
+          "relativeTransforms": 0.014527999795973301,
+          "candidateFilter": 0.03846399858593941,
+          "hierarchyRefit": 0.04150399938225746
+        },
+        {
+          "linkAabb": 0.01104000024497509,
+          "triangleQueries": 0.05011200159788132,
+          "relativeTransforms": 0.012032000347971916,
+          "candidateFilter": 0.1178240031003952,
+          "hierarchyRefit": 0.011487999930977821
+        },
+        {
+          "linkAabb": 0.011264000087976456,
+          "triangleQueries": 0.04291199892759323,
+          "relativeTransforms": 0.01196799986064434,
+          "candidateFilter": 0.08745600283145905,
+          "hierarchyRefit": 0.013279999606311321
+        },
+        {
+          "linkAabb": 0.012512000277638435,
+          "triangleQueries": 0.05004800111055374,
+          "relativeTransforms": 0.011711999773979187,
+          "candidateFilter": 0.0963200032711029,
+          "hierarchyRefit": 0.013279999606311321
+        },
+        {
+          "linkAabb": 0.010111999697983265,
+          "triangleQueries": 0.05417599901556969,
+          "relativeTransforms": 0.012415999546647072,
+          "candidateFilter": 0.11689600348472595,
+          "hierarchyRefit": 0.011455999687314034
+        },
+        {
+          "linkAabb": 0.01152000017464161,
+          "triangleQueries": 0.05180799961090088,
+          "relativeTransforms": 0.015968000516295433,
+          "candidateFilter": 0.041760001331567764,
+          "hierarchyRefit": 0.011455999687314034
+        },
+        {
+          "linkAabb": 0.011071999557316303,
+          "triangleQueries": 0.05011200159788132,
+          "relativeTransforms": 0.011807999573647976,
+          "candidateFilter": 0.11574400216341019,
+          "hierarchyRefit": 0.011455999687314034
+        },
+        {
+          "linkAabb": 0.011455999687314034,
+          "triangleQueries": 0.05008000135421753,
+          "relativeTransforms": 0.011935999616980553,
+          "candidateFilter": 0.09548799693584442,
+          "hierarchyRefit": 0.011231999844312668
+        },
+        {
+          "linkAabb": 0.01152000017464161,
+          "triangleQueries": 0.05398400127887726,
+          "relativeTransforms": 0.015424000099301338,
+          "candidateFilter": 0.04179200157523155,
+          "hierarchyRefit": 0.04137599840760231
+        },
+        {
+          "linkAabb": 0.011168000288307667,
+          "triangleQueries": 0.050912000238895416,
+          "relativeTransforms": 0.01600000075995922,
+          "candidateFilter": 0.04233599826693535,
+          "hierarchyRefit": 0.011680000461637974
+        },
+        {
+          "linkAabb": 0.011168000288307667,
+          "triangleQueries": 0.05008000135421753,
+          "relativeTransforms": 0.011744000017642975,
+          "candidateFilter": 0.09759999811649323,
+          "hierarchyRefit": 0.011487999930977821
+        },
+        {
+          "linkAabb": 0.011455999687314034,
+          "triangleQueries": 0.05097600072622299,
+          "relativeTransforms": 0.0144640002399683,
+          "candidateFilter": 0.039264000952243805,
+          "hierarchyRefit": 0.04566400125622749
+        },
+        {
+          "linkAabb": 0.011071999557316303,
+          "triangleQueries": 0.0453759990632534,
+          "relativeTransforms": 0.016863999888300896,
+          "candidateFilter": 0.040192000567913055,
+          "hierarchyRefit": 0.05564799904823303
+        },
+        {
+          "linkAabb": 0.012095999903976917,
+          "triangleQueries": 0.05011200159788132,
+          "relativeTransforms": 0.012095999903976917,
+          "candidateFilter": 0.08399999886751175,
+          "hierarchyRefit": 0.06361600011587143
+        },
+        {
+          "linkAabb": 0.011807999573647976,
+          "triangleQueries": 0.05081599950790405,
+          "relativeTransforms": 0.012256000190973282,
+          "candidateFilter": 0.095551997423172,
+          "hierarchyRefit": 0.011455999687314034
+        },
+        {
+          "linkAabb": 0.012384000234305859,
+          "triangleQueries": 0.05011200159788132,
+          "relativeTransforms": 0.012223999947309494,
+          "candidateFilter": 0.11529599875211716,
+          "hierarchyRefit": 0.011264000087976456
+        },
+        {
+          "linkAabb": 0.01119999960064888,
+          "triangleQueries": 0.05011200159788132,
+          "relativeTransforms": 0.011807999573647976,
+          "candidateFilter": 0.0907519981265068,
+          "hierarchyRefit": 0.011487999930977821
+        },
+        {
+          "linkAabb": 0.011839999817311764,
+          "triangleQueries": 0.041919998824596405,
+          "relativeTransforms": 0.013663999736309052,
+          "candidateFilter": 0.09427200257778168,
+          "hierarchyRefit": 0.011455999687314034
+        }
+      ]
+    },
+    "stageMedianMs": {
+      "flat": {
+        "linkAabb": 0.011231999844312668,
+        "triangleQueries": 0.04753600060939789,
+        "relativeTransforms": 0.01720000058412552,
+        "candidateFilter": 0.007391999941319227
+      },
+      "articulated": {
+        "linkAabb": 0.011264000087976456,
+        "triangleQueries": 0.05009600147604942,
+        "relativeTransforms": 0.012335999868810177,
+        "candidateFilter": 0.08910400047898293,
+        "hierarchyRefit": 0.011584000196307898
+      }
+    }
+  }
+]

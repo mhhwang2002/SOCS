@@ -27,6 +27,17 @@ class AxisProfile:
         if self.exit_speed != self.cruise_speed:
             yield (1 - RAMP) * self.duration, "Decelerating"
 
+    def acceleration(self, elapsed):
+        """Signed acceleration, using the outgoing phase at each boundary."""
+        if not 0 <= elapsed < self.duration:
+            return 0.0
+        ramp = RAMP * self.duration
+        if elapsed < ramp:
+            return (self.cruise_speed - self.entry_speed) / ramp
+        if elapsed >= (1 - RAMP) * self.duration:
+            return (self.exit_speed - self.cruise_speed) / ramp
+        return 0.0
+
     def at(self, elapsed):
         if elapsed <= 0 and self.duration:
             return self.start, self.entry_speed

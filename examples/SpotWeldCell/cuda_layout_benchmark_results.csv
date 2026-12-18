@@ -1,0 +1,33 @@
+layout,robot,arms,bounds,stop_mode,poses,rounds,median_batch_ms,colliding_poses,returned_pairs,first_matches_all,device,matches_aabb
+abb_1_layout,ABB IRB 120,1,aabb,first_detection,5,15,1.0910000128205866,5,5,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+abb_1_layout,ABB IRB 120,1,aabb,all_detection,5,15,0.7482999935746193,5,15,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+abb_1_layout,ABB IRB 120,1,obb,first_detection,5,15,2.293800003826618,5,5,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+abb_1_layout,ABB IRB 120,1,obb,all_detection,5,15,1.9818000146187842,5,15,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+abb_1_layout,ABB IRB 120,1,sphere,first_detection,5,15,1.3204000133555382,5,5,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+abb_1_layout,ABB IRB 120,1,sphere,all_detection,5,15,0.9738000226207078,5,15,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+abb_1_layout,ABB IRB 120,1,26-dop,first_detection,5,15,2.814200008288026,5,5,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+abb_1_layout,ABB IRB 120,1,26-dop,all_detection,5,15,2.546499978052452,5,15,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+abb_10_layout,ABB IRB 120,10,aabb,first_detection,5,15,18.623199983267114,0,0,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+abb_10_layout,ABB IRB 120,10,aabb,all_detection,5,15,2.3250000085681677,0,0,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+abb_10_layout,ABB IRB 120,10,obb,first_detection,5,15,18.562499986728653,0,0,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+abb_10_layout,ABB IRB 120,10,obb,all_detection,5,15,1.8654000014066696,0,0,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+abb_10_layout,ABB IRB 120,10,sphere,first_detection,5,15,18.65459998953156,0,0,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+abb_10_layout,ABB IRB 120,10,sphere,all_detection,5,15,2.257799991639331,0,0,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+abb_10_layout,ABB IRB 120,10,26-dop,first_detection,5,15,18.64009999553673,0,0,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+abb_10_layout,ABB IRB 120,10,26-dop,all_detection,5,15,2.5513999862596393,0,0,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+panda_1_layout,Franka Panda,1,aabb,first_detection,5,15,1.5561000036541373,4,4,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+panda_1_layout,Franka Panda,1,aabb,all_detection,5,15,1.5096999995876104,4,17,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+panda_1_layout,Franka Panda,1,obb,first_detection,5,15,4.08780001453124,4,4,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+panda_1_layout,Franka Panda,1,obb,all_detection,5,15,4.013400000985712,4,17,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+panda_1_layout,Franka Panda,1,sphere,first_detection,5,15,1.7151999927591532,4,4,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+panda_1_layout,Franka Panda,1,sphere,all_detection,5,15,1.7325000080745667,4,17,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+panda_1_layout,Franka Panda,1,26-dop,first_detection,5,15,5.503699998371303,4,4,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+panda_1_layout,Franka Panda,1,26-dop,all_detection,5,15,5.41230000089854,4,17,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+panda_10_layout,Franka Panda,10,aabb,first_detection,5,15,2.1976999996695668,3,3,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+panda_10_layout,Franka Panda,10,aabb,all_detection,5,15,0.607299996772781,3,8,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+panda_10_layout,Franka Panda,10,obb,first_detection,5,15,2.246999996714294,3,3,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+panda_10_layout,Franka Panda,10,obb,all_detection,5,15,0.6531999970320612,3,8,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+panda_10_layout,Franka Panda,10,sphere,first_detection,5,15,2.1834999788552523,3,3,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+panda_10_layout,Franka Panda,10,sphere,all_detection,5,15,0.6092000112403184,3,8,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+panda_10_layout,Franka Panda,10,26-dop,first_detection,5,15,2.230499987490475,3,3,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
+panda_10_layout,Franka Panda,10,26-dop,all_detection,5,15,0.690099986968562,3,8,True,NVIDIA GeForce RTX 5080 Laptop GPU,True
