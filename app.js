@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id)
 const colors=[[.97,.48,.13],[.12,.64,.96],[.14,.78,.55],[.76,.5,.94]]
-const names=['기준안','개선안'], sides=['바닥','천장','좌','우']
+const names=['Baseline','Reduced'], sides=['Floor','Ceiling','Left','Right']
 let tick=0,playing=false,edit=false,focus=-1,plans,cell,renderers=[],slots=[1,1,0,0]
 let angle,elevation,zoom,dx,dy
 function reset(a=-1.06,e=.26){angle=a;elevation=e;zoom=1;dx=dy=0;paint()}
@@ -13,7 +13,7 @@ function placements(){
 }
 function renderer(canvas,replay){
  const gl=canvas.getContext('webgl2',{antialias:true})
- if(!gl)throw Error('WebGL 2 지원이 필요합니다. 브라우저의 그래픽 가속을 확인하세요.')
+ if(!gl)throw Error('WebGL 2 is required. Check your browser graphics acceleration.')
   const shader = (kind, source) => {
     const shader = gl.createShader(kind);
     gl.shaderSource(shader, source);
@@ -181,16 +181,16 @@ function renderer(canvas,replay){
 }
 
 const sec=t=>(t*.02).toFixed(2)
-const state=s=>({Move:'이동',Wait:'대기',Return:'복귀',Home:'Home'}[s]||s)
+const state=s=>({Move:'Move',Wait:'Wait',Return:'Return',Home:'Home'}[s]||s)
 function paint(){
  if(!plans)return
  $('clock').textContent=sec(tick)+' s';$('seek').value=tick
- $('play').textContent=playing?'Ⅱ 정지':'▶ 재생'
+ $('play').textContent=playing?'Ⅱ Pause':'▶ Play'
  document.querySelectorAll('.track i').forEach(x=>x.style.left=tick/9.01+'%')
- $('info').textContent=tick>=715&&tick<757?'R1 → R2, R3 → R4 승인 대기  ·  상대 로봇의 복귀 전반부 완료 후 15.14초에 출발  ·  대기 0.84초':
- tick>=884?'개선안 전원 Home  ·  '+(tick<901?'기준안 R1·R3 복귀 중':'기준안 전원 Home'):
- tick>=757?'R1·R3 복귀 후반  ·  기준안 2.88초 / 개선안 2.54초  ·  '+(tick>=828?'R2·R4 Home':'네 대 동시 복귀'):
- '시간표 막대를 선택하면 해당 명령으로 이동합니다. 두 화면은 같은 시각과 시점을 사용합니다.'
+ $('info').textContent=tick>=715&&tick<757?'R1 waits for R2 and R3 waits for R4 to finish their first return segments. Both resume at 15.14 s after a 0.84 s wait.':
+ tick>=884?'Reduced run complete  ·  '+(tick<901?'Baseline R1 and R3 returning':'Baseline complete'):
+ tick>=757?'R1 and R3 final return segment · Baseline 2.88 s / Reduced 2.54 s  ·  '+(tick>=828?'R2·R4 Home':'All four robots returning'):
+ 'Select a timeline bar to jump to a command. Both views share the same clock and camera.'
  plans.forEach((p,j)=>{
   if(edit&&j)return
   renderers[j](p)
@@ -234,11 +234,11 @@ async function load(file){
 async function start(){
  ;[cell,...plans]=await Promise.all(['cell','clear100','clear100_reduced'].map(load))
  plans.forEach((p,j)=>{
-  $('views').insertAdjacentHTML('beforeend',`<div class="card"><h3 id="h${j}">${names[j]} · ${sec(p.ticks)} s <span>Via ${p.via}개 · DEVS 검증</span></h3><div class="scene"><canvas id="c${j}"></canvas><div class="labels"></div></div><div class="states" id="s${j}"></div></div>`)
+  $('views').insertAdjacentHTML('beforeend',`<div class="card"><h3 id="h${j}">${names[j]} · ${sec(p.ticks)} s <span>${p.via} via points · DEVS verified</span></h3><div class="scene"><canvas id="c${j}"></canvas><div class="labels"></div></div><div class="states" id="s${j}"></div></div>`)
   renderers.push(renderer($('c'+j),cell))
   const rows=p.robots.map(r=>`<div class="bar">${r.name}<div class="track">${r.events.map(([a,b,s])=>`<em class="${({Move:'move',Wait:'hold',Return:'home'})[s]||'weld'}" title="${state(s)} · ${sec(a)}–${sec(b)} s" data-t="${a}" style="left:${a/9.01}%;width:${(b-a)/9.01}%">${s.startsWith('W0')||/^W\d/.test(s)?s.slice(1):''}</em>`).join('')}<i></i></div>${sec(r.times[3])}</div>`).join('')
-  $('charts').insertAdjacentHTML('beforeend',`<div><b>${names[j]} · 초</b>${rows}</div>`)
-  $('details').insertAdjacentHTML('beforeend',`<table><tr><th>${names[j]}</th><th>이동</th><th>용접</th><th>대기</th><th>완료 (초)</th><th>용접 순서</th></tr>${p.robots.map(r=>`<tr><td>${r.name}</td>${r.times.map(t=>`<td>${sec(t)}</td>`).join('')}<td>${r.points.map(x=>x[0]).join(' → ')}</td></tr>`).join('')}</table>`)
+  $('charts').insertAdjacentHTML('beforeend',`<div><b>${names[j]} · seconds</b>${rows}</div>`)
+  $('details').insertAdjacentHTML('beforeend',`<table><tr><th>${names[j]}</th><th>Move</th><th>Weld</th><th>Wait</th><th>Finish (s)</th><th>Weld sequence</th></tr>${p.robots.map(r=>`<tr><td>${r.name}</td>${r.times.map(t=>`<td>${sec(t)}</td>`).join('')}<td>${r.points.map(x=>x[0]).join(' → ')}</td></tr>`).join('')}</table>`)
  })
  $('loading').hidden=true
  document.querySelectorAll('.track').forEach(el=>el.onclick=e=>seek(+(e.target.dataset.t??Math.round((e.clientX-el.getBoundingClientRect().left)*901/el.clientWidth))))
@@ -265,6 +265,6 @@ async function start(){
  }
  window.onresize=paint;reset();configure();requestAnimationFrame(loop)
 }
-start().catch(e=>{$('loading').textContent='재생 준비 오류 · '+e.message;console.error(e)})
+start().catch(e=>{$('loading').textContent='Playback error · '+e.message;console.error(e)})
 
 
