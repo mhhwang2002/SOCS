@@ -231,7 +231,7 @@ def evaluate(pair, targets, hit, width, stats, *, conflicts=None, vcp=None, comm
             yield from expand(k + 'R')
         else:
             yield k
-    robots = {2: 'AD', 4: 'ABCD'}[len(pair)]
+    robots = 'ABCD'[:len(pair)]
     keys = [[item for k in (command_keys[r] if command_keys is not None else order.sequence(r, map(int, s))) for item in expand(k)] for r, s in zip(robots, pair)]
     cmds = {r: tuple((order.Command(r, i, k, range(len(targets[k])), targets[k]) for i, k in enumerate(seq[1::2]))) for r, seq in zip(robots, keys)}
     nodes = [(r, i) for r in cmds for i in range(len(cmds[r]))]
@@ -301,6 +301,7 @@ def evaluate(pair, targets, hit, width, stats, *, conflicts=None, vcp=None, comm
         if conflict(plan) is None:
             best = plan
             break
+    if best: stats['serial_ticks']=best[0]; stats['reverse_serial']=int(serial!=robots)
     root = schedule([])
     beam = [(frozenset(), conflict(root))]
     if beam[0][1] is None:

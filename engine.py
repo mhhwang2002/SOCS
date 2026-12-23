@@ -20,10 +20,10 @@ def motion(p,r):
     return mp.path(timed,rounding=r)
 
 class Solver:
-    def __init__(self,report=print,width=5):
+    def __init__(self,report=print,width=5,mesh=None):
         self.report=report
         self.width=width
-        self.mesh=Mesh()
+        self.mesh=mesh or Mesh()
         self.objects={}
         self.sweeps={}
         self.tracks={}
@@ -148,7 +148,7 @@ class Solver:
             events=[]
             tracks=[]
             dense=[]
-            routes=[[] for _ in range(9)]
+            routes=[[] for _ in job["moves"]]
             times=Counter()
             for robot,num,a,b,deps in trace:
                 if robot!=r:continue
@@ -163,7 +163,7 @@ class Solver:
                 assert len(tracks)==a
                 tracks.extend(tr[:-1])
                 if k in self.motions:
-                    status='Move' if j!=8 else 'Return'
+                    status='Move' if j!=len(routes)-1 else 'Return'
                     times['move']+=b-a
                     traj=self.motions[k]
                     dense.extend((traj.position(m*.005),0.) for m in range((b-a)*4))

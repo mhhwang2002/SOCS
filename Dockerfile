@@ -8,7 +8,7 @@ ENV OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONUNBUFFERED=1 PYTHONDONTWRITEB
 RUN pip install --no-cache-dir numpy==2.3.5
 COPY --from=build /build/mesh.so .
 COPY socs socs
-COPY shared.py engine.py geometry.py server.py input.gz ./
+COPY shared.py engine.py geometry.py server.py input.gz layout.py catalog.gz ./
 USER 65534:65534
 EXPOSE 8080
 CMD ["python","server.py"]

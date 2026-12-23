@@ -4,6 +4,7 @@ from threading import Lock
 from time import perf_counter
 import base64,gzip,json,os,traceback,gc
 from engine import Solver
+import layout
 
 LOCK=Lock()
 SITE=os.environ.get('SITE','https://socs-multirobotspots.onrender.com')
@@ -31,12 +32,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.path!='/optimize':return self.send_error(404)
         if self.headers.get('Origin')!=SITE:return self.send_error(403)
-        if self.headers.get('Content-Type')!='application/json' or not 0<int(self.headers.get('Content-Length','0'))<=200:
+        if self.headers.get('Content-Type')!='application/json' or not 0<int(self.headers.get('Content-Length','0'))<=2048:
             return self.send_error(400)
         try:
             body=json.loads(self.rfile.read(int(self.headers['Content-Length'])))
             width=body['width']
-            if type(width)!=int or width not in (1,3,5,10) or body['fixture']!='clear100':raise ValueError()
+            if type(width)!=int or width not in (1,3,5,10) or body['fixture'] not in ('clear100','layout'):raise ValueError()
+            if body['fixture']=='layout':layout.validate(body)
         except (TypeError,ValueError,KeyError):return self.send_error(400)
         if not LOCK.acquire(False):
             self.headers_for(409,'application/json')
@@ -49,12 +51,13 @@ class Handler(BaseHTTPRequestHandler):
                 if elapsed>900:raise TimeoutError()
                 self.emit(progress=message,elapsed=round(elapsed,2))
             progress('Preparing CPU mesh BVH')
-            result=Solver(progress,width).optimize()
+            result=layout.solve(body,progress) if body['fixture']=='layout' else Solver(progress,width).optimize()
             result['elapsed']=round(perf_counter()-t,3)
             result['width']=width
             progress('Validated. Encoding replay')
             packed=gzip.compress(json.dumps(result,separators=(',',':')).encode(),3)
             self.emit(result=base64.b64encode(packed).decode())
+        except layout.LayoutError as ex:self.emit(error=str(ex))
         except ConnectionError:pass
         except Exception:
             traceback.print_exc()

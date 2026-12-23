@@ -22,7 +22,7 @@ def fk(i,q,g):
     m=len(q)
     p=np.empty((m,L,4,3))
     sign=-1 if i<2 else 1
-    p[:,0,:3]=[[0,1,0],[-sign,0,0],[0,0,sign]]
+    p[:,0,:3]=D["axes"][i] if "axes" in D else [[0,1,0],[-sign,0,0],[0,0,sign]]
     p[:,0,3]=D['bases'][i]
     for j,(off,axis) in enumerate(D['joints']):
         b=p[:,j,:3]
@@ -71,16 +71,18 @@ class Mesh:
         k=self.test(self.nodes,self.tris,p,len(p),len(ids),np.array(ids,np.int32),np.array(pairs,np.int32),len(pairs))
         if k==-2:raise ValueError('Mesh limit')
         if k>=0:return k//len(pairs),pairs[k%len(pairs)]
-    def static(self,i,q):
-        p=fk(i,q,0.)
+    def static(self,i,q,g=0.,sheet=None):
+        p=fk(i,q,g)
         pairs=self.local+[(a,L+j) for a in range(L) for j,(name,_,_) in enumerate(D['fixtures'])
-                          if a or not name.startswith('ABCD'[i]+' ')]
+                          if (a or name!='ABCD'[i]+' mount') and not (name==sheet and a>=7 and D['gun'][a-7][0].endswith(' tip'))]
         return self.check(np.concatenate((p,np.broadcast_to(self.station,(len(q),*self.station.shape))),1),
                           self.ids+self.fix,pairs)
     def fleet(self,poses):
-        pairs=[(a,b) for a,b in combinations(range(4*L),2)
+        pairs=[(a,b) for a,b in combinations(range(len(poses)*L),2)
                if a//L!=b//L or (a%L,b%L) in self.local]
-        return self.check(np.concatenate(poses,1),4*self.ids,pairs)
+        for start in range(0,len(poses[0]),512):
+            hit=self.check(np.concatenate([p[start:start+512] for p in poses],1),len(poses)*self.ids,pairs)
+            if hit:return start+hit[0],hit[1]
 
 class Sweep:
     def __init__(self,i,tr):
