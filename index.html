@@ -4,15 +4,21 @@
 <header><b><i>◈</i> SOCS <span> / </span> SpotWeldCell</b><nav><button id="compare" class="on">Compare runs</button><button id="layout">Robot layout</button></nav></header>
 <main>
 <section id="setup" hidden><h2>Robot layout preview</h2><label>Robot count <select id="count"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
-<span id="slots"></span> <button id="save">Save layout JSON</button><p>A single robot is floor-mounted. Robots on the same surface are spaced evenly. This preview does not evaluate reachability, collisions or cycle time.</p></section>
-<div id="summary"><h1>Via point reduction</h1><div>Vertical frame · 4 robots · 32 welds · Home clearance ≥ 100 mm</div><strong>−0.34 s <small>1.89% faster</small></strong></div>
-<div class="tools"><button id="iso">Isometric I</button><button id="top">Top T</button><button id="front">Front</button>
+<span id="slots"></span> <button id="save">Save layout JSON</button><p>A single robot is floor-mounted. Robots on the same surface are spaced evenly. This preview does not evaluate reachability, collisions or cycle time.</p>
+<label>Weld assignment <select id="assign"><option>Fixed</option><option>Optimize</option></select></label>
+<label>Visit sequence <select id="sequence"><option>Fixed</option><option>Optimize</option></select></label>
+<button id="apply" class="primary">Apply plan</button>
+<p>Fixed robot sequences also fix assignment. Optimize balances point counts and reduces base distances, then shortens geometric tours. Distances include straight lines to and from the base, not robot motion.</p>
+<div id="rows"></div><output id="result" role="status"></output></section>
+<div id="summary"><h1>Via point reduction</h1><div>Vertical frame · 4 robots · 32 welds · Home clearance ≥ 100 mm</div><strong>−0.34 s <small>1.89% shorter</small></strong></div>
+<div class="tools"><label>View <select id="view-mode"><option value="top">Top View</option><option value="iso" selected>Iso &amp; Parallel</option><option value="perspective">Iso &amp; Perspective</option><option value="front">Front View</option></select></label>
+<button id="reset">Reset angle</button><button id="labels" aria-pressed="true">Info</button><button id="wire" aria-pressed="false">Wireframe</button><button id="screen">Full screen</button>
 <label><input id="path" type="checkbox" checked> TCP path L</label><label><input id="sv" type="checkbox" checked> Partial SV V</label><label><input id="full" type="checkbox"> Full SV F</label>
 <label><input id="numbers" type="checkbox"> Point IDs</label><select id="focus" aria-label="Highlight robot"><option value="-1">All robots</option></select></div>
 <div id="views"></div>
 <div id="loading">Loading DEVS runs…</div>
 <section id="timeline">
-<div class="tools"><button id="play" class="primary">▶ Play</button><button id="restart">↺ Restart</button><button id="back">−1 tick</button><button id="next">+1 tick</button>
+<div class="tools"><button id="play" class="primary">▶ Play</button><button id="restart">↺ Restart</button><button id="back">−0.02 s</button><button id="next">+0.02 s</button>
 <output id="clock">0.00 s</output><input id="seek" type="range" min="0" max="901" value="0" aria-label="Simulation time">
 <select id="speed" aria-label="Speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select>×
 <button id="wait">Jump to wait</button><button id="return">Compare returns</button></div>

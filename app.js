@@ -1,3 +1,17 @@
+import {plan} from './planner.js'
+let draft=[],points={},showLabels=true,wireframe=false
+function apply(){
+ const auto=$('assign').value==='Optimize'
+ const order=$('sequence').value==='Optimize'
+ const inputs=[...document.querySelectorAll('#rows input')]
+ try{
+  draft=plan(placements(),points,inputs.map(e=>e.value),auto,order)
+  draft.forEach((r,i)=>inputs[i].value=r.points.join(', '))
+  $('result').textContent=draft.map((r,i)=>'R'+(i+1)+' · '+r.points.length+' welds · '+r.distance_m.toFixed(2)+' m').join('   /   ')
+  paint()
+  return true
+ }catch(e){$('result').textContent=e.message;return false}
+}
 const $=id=>document.getElementById(id)
 const colors=[[.97,.48,.13],[.12,.64,.96],[.14,.78,.55],[.76,.5,.94]]
 const names=['Baseline','Reduced'], sides=['Floor','Ceiling','Left','Right']
@@ -7,7 +21,7 @@ function reset(a=-1.06,e=.26){angle=a;elevation=e;zoom=1;dx=dy=0;paint()}
 function placements(){
  return slots.map((s,i)=>{
   const n=slots.filter(x=>x===s).length,k=slots.slice(0,i).filter(x=>x===s).length
-  const offset=(k-(n-1)/2)*.64
+  const offset=(k-(n-1)/2)*.64*(s===0||s===3?-1:1)
   return {robot:'R'+(i+1),side:sides[s],base_m:[s<2?offset:s===2?-.69:.69,-.45,s<2?(s===0?.26:1.64):.95+offset],rotation_y_rad:[0,Math.PI,Math.PI/2,-Math.PI/2][s]}
  })
 }
@@ -27,12 +41,12 @@ function renderer(canvas,replay){
     layout(location=1) in vec3 aNormal;
     uniform mat4 uModel;
     uniform vec3 uRight, uUp, uEye, uTarget;
-    uniform vec2 uScale;
+    uniform vec2 uScale; uniform float uPerspective;
     out vec3 normal;
     void main() {
       vec3 q = (uModel * vec4(aPosition, 1.0)).xyz - uTarget;
       normal = mat3(uModel) * aNormal;
-      gl_Position = vec4(dot(q,uRight)*uScale.x, dot(q,uUp)*uScale.y, -dot(q,uEye)*.4, 1.0);
+      gl_Position = vec4(dot(q,uRight)*uScale.x, dot(q,uUp)*uScale.y, -dot(q,uEye)*.4, 1.0-dot(q,uEye)*uPerspective);
     }`));
   gl.attachShader(program, shader(gl.FRAGMENT_SHADER, `#version 300 es
     precision highp float;
@@ -48,7 +62,7 @@ function renderer(canvas,replay){
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
-  const uniforms = Object.fromEntries(['alpha','Model','Right','Up','Eye','Target','Scale','Color']
+  const uniforms = Object.fromEntries(['Perspective','alpha','Model','Right','Up','Eye','Target','Scale','Color']
     .map(name => [name, gl.getUniformLocation(program, name==="alpha"?name:"u"+name)]));
   const subtract = (a,b) => a.map((v,i) => v-b[i]);
   const cross = ([x,y,z],[u,v,w]) => [y*w-z*v,z*u-x*w,x*v-y*u];
@@ -70,7 +84,12 @@ function renderer(canvas,replay){
       gl.vertexAttribPointer(index,3,gl.FLOAT,false,0,0);
     }
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
+    const segments=[]
+    for(let i=0;i<indices.length;i+=3){
+      const [a,b,c]=indices.slice(i,i+3)
+      segments.push(a,b,b,c,c,a)
+    }
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices.concat(segments)),gl.STATIC_DRAW);
     return {vao, count:indices.length};
   }
   const robotMeshes = replay.meshes.map(([v,f])=>mesh(v.map(x=>x/125),f));
@@ -88,13 +107,13 @@ function renderer(canvas,replay){
   })();
 
  const unitMatrix=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]
- const cache=new Map()
+ const cache=new WeakMap()
  function draw(shape,m,c){
   gl.uniform1f(uniforms.alpha,1)
   gl.uniformMatrix4fv(uniforms.Model,false,m)
   gl.uniform3fv(uniforms.Color,c)
   gl.bindVertexArray(shape.vao)
-  gl.drawElements(gl.TRIANGLES,shape.count,gl.UNSIGNED_SHORT,0)
+  gl.drawElements(wireframe?gl.LINES:gl.TRIANGLES,wireframe?shape.count*2:shape.count,gl.UNSIGNED_SHORT,wireframe?shape.count*2:0)
  }
  function line(x,c,wire){
   if(!cache.has(x)){
@@ -134,16 +153,18 @@ function renderer(canvas,replay){
   const target=[0,-.26,.95].map((v,i)=>v-right[i]*dx/sx-up[i]*dy/sy)
   for(const [k,v] of Object.entries({Right:right,Up:up,Eye:eye,Target:target}))gl.uniform3fv(uniforms[k],v)
   gl.uniform2f(uniforms.Scale,sx,sy)
+  const perspective=$('view-mode').value==='perspective'?.29:0
+  gl.uniform1f(uniforms.Perspective,perspective)
   const labels=[]
   function tag(p,s){
    const dot=v=>subtract(p,target).reduce((a,x,i)=>a+x*v[i],0)
-   labels.push(`<b style="left:${50+50*sx*dot(right)}%;top:${50-50*sy*dot(up)}%">${s}</b>`)
+   labels.push(`<b style="left:${50+50*sx*dot(right)/(1-perspective*dot(eye))}%;top:${50-50*sy*dot(up)/(1-perspective*dot(eye))}%">${s}</b>`)
   }
   for(const [k,m] of cell.fixtures)if(!edit||!k.endsWith(' mount'))draw(cube,m,[.44,.54,.63])
   const layout=placements()
   plan.robots.forEach((r,i)=>{
    for(const [id,[x,z]] of r.points){
-    draw(cube,[.015,0,0,0,0,.008,0,0,0,0,.015,0,x,0,z,1],edit?[1,.8,.16]:colors[i])
+    draw(cube,[.015,0,0,0,0,.008,0,0,0,0,.015,0,x,0,z,1],edit?(colors[draft.findIndex(x=>x.points.includes(id))]||[1,.8,.16]):colors[i])
     if($('numbers').checked)tag([x,-.01,z],id)
    }
    if(edit&&!layout[i])return
@@ -162,10 +183,18 @@ function renderer(canvas,replay){
    const frames=edit?plan.robots[2].frames:r.frames
    frames[edit?0:Math.min(tick,frames.length-1)].forEach((m,k)=>draw(robotMeshes[k]||cube,relocate(m),
      focus>=0&&i!==focus?[.22,.29,.36]:k===0||k===6||k>=7?(k>=12?[.9,.56,.26]:[.27,.36,.46]):colors[i]))
-   tag(dest,r.name)
+   if(showLabels)tag(dest,r.name)
   })
   canvas.nextElementSibling.innerHTML=labels.join('')
-  if(edit)return
+  if(edit){
+   draft.forEach((r,i)=>{
+    if(r.points.length){
+     if(r.coords)line(r.coords,colors[i],false)
+     else {r.coords=r.points.flatMap(k=>points[k]);line(r.coords,colors[i],false)}
+    }
+   })
+   return
+  }
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false)
   plan.robots.forEach((r,i)=>{
    if(focus>=0&&focus!==i)return
@@ -213,16 +242,18 @@ function loop(now){
  last=now;requestAnimationFrame(loop)
 }
 function configure(){
+ $('rows').innerHTML=slots.map((_,i)=>{const ids=slots.length===4?plans[0].robots[i].points.map(x=>x[0]):Object.keys(points).filter((_,k)=>Math.floor(k*slots.length/32)===i)
+ return `<label>R${i+1} <input value="${ids.join(', ')}"></label>`}).join('')
  $('slots').innerHTML=slots.map((v,i)=>`<label>R${i+1} <select ${slots.length===1?'disabled':''}>${sides.map((s,k)=>`<option value="${k}" ${k===v?'selected':''}>${s}</option>`).join('')}</select></label>`).join('')
- document.querySelectorAll('#slots select').forEach((e,i)=>e.onchange=()=>{slots[i]=+e.value;paint()})
- paint()
+ document.querySelectorAll('#slots select').forEach((e,i)=>e.onchange=()=>{slots[i]=+e.value;apply()})
+ apply()
 }
 function mode(v){
  edit=v;document.body.classList.toggle('edit',v);$('setup').hidden=!v
  $('layout').classList.toggle('on',v);$('compare').classList.toggle('on',!v)
  $('h0').style.display=v?'none':'flex'
  for(const key of ['path','sv','full'])$(key).disabled=v
- $('focus').value=focus=-1;seek(tick);reset()
+ $('focus').value=focus=-1;seek(tick);$('reset').click()
 }
 async function load(file){
  const res=await fetch(file+'.gz')
@@ -247,19 +278,33 @@ async function start(){
  $('back').onclick=()=>seek(tick-1);$('next').onclick=()=>seek(tick+1)
  $('seek').oninput=e=>seek(+e.target.value)
  $('wait').onclick=()=>seek(725);$('return').onclick=()=>seek(865)
- $('top').onclick=()=>reset(-Math.PI/2,Math.PI/2);$('iso').onclick=()=>reset();$('front').onclick=()=>reset(-Math.PI/2,0)
+ $('reset').onclick=$('view-mode').onchange=()=>{
+  const m=$('view-mode').value
+  if(m==='top')reset(-Math.PI/2,Math.PI/2)
+  else if(m==='front')reset(-Math.PI/2,0)
+  else reset()
+ }
+ $('labels').onclick=()=>{$('labels').setAttribute('aria-pressed',showLabels=!showLabels);paint()}
+ $('wire').onclick=()=>{$('wire').setAttribute('aria-pressed',wireframe=!wireframe);paint()}
+ $('screen').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+ $('apply').onclick=apply
+ $('assign').onchange=()=>{if($('assign').value==='Optimize')$('sequence').value='Optimize'}
+ $('sequence').onchange=()=>{if($('sequence').value==='Fixed')$('assign').value='Fixed'}
+ for(const r of plans[0].robots)for(const [k,[x,z]] of r.points)points[k]=[x,0,z]
  for(const id of ['path','sv','full','numbers'])$(id).onchange=paint
  plans[0].robots.forEach((r,i)=>$('focus').add(new Option(r.name,i)))
  $('focus').onchange=e=>{focus=+e.target.value;paint()}
  $('layout').onclick=()=>mode(true);$('compare').onclick=()=>mode(false)
  $('count').onchange=e=>{slots=[[0],[0,1],[0,1,2],[1,1,0,0]][+e.target.value-1].slice();configure()}
  $('save').onclick=()=>{
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({preview:true,robots:placements()},null,2)],{type:'application/json'}));a.download='layout.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+  if(!apply())return
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({preview:true,robots:placements(),assignment:$("assign").value,sequence:$("sequence").value,routes:draft.map(r=>r.points)},null,2)],{type:'application/json'}));a.download='layout.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
  }
  window.onkeydown=e=>{
   if(e.target.matches('select,input'))return
   const key=e.key.toLowerCase()
   const id={p:'play',r:'restart',i:'iso',t:'top',l:'path',f:'full',v:'sv',arrowleft:'back',arrowright:'next'}[key]
+  if(['iso','top'].includes(id)){$('view-mode').value=id;$('reset').click();return}
   if(id&&(!edit||['iso','top'].includes(id)))$(id).click()
   if(['u','d'].includes(key))$('speed').selectedIndex=Math.min(4,Math.max(0,$('speed').selectedIndex+(key==='u'?1:-1)))
  }
