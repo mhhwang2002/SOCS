@@ -14,7 +14,7 @@ function apply(){
 }
 const $=id=>document.getElementById(id)
 const colors=[[.97,.48,.13],[.12,.64,.96],[.14,.78,.55],[.76,.5,.94]]
-const names=['Baseline','Reduced'], sides=['Floor','Ceiling','Left','Right']
+const names=['Before','After · saved'], sides=['Floor','Ceiling','Left','Right']
 let tick=0,playing=false,edit=false,focus=-1,plans,cell,renderers=[],slots=[1,1,0,0]
 let angle,elevation,zoom,dx,dy
 function reset(a=-1.06,e=.26){angle=a;elevation=e;zoom=1;dx=dy=0;paint()}
@@ -216,10 +216,10 @@ function paint(){
  $('clock').textContent=sec(tick)+' s';$('seek').value=tick
  $('play').textContent=playing?'Ⅱ Pause':'▶ Play'
  document.querySelectorAll('.track i').forEach(x=>x.style.left=tick/9.01+'%')
- $('info').textContent=tick>=715&&tick<757?'R1 waits for R2 and R3 waits for R4 to finish their first return segments. Both resume at 15.14 s after a 0.84 s wait.':
- tick>=884?'Reduced run complete  ·  '+(tick<901?'Baseline R1 and R3 returning':'Baseline complete'):
- tick>=757?'R1 and R3 final return segment · Baseline 2.88 s / Reduced 2.54 s  ·  '+(tick>=828?'R2·R4 Home':'All four robots returning'):
- 'Select a timeline bar to jump to a command. Both views share the same clock and camera.'
+ $('info').textContent=plans.map((p,i)=>{
+  const waiting=p.robots.filter(r=>r.events.some(([a,b,k])=>k==='Wait'&&a<=tick&&tick<b))
+  return names[i]+' · '+(tick>=p.ticks?'Complete':waiting.length?waiting.map(r=>r.name).join(', ')+' waiting':sec(p.ticks-tick)+' s remaining')
+ }).join('   /   ')
  plans.forEach((p,j)=>{
   if(edit&&j)return
   renderers[j](p)
@@ -264,15 +264,9 @@ async function load(file){
 }
 async function start(){
  ;[cell,...plans]=await Promise.all(['cell','clear100','clear100_reduced'].map(load))
- plans.forEach((p,j)=>{
-  $('views').insertAdjacentHTML('beforeend',`<div class="card"><h3 id="h${j}">${names[j]} · ${sec(p.ticks)} s <span>${p.via} via points · DEVS verified</span></h3><div class="scene"><canvas id="c${j}"></canvas><div class="labels"></div></div><div class="states" id="s${j}"></div></div>`)
-  renderers.push(renderer($('c'+j),cell))
-  const rows=p.robots.map(r=>`<div class="bar">${r.name}<div class="track">${r.events.map(([a,b,s])=>`<em class="${({Move:'move',Wait:'hold',Return:'home'})[s]||'weld'}" title="${state(s)} · ${sec(a)}–${sec(b)} s" data-t="${a}" style="left:${a/9.01}%;width:${(b-a)/9.01}%">${s.startsWith('W0')||/^W\d/.test(s)?s.slice(1):''}</em>`).join('')}<i></i></div>${sec(r.times[3])}</div>`).join('')
-  $('charts').insertAdjacentHTML('beforeend',`<div><b>${names[j]} · seconds</b>${rows}</div>`)
-  $('details').insertAdjacentHTML('beforeend',`<table><tr><th>${names[j]}</th><th>Move</th><th>Weld</th><th>Wait</th><th>Finish (s)</th><th>Weld sequence</th></tr>${p.robots.map(r=>`<tr><td>${r.name}</td>${r.times.map(t=>`<td>${sec(t)}</td>`).join('')}<td>${r.points.map(x=>x[0]).join(' → ')}</td></tr>`).join('')}</table>`)
- })
- $('loading').hidden=true
- document.querySelectorAll('.track').forEach(el=>el.onclick=e=>seek(+(e.target.dataset.t??Math.round((e.clientX-el.getBoundingClientRect().left)*901/el.clientWidth))))
+ populate()
+ $('run').disabled=false
+ $('run').onclick=optimize
  $('play').onclick=()=>seek(tick===901?0:tick,!playing)
  $('restart').onclick=()=>seek(0,true)
  $('back').onclick=()=>seek(tick-1);$('next').onclick=()=>seek(tick+1)
@@ -313,3 +307,65 @@ async function start(){
 start().catch(e=>{$('loading').textContent='Playback error · '+e.message;console.error(e)})
 
 
+
+function populate(){
+ $('charts').replaceChildren()
+ $('details').replaceChildren()
+ plans.forEach((p,j)=>{
+  if(!renderers[j]){
+  $('views').insertAdjacentHTML('beforeend',`<div class="card"><h3 id="h${j}">${names[j]} · ${sec(p.ticks)} s <span>${p.via} via points · DEVS verified</span></h3><div class="scene"><canvas id="c${j}"></canvas><div class="labels"></div></div><div class="states" id="s${j}"></div></div>`)
+  renderers.push(renderer($('c'+j),cell))
+  }else $('h'+j).innerHTML=names[j]+' · '+sec(p.ticks)+' s <span>'+p.via+' via points · DEVS verified</span>'
+  const rows=p.robots.map(r=>`<div class="bar">${r.name}<div class="track">${r.events.map(([a,b,s])=>`<em class="${({Move:'move',Wait:'hold',Return:'home'})[s]||'weld'}" title="${state(s)} · ${sec(a)}–${sec(b)} s" data-t="${a}" style="left:${a/9.01}%;width:${(b-a)/9.01}%">${s.startsWith('W0')||/^W\d/.test(s)?s.slice(1):''}</em>`).join('')}<i></i></div>${sec(r.times[3])}</div>`).join('')
+  $('charts').insertAdjacentHTML('beforeend',`<div><b>${names[j]} · seconds</b>${rows}</div>`)
+  $('details').insertAdjacentHTML('beforeend',`<table><tr><th>${names[j]}</th><th>Move</th><th>Weld</th><th>Wait</th><th>Finish (s)</th><th>Weld sequence</th></tr>${p.robots.map(r=>`<tr><td>${r.name}</td>${r.times.map(t=>`<td>${sec(t)}</td>`).join('')}<td>${r.points.map(x=>x[0]).join(' → ')}</td></tr>`).join('')}</table>`)
+ })
+ $('loading').hidden=true
+ document.querySelectorAll('.track').forEach(el=>el.onclick=e=>seek(+(e.target.dataset.t??Math.round((e.clientX-el.getBoundingClientRect().left)*901/el.clientWidth))))
+}
+
+async function optimize(){
+ const width=+$('beam').value, startTime=performance.now()
+ const elapsed=()=>((performance.now()-startTime)/1000).toFixed(1)
+ let message='Connecting to Render · Cold starts may take a minute'
+ const update=()=>{$('job').textContent=message+' · '+elapsed()+' s'}
+ $('run').disabled=$('beam').disabled=true
+ update()
+ const timer=setInterval(update,500)
+ try{
+  const response=await fetch('https://socs-multirobotspots-cpu.onrender.com/optimize',{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({fixture:'clear100',width}),signal:AbortSignal.timeout(1020000)
+  })
+  if(!response.ok)throw Error(response.status===409?'CPU busy. Try again shortly.':'Render HTTP '+response.status)
+  const reader=response.body.pipeThrough(new TextDecoderStream()).getReader()
+  let pending=''
+  while(true){
+   const {done,value}=await reader.read()
+   if(done)throw Error('Incomplete response. Please retry.')
+   pending+=value
+   if(!value.includes('\n'))continue
+   const lines=pending.split('\n')
+   pending=lines.pop()
+   for(const line of lines){
+    const data=JSON.parse(line)
+    if(data.error)throw Error(data.error)
+    if(data.progress){message=data.progress;update();continue}
+    const bytes=Uint8Array.from(atob(data.result),c=>c.charCodeAt(0))
+    const p=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+    const before=plans[0]
+    if(!p.samples||p.robots.length!==4||p.ticks>before.ticks)throw Error('Unexpected schedule')
+    plans[1]=p
+    names[1]='After · Render CPU'
+    const delta=before.ticks-p.ticks
+    document.querySelector('#summary strong').textContent=delta? '−'+sec(delta)+' s · '+(100*delta/before.ticks).toFixed(2)+'% shorter':'No improvement'
+    $('note').textContent=p.stats.shortcuts+' shortcuts tested · '+p.stats.schedules+' schedules evaluated · DEVS verified · No collisions detected in '+p.samples+' mesh samples at 5 ms intervals.'
+    populate()
+    seek(0)
+    $('job').textContent='K = '+width+' · Server computation '+p.elapsed+' s · Total '+elapsed()+' s'
+    return
+   }
+  }
+ }catch(e){$('job').textContent='Run failed · '+e.message}
+ finally{clearInterval(timer);$('run').disabled=$('beam').disabled=false}
+}

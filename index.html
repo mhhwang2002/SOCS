@@ -11,6 +11,11 @@
 <p>Fixed robot sequences also fix assignment. Optimize balances point counts and reduces base distances, then shortens geometric tours. Distances include straight lines to and from the base, not robot motion.</p>
 <div id="rows"></div><output id="result" role="status"></output></section>
 <div id="summary"><h1>Via point reduction</h1><div>Vertical frame · 4 robots · 32 welds · Home clearance ≥ 100 mm</div><strong>−0.34 s <small>1.89% shorter</small></strong></div>
+<div id="cpu" class="tools">
+<button id="run" class="primary" disabled>Run CPU optimization</button>
+<label>Beam width <select id="beam"><option>1</option><option>3</option><option selected>5</option><option>10</option></select></label>
+<span>Fixed 4-robot example · Optimize paths and traffic only</span>
+<output id="job" role="status">Saved comparison · Run to recalculate After on Render.</output></div>
 <div class="tools"><label>View <select id="view-mode"><option value="top">Top View</option><option value="iso" selected>Iso &amp; Parallel</option><option value="perspective">Iso &amp; Perspective</option><option value="front">Front View</option></select></label>
 <button id="reset">Reset angle</button><button id="labels" aria-pressed="true">Info</button><button id="wire" aria-pressed="false">Wireframe</button><button id="screen">Full screen</button>
 <label><input id="path" type="checkbox" checked> TCP path L</label><label><input id="sv" type="checkbox" checked> Partial SV V</label><label><input id="full" type="checkbox"> Full SV F</label>
@@ -25,7 +30,7 @@
 <div id="info"></div>
 <div class="legend">Timeline <span class="move">Move</span><span class="weld">Weld</span><span class="hold">Wait</span><span class="home">Return</span></div>
 <div id="charts"></div>
-<p>R1 and R3 each use three return via points instead of four. Travel time drops from 9.78 to 9.44 s per robot. Waiting stays at 0.84 s.</p>
+<p id="note">R1 and R3 each use three return via points instead of four. Travel time drops from 9.78 to 9.44 s per robot. Waiting stays at 0.84 s.</p>
 <details><summary>Robot times and weld sequences</summary><div id="details"></div></details>
 </section>
 <footer>Left drag to pan · Right drag to orbit · Scroll to zoom · P play/pause · R restart · U/D Speed · ←/→ 20 ms step<br>Partial SV shows a 26-DOP envelope per link up to the next waypoint. Overlapping envelopes alone do not establish a collision.</footer>
