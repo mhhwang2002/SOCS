@@ -3,18 +3,20 @@
 <title>SOCS · SpotWeldCell</title><link rel="stylesheet" href="style.css">
 <header><b><i>◈</i> SOCS <span> / </span> SpotWeldCell</b><nav><button id="compare" class="on">Compare runs</button><button id="layout">Robot layout</button></nav></header>
 <main>
-<section id="setup" hidden><h2>Robot layout preview</h2><label>Robot count <select id="count"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
-<span id="slots"></span> <button id="save">Save layout JSON</button><p>A single robot is floor-mounted. Robots on the same surface are spaced evenly. This preview does not evaluate reachability, collisions or cycle time.</p>
-<label>Weld assignment <select id="assign"><option>Fixed</option><option>Optimize</option></select></label>
-<label>Visit sequence <select id="sequence"><option>Fixed</option><option>Optimize</option></select></label>
-<button id="apply" class="primary">Apply plan</button>
-<p>Fixed robot sequences also fix assignment. Optimize balances point counts and reduces base distances, then shortens geometric tours. Distances include straight lines to and from the base, not robot motion.</p>
-<div id="rows"></div><output id="result" role="status"></output></section>
+<section id="setup" hidden><h2>Robot layout</h2><label>Robot count <select id="count"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
+<span id="slots"></span> <button id="save">Save layout JSON</button><p>One floor robot cannot reach all 32 welds. Two robots on the same side use adjusted base heights. The layout preview is geometric only.</p>
+<label>Weld assignment <select id="assign"><option>Fixed</option><option selected>Optimize</option></select></label>
+<label>Visit sequence <select id="sequence"><option>Fixed</option><option selected>Optimize</option></select></label>
+<button id="apply" class="primary">Preview routes</button>
+<p>Fixed assignment keeps the points in each row. Fixed sequence keeps their order. With automatic assignment and fixed sequence, each robot follows the combined list in order. Preview routes updates the input rows. Render checks reachability and plans postures, paths and traffic.</p>
+<div id="rows"></div><label>Beam width <select id="layoutBeam"><option>1</option><option>3</option><option selected>5</option><option>10</option></select></label>
+<button class="primary" id="solve">Optimize layout on Render</button>
+<output id="result"  role="status"></output></section>
 <div id="summary"><h1>Via point reduction</h1><div>Vertical frame · 4 robots · 32 welds · Home clearance ≥ 100 mm</div><strong>−0.34 s <small>1.89% shorter</small></strong></div>
 <div id="cpu" class="tools">
 <button id="run" class="primary" disabled>Run CPU optimization</button>
 <label>Beam width <select id="beam"><option>1</option><option>3</option><option selected>5</option><option>10</option></select></label>
-<span>Fixed 4-robot example · Optimize paths and traffic only</span>
+<span id="scope">Fixed 4-robot example · Optimize paths and traffic only</span>
 <output id="job" role="status">Saved comparison · Run to recalculate After on Render.</output></div>
 <div class="tools"><label>View <select id="view-mode"><option value="top">Top View</option><option value="iso" selected>Iso &amp; Parallel</option><option value="perspective">Iso &amp; Perspective</option><option value="front">Front View</option></select></label>
 <button id="reset">Reset angle</button><button id="labels" aria-pressed="true">Info</button><button id="wire" aria-pressed="false">Wireframe</button><button id="screen">Full screen</button>
