@@ -427,6 +427,12 @@ async function optimize(request){
     const delta=before.ticks-p.ticks
     document.querySelector('#summary strong').textContent=delta<0?'Traffic wait +'+sec(-delta)+' s':delta? '−'+sec(delta)+' s · '+(100*delta/before.ticks).toFixed(2)+'% shorter':'No improvement'
     $('note').textContent=(custom?p.variants+' posture candidates · '+p.stats.paths+' path tests · Same paths in both views. '+(p.stats.serial_ticks?'Serial reference.':'Simultaneous reference may collide.') :p.stats.shortcuts+' shortcuts tested · '+p.stats.schedules+' schedules evaluated')+' · After DEVS verified · No collisions detected in '+p.samples+' mesh samples at 5 ms intervals.'
+    const search=p.home_search
+    if(search?.robots.length){
+     const trials=search.trials.map(t=>t.ticks?sec(t.ticks)+' s':'rejected').join(' / ')
+     const label=search.robots.map(i=>'R'+i).join(', ')
+     $('note').textContent='Home search for '+label+' · Initial traffic plan '+sec(search.initial)+' s · Trials '+(trials||'skipped')+' · Selected '+sec(p.ticks)+' s. '+$('note').textContent
+    }
     populate()
     seek(0)
     if(edit)mode(false)
