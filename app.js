@@ -133,14 +133,20 @@ function renderer(canvas,replay){
  }
  let drag
  canvas.oncontextmenu=e=>e.preventDefault()
- canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=e}
- canvas.onpointerup=canvas.onpointercancel=()=>drag=null
+ canvas.onpointerdown=e=>{
+  if(drag||![0,2].includes(e.button))return
+  canvas.setPointerCapture(e.pointerId)
+  drag={id:e.pointerId,orbit:e.button===2||e.pointerType==='touch',x:e.clientX,y:e.clientY}
+ }
+ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+  if(drag?.id===e.pointerId)drag=null
+ }
  canvas.onpointermove=e=>{
-  if(!drag)return
-  const x=e.clientX-drag.clientX,y=e.clientY-drag.clientY
-  if(drag.button===2||e.pointerType==='touch'){angle-=x*.01;elevation=Math.max(-1.57,Math.min(1.57,elevation+y*.01))}
+  if(drag?.id!==e.pointerId)return
+  const x=e.clientX-drag.x,y=e.clientY-drag.y
+  if(drag.orbit){angle-=x*.01;elevation=Math.max(-1.57,Math.min(1.57,elevation+y*.01))}
   else{dx+=2*x/canvas.clientWidth;dy-=2*y/canvas.clientHeight}
-  drag=e;paint()
+  drag.x=e.clientX;drag.y=e.clientY;paint()
  }
  canvas.onwheel=e=>{e.preventDefault();zoom=Math.min(5,Math.max(.35,zoom*Math.exp(-e.deltaY*.001)));paint()}
  return plan=>{
