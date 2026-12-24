@@ -2,12 +2,14 @@
 from math import dist
 from itertools import pairwise
 from pathlib import Path
-import gzip,json
+import gzip,json,gc
+from time import monotonic
 import numpy as np
 from engine import Solver, motion, D, Mesh, execute, evaluate, JOINT_LIMITS
 from geometry import fk
 
 class LayoutError(ValueError):pass
+class SearchBudget(Exception):pass
 
 def validate(b):
     slots=b['slots']
@@ -147,7 +149,19 @@ def solve(body,report):
     try:return run(body,report)
     finally:D.clear();D.update(original)
 
+DEFAULT_HOME=(0.,-1.7,-1.2,0.,.7,0.)
+
+def delayed_group(plan):
+    # Include the robot whose completion signal released each delayed robot.
+    waiting={'ABCD'[i] for i,r in enumerate(plan['robots'])
+             if r['times'][2]>=max(100,.2*plan['ticks'])}
+    group=set(waiting)
+    for name,_,_,_,deps in plan['trace']:
+        if name in waiting:group.update(r for r,_ in deps)
+    return sorted('ABCD'.index(r) for r in group)
+
 def run(body,report):
+    started=monotonic()
     keys=setup(body['slots'])
     catalog=json.loads(gzip.decompress(Path(__file__).with_name('catalog.gz').read_bytes()))
     mesh=Mesh()
@@ -170,9 +184,53 @@ def run(body,report):
     missing=sorted(set(range(1,33)).difference(*options))
     if missing:raise LayoutError(f'No valid weld posture for points {missing} with these settings. Try other mounts or automatic assignment.')
     rows=assign(body,options)
+    homes=[DEFAULT_HOME]*len(rows)
+    best=attempt(body,report,mesh,options,rows,homes)
+    initial=best['ticks']
+    group=delayed_group(best)
+    trials=[]
+    if group:
+        def progress(message):
+            if monotonic()-started>720:raise SearchBudget()
+            report(message)
+        report(f'Initial schedule {initial*.02:.2f} s · High wait · Searching Home and paths')
+        # Two mirrored shoulder directions in each robot's local base frame.
+        for yaw in (1.5,-1.5):
+            if monotonic()-started>540:break
+            gc.collect()
+            candidate=homes.copy()
+            for i in group:candidate[i]=(yaw,.5,.6,0.,.7,0.)
+            trial=dict(yaw=yaw)
+            trials.append(trial)
+            report(f'Home trial {len(trials)} · Replanning moves and traffic')
+            if mesh.fleet([fk(i,[h],0.) for i,h in enumerate(candidate)]) or any(
+                    mesh.static(i,[candidate[i]]) for i in group):
+                trial['reason']='Home interference'
+                continue
+            try:
+                result=attempt(body,progress,mesh,options,rows,candidate)
+            except SearchBudget:
+                trial['reason']='Search budget exhausted'
+                break
+            except LayoutError as exc:
+                trial['reason']=str(exc)
+                report('Home trial rejected · Keeping verified schedule')
+                continue
+            except RuntimeError as exc:
+                if not str(exc).startswith('Mesh collision'):raise
+                trial['reason']=str(exc)
+                continue
+            trial['ticks']=result['ticks']
+            report(f"Home trial {len(trials)} verified · {result['ticks']*.02:.2f} s")
+            if result['ticks']<best['ticks']:best=result
+            del result
+    best['home_search']=dict(initial=initial,robots=[i+1 for i in group],trials=trials)
+    return best
+
+def attempt(body,report,mesh,options,rows,home_poses):
+    D['jobs']=[]
     solver=Solver(report,body['width'],mesh)
     commands={}
-    homes=(0.,-1.7,-1.2,0.,.7,0.)
     def path(i,a,b):
         start,end=q(a),q(b)
         for left,right in [(0,0),(1,1),(2,2),(1,2),(2,1)]:
@@ -190,6 +248,7 @@ def run(body,report):
                 key=solver.build(i,0,p,r)
                 if key:return key,p,r
     for i,row in enumerate(rows):
+        homes=home_poses[i]
         report(f'R{i+1} · Selecting postures and planning {len(row)+1} moves')
         home=([ (homes,0.) ],[])
         selected=select(row,options[i],homes)
@@ -232,5 +291,5 @@ def run(body,report):
     solver.hits.cache_clear()
     solver.sweeps.clear()
     result=solver.result(plan)
-    result.update(bases=D['bases'],slots=body['slots'],rows=rows,variants=sum(len(o[k]) for o,r in zip(options,rows) for k in r))
+    result.update(homes=home_poses,bases=D['bases'],slots=body['slots'],rows=rows,variants=sum(len(o[k]) for o,r in zip(options,rows) for k in r))
     return result
